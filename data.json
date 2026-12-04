@@ -30509,7 +30509,7 @@
             0,
             0
           ],
-          "performance": 1003.4344393907959,
+          "performance": 1003.4344393907961,
           "ratingBefore": 1123,
           "ratingAfter": 1059,
           "delta": -64
@@ -38477,5 +38477,5 @@
     "kSpread": 1200,
     "kMinRatio": 0.3
   },
-  "updatedAt": 1795944627195
+  "updatedAt": 1796373263956
 }
