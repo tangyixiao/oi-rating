@@ -8,9 +8,9 @@
         "shadowT"
       ],
       "initialRating": 1500,
-      "rating": 2932,
+      "rating": 2671,
       "maxRating": 3007,
-      "matches": 98,
+      "matches": 99,
       "createdAt": 1789615155783
     },
     {
@@ -18,9 +18,9 @@
       "name": "石浩民",
       "aliases": [],
       "initialRating": 1500,
-      "rating": 2330,
+      "rating": 2172,
       "maxRating": 2418,
-      "matches": 39,
+      "matches": 40,
       "createdAt": 1789615155783
     },
     {
@@ -38,9 +38,9 @@
       "name": "汪嘉熠",
       "aliases": [],
       "initialRating": 1500,
-      "rating": 2495,
-      "maxRating": 2510,
-      "matches": 53,
+      "rating": 2570,
+      "maxRating": 2570,
+      "matches": 54,
       "createdAt": 1789615155783
     },
     {
@@ -48,9 +48,9 @@
       "name": "曹昱晨",
       "aliases": [],
       "initialRating": 1500,
-      "rating": 2585,
+      "rating": 2528,
       "maxRating": 2588,
-      "matches": 51,
+      "matches": 52,
       "createdAt": 1789615155783
     },
     {
@@ -88,9 +88,9 @@
       "name": "徐昊宇",
       "aliases": [],
       "initialRating": 1500,
-      "rating": 1301,
+      "rating": 1598,
       "maxRating": 2036,
-      "matches": 50,
+      "matches": 51,
       "createdAt": 1789615155783
     },
     {
@@ -118,9 +118,9 @@
       "name": "俞景瀚",
       "aliases": [],
       "initialRating": 1500,
-      "rating": 2350,
+      "rating": 2406,
       "maxRating": 2536,
-      "matches": 55,
+      "matches": 56,
       "createdAt": 1789615155783
     },
     {
@@ -250,9 +250,9 @@
       "name": "曾楚",
       "aliases": [],
       "initialRating": 1500,
-      "rating": 603,
+      "rating": 571,
       "maxRating": 1500,
-      "matches": 15,
+      "matches": 16,
       "createdAt": 1789615644527
     },
     {
@@ -260,9 +260,9 @@
       "name": "叶奕阳",
       "aliases": [],
       "initialRating": 1500,
-      "rating": 2695,
-      "maxRating": 2695,
-      "matches": 77,
+      "rating": 2734,
+      "maxRating": 2734,
+      "matches": 78,
       "createdAt": 1789615881855
     },
     {
@@ -318,9 +318,9 @@
         "薛宇翬"
       ],
       "initialRating": 1500,
-      "rating": 2820,
+      "rating": 2776,
       "maxRating": 2868,
-      "matches": 77,
+      "matches": 78,
       "createdAt": 1789624220598
     },
     {
@@ -331,9 +331,9 @@
         "yqf"
       ],
       "initialRating": 1500,
-      "rating": 2399,
+      "rating": 2351,
       "maxRating": 2502,
-      "matches": 84,
+      "matches": 85,
       "createdAt": 1789624220598
     },
     {
@@ -495,9 +495,9 @@
       "name": "黄晨熠",
       "aliases": [],
       "initialRating": 1500,
-      "rating": 2655,
-      "maxRating": 2655,
-      "matches": 5,
+      "rating": 2787,
+      "maxRating": 2787,
+      "matches": 6,
       "createdAt": 1789625284809
     },
     {
@@ -30509,7 +30509,7 @@
             0,
             0
           ],
-          "performance": 1003.4344393907961,
+          "performance": 1003.4344393907959,
           "ratingBefore": 1123,
           "ratingAfter": 1059,
           "delta": -64
@@ -38436,10 +38436,190 @@
         }
       ],
       "createdAt": 1795690033742
+    },
+    {
+      "id": 154,
+      "name": "12.23",
+      "date": "2026-12-23",
+      "weight": 1,
+      "source": "lemon_html",
+      "problems": [
+        "yard",
+        "painting",
+        "walk"
+      ],
+      "results": [
+        {
+          "userId": 91,
+          "rawName": "黄晨熠",
+          "rank": 1,
+          "total": 200,
+          "scores": [
+            100,
+            0,
+            100
+          ],
+          "performance": 3174.7538469470064,
+          "ratingBefore": 2655,
+          "ratingAfter": 2787,
+          "delta": 132
+        },
+        {
+          "userId": 50,
+          "rawName": "叶奕阳",
+          "rank": 2,
+          "total": 138,
+          "scores": [
+            0,
+            38,
+            100
+          ],
+          "performance": 3008.870317043179,
+          "ratingBefore": 2695,
+          "ratingAfter": 2734,
+          "delta": 39
+        },
+        {
+          "userId": 4,
+          "rawName": "汪嘉熠",
+          "rank": 3,
+          "total": 106,
+          "scores": [
+            100,
+            6,
+            0
+          ],
+          "performance": 2833.1022301644643,
+          "ratingBefore": 2495,
+          "ratingAfter": 2570,
+          "delta": 75
+        },
+        {
+          "userId": 66,
+          "rawName": "薛宇翚",
+          "rank": 4,
+          "total": 46,
+          "scores": [
+            20,
+            6,
+            20
+          ],
+          "performance": 2703.8902746105396,
+          "ratingBefore": 2820,
+          "ratingAfter": 2776,
+          "delta": -44
+        },
+        {
+          "userId": 12,
+          "rawName": "俞景瀚",
+          "rank": 5,
+          "total": 35,
+          "scores": [
+            30,
+            0,
+            5
+          ],
+          "performance": 2589.9976008896683,
+          "ratingBefore": 2350,
+          "ratingAfter": 2406,
+          "delta": 56
+        },
+        {
+          "userId": 5,
+          "rawName": "曹昱晨",
+          "rank": 6,
+          "total": 26,
+          "scores": [
+            20,
+            6,
+            0
+          ],
+          "performance": 2478.717560056687,
+          "ratingBefore": 2585,
+          "ratingAfter": 2528,
+          "delta": -57
+        },
+        {
+          "userId": 9,
+          "rawName": "徐昊宇",
+          "rank": 7,
+          "total": 20,
+          "scores": [
+            20,
+            0,
+            0
+          ],
+          "performance": 2358.48982570748,
+          "ratingBefore": 1301,
+          "ratingAfter": 1598,
+          "delta": 297
+        },
+        {
+          "userId": 67,
+          "rawName": "杨骐滏",
+          "rank": 7,
+          "total": 20,
+          "scores": [
+            0,
+            0,
+            20
+          ],
+          "performance": 2358.48982570748,
+          "ratingBefore": 2399,
+          "ratingAfter": 2351,
+          "delta": -48
+        },
+        {
+          "userId": 2,
+          "rawName": "石浩民",
+          "rank": 9,
+          "total": 16,
+          "scores": [
+            10,
+            6,
+            0
+          ],
+          "performance": 1868.502522350239,
+          "ratingBefore": 2330,
+          "ratingAfter": 2172,
+          "delta": -158
+        },
+        {
+          "userId": 38,
+          "rawName": "曾楚",
+          "rank": 10,
+          "total": 6,
+          "scores": [
+            0,
+            6,
+            0
+          ],
+          "performance": 1032.556732558222,
+          "ratingBefore": 603,
+          "ratingAfter": 571,
+          "delta": -32
+        },
+        {
+          "userId": 1,
+          "rawName": "陶晨煜",
+          "rank": 10,
+          "total": 6,
+          "scores": [
+            0,
+            6,
+            0
+          ],
+          "performance": 1032.556732558222,
+          "ratingBefore": 2932,
+          "ratingAfter": 2671,
+          "delta": -261
+        }
+      ],
+      "createdAt": 1796444886716
     }
   ],
   "nextUserId": 126,
-  "nextContestId": 154,
+  "nextContestId": 155,
   "hiddenUsers": [
     110,
     109,
@@ -38477,5 +38657,5 @@
     "kSpread": 1200,
     "kMinRatio": 0.3
   },
-  "updatedAt": 1796373263956
+  "updatedAt": 1796480500084
 }
