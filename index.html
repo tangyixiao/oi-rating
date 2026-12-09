@@ -156,6 +156,83 @@ td:has(.edit-pcheat:checked) input.edit-score{color:#d40000;font-weight:700}
        line-height:1;padding:0 4px}
 .close:hover{color:var(--text)}
 .match-ok{color:var(--green)}
+/* ---------- 源码查看 ---------- */
+td.score-cell{cursor:pointer;text-decoration:underline dotted;text-decoration-color:#93c5fd;
+              text-underline-offset:3px}
+td.score-cell:hover{background:#eff6ff;text-decoration-style:solid}
+[data-theme="dark"] td.score-cell:hover{background:#1e3a8a}
+td.score-lost{opacity:.42;cursor:help}
+/* 分数配色用 class，深浅色主题各自一套，切主题不会留旧颜色 */
+td.sc-red{color:#e02b2b}
+td.sc-orange{color:#f97316}
+td.sc-yellow{color:#eab308}
+td.sc-green{color:#1ea34a}
+[data-theme="dark"] td.sc-red{color:#f87171}
+[data-theme="dark"] td.sc-orange{color:#fb923c}
+[data-theme="dark"] td.sc-yellow{color:#facc15}
+[data-theme="dark"] td.sc-green{color:#4ade80}
+.code-modal{position:fixed;inset:0;background:rgba(15,23,42,.62);display:flex;align-items:center;
+            justify-content:center;z-index:150;padding:20px}
+.code-box{background:var(--card);border-radius:12px;width:100%;max-width:1000px;max-height:92vh;
+          display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.code-head{padding:12px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;
+           gap:10px;flex-wrap:wrap}
+.code-head .t{font-weight:700}
+.code-head .meta{font-size:12px;color:var(--muted)}
+.code-actions{margin-left:auto;display:flex;gap:6px}
+.code-body{overflow:auto;background:#0f172a;flex:1;min-height:0}
+.code-pre{margin:0;padding:14px 16px;font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,
+          "Courier New",monospace;color:#e2e8f0;white-space:pre;tab-size:4}
+.code-pre .ln{display:inline-block;width:3.2em;text-align:right;margin-right:14px;color:#475569;
+              user-select:none}
+.code-pre .kw{color:#c084fc}
+.code-pre .str{color:#86efac}
+.code-pre .num{color:#fbbf24}
+.code-pre .cmt{color:#64748b;font-style:italic}
+.code-pre .pre{color:#7dd3fc}
+.code-pre .fn{color:#93c5fd}
+.code-foot{padding:10px 18px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+/* ---------- 反作弊：代码雷同检测 ---------- */
+.ac-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.ac-bar label{font-size:13px;color:var(--muted);display:flex;flex-direction:row;
+              align-items:center;gap:6px;flex:0 0 auto;white-space:nowrap}
+.ac-bar select{padding:6px 8px;border:1px solid var(--border);border-radius:6px;
+               background:var(--card);color:var(--text);font-size:13px;max-width:300px}
+.ac-bar input[type=range]{width:120px;accent-color:#3b82f6}
+.ac-prog{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin:12px 0 6px}
+.ac-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#8b5cf6);
+           transition:width .15s}
+.ac-prog-txt{font-size:12px;color:var(--muted);margin-bottom:12px}
+.ac-pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;
+         font-weight:700;white-space:nowrap}
+.ac-pill.hi{background:#fee2e2;color:#b91c1c}
+.ac-pill.mid{background:#fef3c7;color:#b45309}
+.ac-pill.lo{background:#e0e7ff;color:#3730a3}
+[data-theme="dark"] .ac-pill.hi{background:#4a1d1d;color:#fca5a5}
+[data-theme="dark"] .ac-pill.mid{background:#422c0d;color:#fcd34d}
+[data-theme="dark"] .ac-pill.lo{background:#1e2a52;color:#a5b4fc}
+.ac-done{font-size:12px;color:var(--muted)}
+.ac-done b{color:#b45309}
+[data-theme="dark"] .ac-done b{color:#fbbf24}
+.ac-empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
+/* 并排对比弹窗 */
+.ac-diff-box{background:var(--card);border-radius:12px;width:100%;max-width:1500px;
+             max-height:94vh;display:flex;flex-direction:column;overflow:hidden;
+             box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.ac-diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);
+              overflow:hidden;flex:1;min-height:0;
+              grid-template-rows:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}
+.ac-pane{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--card)}
+.ac-pane-head{padding:8px 14px;border-bottom:1px solid var(--border);font-size:13px;
+              display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ac-code{background:#0f172a;overflow:auto;flex:1;min-height:0;
+         font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+         color:#e2e8f0;padding:8px 0}
+.ac-line{display:flex;white-space:pre;padding:0 12px}
+.ac-line.dup{background:rgba(239,68,68,.26);box-shadow:inset 3px 0 0 #ef4444}
+.ac-line .ln{width:3em;text-align:right;margin-right:12px;color:#475569;user-select:none;flex:none}
+.ac-line .tx{flex:1}
+@media (max-width:900px){.ac-diff-grid{grid-template-columns:1fr}}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1f2937;
        color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;z-index:200;
        opacity:0;transition:.25s;pointer-events:none}
@@ -189,6 +266,7 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
     <button class="tab" data-tab="rating">总榜</button>
     <button class="tab" data-tab="players">选手</button>
     <button class="tab" data-tab="analysis">分析</button>
+    <button class="tab" data-tab="anticheat">反作弊</button>
     <button class="tab" data-tab="settings">设置</button>
   </nav>
   <button class="btn small" id="btnTheme" title="切换深色 / 浅色模式">🌙</button>
@@ -201,6 +279,16 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
 <main>
 
 <section class="panel active" id="panel-import">
+  <div class="card">
+    <h2>0. 从比赛目录导入（成绩 + 源码一起）</h2>
+    <p class="muted" style="margin-top:-6px">
+      直接选中一场比赛的文件夹（里面有 <code>result.html</code> 和 <code>source/</code>），
+      自动解析成绩和选手源码。源码收录规则：<b>比赛当天 11:55 及之前保存</b>，或<b>本题 100 分</b>。
+    </p>
+    <button class="btn primary" id="btnPickDir">📁 选择比赛文件夹</button>
+    <div id="dirStatus" style="margin-top:12px"></div>
+  </div>
+
   <div class="card">
     <h2>1. 上传成绩文件</h2>
     <p class="muted" style="margin-top:-6px">支持 Lemon 导出的 result.html 和 CCR 导出的 CSV，自动识别 UTF-8 / GBK 编码。名字以 std 开头的选手会被自动剔除。</p>
@@ -413,6 +501,53 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
   </div>
 </section>
 
+<section class="panel" id="panel-anticheat">
+  <div class="card">
+    <h2>🕵️ 代码雷同检测</h2>
+    <p class="muted" style="margin-top:-6px">
+      比对<b>同一场比赛、同一道题</b>内的所有源码。先剥掉注释、字符串和格式差异，再把变量名 / 函数名
+      统一归一化（防止「改个名字就查不出」），最后按 token 片段的重合度打分。<br>
+      <b>检测只提供参考，不会自动定性。</b>判定为作弊必须由你逐条确认；确认后该题标红、本场总分钉成 -1。
+    </p>
+    <div class="ac-bar">
+      <label>范围
+        <select id="acScope"><option value="all">全部有源码的场次</option></select>
+      </label>
+      <label>阈值
+        <input type="range" id="acThreshold" min="30" max="95" step="5" value="55">
+        <b id="acThresholdVal" style="color:#3b82f6">55%</b>
+      </label>
+      <button class="btn primary" id="btnAcRun">开始检测</button>
+      <button class="btn" id="btnAcClear">清空结果</button>
+    </div>
+    <div id="acProgressWrap" style="display:none">
+      <div class="ac-prog"><i id="acProgBar"></i></div>
+      <div class="ac-prog-txt" id="acProgTxt"></div>
+    </div>
+    <div id="acSummary"></div>
+    <div id="acResults"></div>
+  </div>
+
+  <div class="card">
+    <h2>算法与判读说明</h2>
+    <p class="muted" style="margin-top:-6px;line-height:1.8">
+      <b>1. 归一化</b>：去掉 <code>//</code> 与 <code>/* */</code> 注释、预处理指令、字符串字面量内容；
+      数字统一成 <code>N</code>；非关键字的标识符统一成 <code>V</code>，但保留 C++ 关键字和标点符号。
+      这样「把 <code>a</code> 改成 <code>sum</code>」「加一堆空格/换行」都无法逃避检测。<br>
+      <b>2. 指纹</b>：把归一化后的 token 流切成连续的 5-token 片段，用滚动哈希算出每段的值，
+      再用 Winnowing（滑动窗口取最小值）降采样成一份「指纹集合」——和 MOSS 的思路一致。<br>
+      <b>3. 相似度</b>：两份代码的指纹重合比例。综合分 = 包含度 × 0.7 + Jaccard × 0.3，
+      取整成百分比。<b>包含度</b>指「短的那份有多少被长的覆盖」，对「抄一段塞进自己代码」更敏感；
+      <b>Jaccard</b> 衡量整体重合，防止短代码虚高。<br>
+      <b>4. 高亮</b>：点「对比」会把两份代码并排显示，<span style="background:rgba(239,68,68,.26);
+      padding:0 4px;border-radius:3px">红色高亮</span>的行就是参与重合的片段，方便你判断是「撞了板子」还是「整份抄」。<br>
+      <b>5. 局限（必须知道）</b>：所有人都会写的模板（<code>#include</code>、<code>ios::sync_with_stdio</code>、
+      快读板子、对拍模板）天然高度相似。这类重合会集中在前几十行、且指纹总数很少——
+      看到相似度高但<b>高亮只落在模板部分</b>，基本可以排除。真正的抄袭高亮会散落在主体逻辑里。
+    </p>
+  </div>
+</section>
+
 <section class="panel" id="panel-settings">
   <div class="card">
     <h2>🔐 管理员</h2>
@@ -498,6 +633,23 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
 
 <div class="toast" id="toast"></div>
 
+<!-- 源码查看 -->
+<div class="code-modal" id="codeModal" style="display:none">
+  <div class="code-box">
+    <div class="code-head">
+      <span class="t" id="codeTitle">源码</span>
+      <span class="meta" id="codeMeta"></span>
+      <span class="code-actions">
+        <button class="btn small" id="codeCopy">📋 复制</button>
+        <button class="btn small" id="codeDownload">⬇ 下载</button>
+        <button class="close" id="codeClose">×</button>
+      </span>
+    </div>
+    <div class="code-body" id="codeBody"></div>
+    <div class="code-foot" id="codeFoot"></div>
+  </div>
+</div>
+
 <script>
 /* ============================================================
  *  0. 工具函数
@@ -544,6 +696,15 @@ function scoreColor(score) {
   if (s < 50) return '#f97316';   // 橙（纯橙，别偏红）
   if (s < 80) return '#eab308';   // 黄（纯黄，别偏棕）
   return '#1ea34a';               // 绿
+}
+
+/* 同上，但返回 class —— 深浅色主题各有一套颜色，切主题不会残留旧色 */
+function scoreClass(score) {
+  const s = Number(score) || 0;
+  if (s < 30) return 'sc-red';
+  if (s < 50) return 'sc-orange';
+  if (s < 80) return 'sc-yellow';
+  return 'sc-green';
 }
 
 function colorBar(r, label) {
@@ -750,12 +911,13 @@ function renderAdminUI() {
   if (st) st.textContent = isAdmin
     ? '当前：已登录管理员（可以导入成绩、勘误、上传云端）'
     : '当前：未登录（只读 —— 不会有导入/编辑按钮）';
-  // 「导入成绩」标签页只对管理员显示
+  // 「导入成绩」「反作弊」两个标签页只对管理员显示
   document.querySelectorAll('.tab').forEach(t => {
-    if (!t.dataset || t.dataset.tab !== 'import') return;
+    if (!t.dataset) return;
+    if (t.dataset.tab !== 'import' && t.dataset.tab !== 'anticheat') return;
     if (t.style) t.style.display = isAdmin ? '' : 'none';
   });
-  if (!isAdmin && currentTab === 'import') switchTab('rating');
+  if (!isAdmin && (currentTab === 'import' || currentTab === 'anticheat')) switchTab('rating');
   renderCloudStatus();
 }
 
@@ -1421,6 +1583,214 @@ function parseCCRCSV(text, fileName) {
 }
 
 /* ============================================================
+ *  3.5 目录导入：一次选中比赛文件夹，自动解析 result.html + source/
+ * ============================================================ */
+const CODE_EXTS = /\.(cpp|cc|cxx|c|pas|py)$/i;
+const CODE_DEADLINE = '11:55';
+
+/* 取本地时间戳的日期与时分（用本地时区，跟文件管理器看到的一致） */
+function stampOf(ms) {
+  const d = new Date(ms);
+  const p = n => String(n).padStart(2, '0');
+  return {
+    date: `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`,
+    time: `${p(d.getHours())}:${p(d.getMinutes())}`,
+  };
+}
+
+/* 在目录里找 result.html：先按名字找（深度≤2），找不到就退而求其次拿任意 html */
+async function findResultHtml(dir, depth = 0) {
+  let fallback = null;
+  for await (const [name, h] of dir.entries()) {
+    if (h.kind === 'file') {
+      if (/\.html?$/i.test(name)) {
+        if (/^result/i.test(name)) return h;
+        if (!fallback) fallback = h;
+      }
+    } else if (depth < 2 && !/^(data|down|node_modules|\.)/i.test(name)) {
+      const found = await findResultHtml(h, depth + 1);
+      if (found && /^result/i.test(found.name)) return found;
+      if (found && !fallback) fallback = found;
+    }
+  }
+  return fallback;
+}
+
+/* 扫 source/<选手>/<题目>/*.cpp —— 只收元信息，正文等确认时再读 */
+async function scanSourceDir(srcDir) {
+  const out = [];
+  for await (const [person, ph] of srcDir.entries()) {
+    if (ph.kind !== 'directory') continue;
+    if (/^(std|std2|checker|test|down|data|\.)/i.test(person)) continue;
+    for await (const [prob, prh] of ph.entries()) {
+      if (prh.kind !== 'directory') continue;
+      if (prob.startsWith('.')) continue;
+      for await (const [fn, fh] of prh.entries()) {
+        if (fh.kind !== 'file' || !CODE_EXTS.test(fn)) continue;
+        let file;
+        try { file = await fh.getFile(); } catch (e) { continue; }
+        out.push({ person, prob, fileName: fn, lastModified: file.lastModified, size: file.size, handle: fh });
+      }
+    }
+  }
+  return out;
+}
+
+/* 一条源码是否收录：当天 11:55 前，或本题 100 分 */
+function codeAccept(entry, date, score) {
+  const st = stampOf(entry.lastModified);
+  const inTime = st.date === date && st.time <= CODE_DEADLINE;
+  return { ok: inTime || Number(score) >= 100, time: st.time, inTime, full: Number(score) >= 100 };
+}
+
+/* 统计当前日期下能收多少份（给界面提示用） */
+function dirCodeStats(date) {
+  if (!pending || !pending.codeEntries || !date) return null;
+  const byName = new Map(pending.rows.map(r => [r.name, r]));
+  let ok = 0, total = pending.codeEntries.length;
+  for (const e of pending.codeEntries) {
+    const row = byName.get(e.person);
+    if (!row) continue;
+    const pIdx = pending.problems.findIndex(p => String(p).toLowerCase() === e.prob.toLowerCase());
+    if (pIdx < 0) continue;
+    if (codeAccept(e, date, row.scores[pIdx]).ok) ok++;
+  }
+  return { ok, total };
+}
+
+function renderDirStatus(msg) {
+  $('dirStatus').innerHTML = msg;
+}
+
+function updateDirHint() {
+  const el = $('dirCodeHint');
+  if (!el || !pending || !pending.codeEntries) return;
+  const date = $('cDate').value;
+  if (!date) { el.textContent = '（填了比赛日期才能算能收多少份源码）'; return; }
+  const st = dirCodeStats(date);
+  el.textContent = st ? `按 ${date} 判定：可收录源码 ${st.ok} 份 / 共 ${st.total} 份文件` : '';
+}
+
+async function pickContestDir() {
+  if (!canEdit()) { toast('请先登录管理员（设置 → 管理员登录）'); return; }
+  if (!window.showDirectoryPicker) { toast('这个浏览器不支持选文件夹，请用 Chrome / Edge'); return; }
+
+  let root;
+  try { root = await window.showDirectoryPicker({ mode: 'read' }); }
+  catch (e) { return; }               // 用户取消
+
+  renderDirStatus('<span class="muted">正在扫描文件夹…</span>');
+  try {
+    const htmlHandle = await findResultHtml(root);
+    if (!htmlHandle) throw new Error('没找到 result.html（比赛成绩表）');
+    const text = decodeBytes(await (await htmlHandle.getFile()).arrayBuffer());
+    const parsed = parseLemonHTML(text, htmlHandle.name);
+
+    let srcDir = null;
+    for (const n of ['source', 'src']) {
+      try { srcDir = await root.getDirectoryHandle(n, { create: false }); break; } catch (e) {}
+    }
+    const entries = srcDir ? await scanSourceDir(srcDir) : [];
+
+    pending = {
+      source: parsed.source,
+      contestName: parsed.contestName || root.name,
+      date: '',
+      weight: 1,
+      problems: parsed.problems,
+      rows: parsed.rows.map(r => {
+        const auto = findUserByName(r.name);
+        return { ...r, userId: auto ? auto.id : null, action: auto ? 'link' : 'new' };
+      }),
+      dir: root,
+      codeEntries: entries
+    };
+
+    const matched = pending.rows.filter(r => r.action === 'link').length;
+    renderDirStatus(
+      `<span class="match-ok">✔ 已读取「${esc(root.name)}」</span>　成绩 ${pending.rows.length} 人 · ` +
+      `${pending.problems.length} 题（${pending.problems.map(esc).join(' / ')}）· ` +
+      `源码文件 ${entries.length} 份${srcDir ? '' : '（没找到 source/ 目录）'}<br>` +
+      `<span class="muted">自动匹配 ${matched} 人，待确认 ${pending.rows.length - matched} 人。` +
+      `填写比赛日期后，这里会实时显示能收多少份源码。</span>` +
+      `<div id="dirCodeHint" class="muted" style="margin-top:6px"></div>`
+    );
+
+    $('cName').value = pending.contestName;
+    $('cDate').value = '';
+    $('cWeight').value = 1;
+    $('cardContest').style.display = 'block';
+    $('cardPreview').style.display = 'block';
+    renderPreview();
+    $('cardContest').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (err) {
+    console.error(err);
+    renderDirStatus(`<span style="color:var(--red)">✖ ${esc(err.message)}</span>`);
+    $('cardContest').style.display = 'none';
+    $('cardPreview').style.display = 'none';
+  }
+}
+
+/* 按比赛日期 + 分数筛出要收录的源码，一人一题只留一份 */
+async function collectDirCodes(entries, contest) {
+  const byName = new Map(contest.results.map(r => [r.rawName, r]));
+  const chosen = new Map();       // "pIdx|uid" -> entry
+
+  for (const e of entries) {
+    const row = byName.get(e.person);
+    if (!row) continue;                                   // 榜上没有这个人，忽略
+    const pIdx = contest.problems.findIndex(p => String(p).toLowerCase() === e.prob.toLowerCase());
+    if (pIdx < 0) continue;
+    const acc = codeAccept(e, contest.date, row.scores[pIdx]);
+    if (!acc.ok) continue;
+    e.basis = acc.inTime ? 'time' : 'full';
+
+    const key = pIdx + '|' + row.userId;
+    const prev = chosen.get(key);
+    if (!prev) { chosen.set(key, e); continue; }
+    // 优先正名文件（题目名.cpp），其次取更大的那份
+    const exact = n => String(n).toLowerCase() === String(contest.problems[pIdx]).toLowerCase() + '.cpp';
+    if (exact(e.fileName) && !exact(prev.fileName)) chosen.set(key, e);
+    else if (exact(e.fileName) === exact(prev.fileName) && e.size > prev.size) chosen.set(key, e);
+  }
+
+  const codes = {};
+  for (const [key, e] of chosen) {
+    const [pIdxStr, uidStr] = key.split('|');
+    const pName = contest.problems[+pIdxStr];
+    try {
+      const f = await e.handle.getFile();
+      const src = await f.text();
+      (codes[pName] = codes[pName] || {})[uidStr] = {
+        t: e.basis === 'time' ? stampOf(e.lastModified).time : null,
+        basis: e.basis,
+        bytes: f.size,
+        lines: src.split('\n').length,
+        src,
+      };
+    } catch (err) { /* 单个文件读失败就跳过 */ }
+  }
+  return codes;
+}
+
+async function uploadCodes(contestKey, codes, contest) {
+  if (!CLOUD.token) return false;
+  try {
+    const r = await fetch('api/codes?contest=' + encodeURIComponent(contestKey), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Token': CLOUD.token },
+      body: JSON.stringify({ name: contest.name, date: contest.date, problems: contest.problems, codes }),
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    return j.count || 0;
+  } catch (e) {
+    toast('源码上传失败：' + e.message);
+    return false;
+  }
+}
+
+/* ============================================================
  *  4. 导入流程
  * ============================================================ */
 let pending = null;
@@ -1510,7 +1880,7 @@ function renderPreview() {
   });
 }
 
-function confirmImport() {
+async function confirmImport() {
   if (!canEdit()) return;
   if (!pending) return;
 
@@ -1582,12 +1952,29 @@ function confirmImport() {
   state.contests.push(contest);
   recalculateAll();
 
+  // 目录导入的源码：先存着，state 清空后再收集
+  const dirEntries = (pending.codeEntries && pending.codeEntries.length) ? pending.codeEntries : null;
+  const contestKey = name + '|' + date;
+
   pending = null;
   resetImportUI();
   renderAll();
+
+  let codeCount = 0;
+  if (dirEntries) {
+    toast('正在整理并上传源码…', 4000);
+    const codes = await collectDirCodes(dirEntries, contest);
+    codeCount = Object.keys(codes).reduce((s, p) => s + Object.keys(codes[p]).length, 0);
+    if (codeCount) {
+      await uploadCodes(contestKey, codes, contest);
+      CODE_INDEX = null;              // 索引变了，重新拉
+      await loadCodeIndex();
+    }
+  }
+
   switchTab('contests');
-  showContest(contest.id);
-  toast(`已导入「${name}」，共 ${added} 人`);
+  await showContest(contest.id);
+  toast(`已导入「${name}」，共 ${added} 人${codeCount ? ` · 源码 ${codeCount} 份` : ''}`);
 }
 
 function resetImportUI() {
@@ -1596,6 +1983,7 @@ function resetImportUI() {
   $('parseStatus').innerHTML = '';
   $('fileInput').value = '';
   $('previewTable').innerHTML = '';
+  $('dirStatus').innerHTML = '';
 }
 
 /* ============================================================
@@ -2535,19 +2923,36 @@ function contestBoard(c) {
   return { rows, hiddenRows, shownRank };
 }
 
-function showContest(id) {
+async function showContest(id) {
   const c = state.contests.find(x => x.id === id);
   if (!c) return;
+
+  await loadCodeIndex();                 // 源码索引，一次加载后缓存
 
   // 隐藏选手照常进榜单、照常占名次、不作淡化，只是不参与 Rating 结算
   const { rows, hiddenRows, shownRank } = contestBoard(c);
   const cheatCount = rows.filter(isCheatRow).length;
 
+  // 源码覆盖率：本场一共 rows.length * 题数 个格子，其中多少有源码
+  const cm = codeIndexFor(c);
+  const cellTotal = rows.length * c.problems.length;
+  let cellGot = 0;
+  if (cm) {
+    for (const r of rows) {
+      for (let j = 0; j < c.problems.length; j++) {
+        if (codeMeta(c, j, r.userId)) cellGot++;
+      }
+    }
+  }
+  const codeInfo = cm
+    ? ` · 源码 <b>${cellGot}</b>/${cellTotal}${cellGot < cellTotal ? `（其余 Data lost）` : ''}`
+    : ' · 本场无源码存档';
+
   const html = `
     <div class="toolbar">
       <span class="muted">📅 ${esc(c.date)} · 权重 ${c.weight} · 共 ${rows.length} 人参赛${
         cheatCount ? ` · ${cheatCount} 人作弊（总分 ${CHEAT_SCORE}）` : ''}${
-        hiddenRows.length ? ` · ${hiddenRows.length} 人 unrated（不参与 Rating）` : ''}</span>
+        hiddenRows.length ? ` · ${hiddenRows.length} 人 unrated（不参与 Rating）` : ''}${codeInfo}</span>
       <div class="spacer"></div>
       <button class="btn small" id="exportContestBtn" title="导出成一个可以发给别人的独立 HTML 文件">📤 导出分享</button>
       <button class="btn small primary" id="editContestBtn">✏️ 勘误编辑</button>
@@ -2571,10 +2976,20 @@ function showContest(id) {
             const cheated = isCheatRow(r);
             // 每题满分 100，按分数段上色（0-29 红 / 30-49 橙 / 50-79 黄 / 80-100 绿）
             // 单题作弊的格子标红加粗，但分数保持原值
-            const scoreCells = (r.scores || []).map((s, j) =>
-              isProblemCheated(r, j)
-                ? `<td class="num"><b class="cheat-problem" title="本题作弊：分数保留，本场总分 -1">${s}</b></td>`
-                : `<td class="num" style="color:${scoreColor(s)}">${s}</td>`).join('');
+            const scoreCells = (r.scores || []).map((s, j) => {
+              if (isProblemCheated(r, j))
+                return `<td class="num"><b class="cheat-problem" title="本题作弊：分数保留，本场总分 -1">${s}</b></td>`;
+              const sc = scoreClass(s);
+              const m = codeMeta(c, j, r.userId);
+              if (m)
+                return `<td class="num score-cell ${sc}"
+                          data-code-uid="${r.userId}" data-code-p="${j}"
+                          title="点击查看源码 · ${codeBasisText(m)} · ${m.lines} 行">${s}</td>`;
+              if (!cm) return `<td class="num ${sc}">${s}</td>`;   // 本场压根没存档，不做灰化
+              // 只有「本该有代码却没留存」才标 Data lost：满分却没代码。0 分本来就不该有代码
+              if (!(Number(s) >= 100)) return `<td class="num ${sc}">${s}</td>`;
+              return `<td class="num ${sc} score-lost" title="Data lost：这题的源码没有留存">${s}</td>`;
+            }).join('');
             const cheatTag = cheated
               ? ` <span class="cheat-tag" title="作弊：本场总分 -1">🔨 作弊</span>`
               : '';
@@ -2618,14 +3033,25 @@ function showContest(id) {
 
   openModal(c.name, html);
 
+  // 点分数看源码
+  $('modalBody').querySelectorAll('td.score-cell').forEach(td => {
+    td.addEventListener('click', () => {
+      openCodeView(id, parseInt(td.dataset.codeP, 10), parseInt(td.dataset.codeUid, 10));
+    });
+  });
+
   $('exportContestBtn').onclick = () => exportContestHtml(id);
   $('editContestBtn').onclick = () => editContest(id);
   $('redateBtn').onclick = () => {
     if (!canEdit()) return;
     const nd = prompt('输入新的比赛日期 (YYYY-MM-DD)', c.date);
     if (!nd || !/^\d{4}-\d{2}-\d{2}$/.test(nd)) return;
+    if (nd === c.date) return;
+    const oldKey = codeKeyOf(c);
+    const hadCodes = !!(CODE_INDEX && CODE_INDEX.contests[oldKey]);
     pushSnapshot();
     c.date = nd;
+    if (hadCodes) c.codeKey = oldKey;      // 源码索引键钉住旧值，否则改日期后代码点不开
     recalculateAll();
     renderAll();
     showContest(id);
@@ -3019,6 +3445,11 @@ function editContest(id) {
     </p>` : ''}
     <div class="toolbar">
       <label style="flex-direction:row;align-items:center;gap:6px">
+        <span style="font-size:13px">比赛名</span>
+        <input type="text" id="editName" value="${esc(c.name)}" style="width:180px"
+               title="改名不影响成绩和 Rating，只改显示名；已收录的源码会跟着走">
+      </label>
+      <label style="flex-direction:row;align-items:center;gap:6px">
         <span style="font-size:13px">日期</span>
         <input type="date" id="editDate" value="${esc(c.date)}" style="width:auto">
       </label>
@@ -3152,7 +3583,16 @@ function editContest(id) {
   $('editSave').onclick = () => {
     const nd = $('editDate').value;
     if (!nd) { toast('日期不能为空'); return; }
+    const nn = ($('editName').value || '').trim();
+    if (!nn) { toast('比赛名不能为空'); return; }
     const nw = parseFloat($('editWeight').value) || 1;
+
+    // 改名/改日期前先把源码索引的旧键钉住，否则已收录的代码会点不开
+    const origName = c.name, origDate = c.date;
+    const oldKey = codeKeyOf(c);
+    const hadCodes = !!(CODE_INDEX && CODE_INDEX.contests[oldKey]);
+    const dup = state.contests.find(x => x.id !== c.id && x.name === nn && x.date === nd);
+    if (dup && !confirm(`已经有一场「${nn}」（${nd}）了。\n两场同名同日期会让源码索引对不上，确定继续吗？`)) return;
 
     pushSnapshot();
 
@@ -3202,14 +3642,18 @@ function editContest(id) {
       return;
     }
 
+    c.name = nn;
     c.date = nd;
     c.weight = nw;
     c.results = newResults;
+    // 名字或日期变了 → 旧索引键钉进 codeKey，源码照旧能看
+    if ((nn !== origName || nd !== origDate) && hadCodes) c.codeKey = oldKey;
+    else if (nn === origName && nd === origDate) delete c.codeKey;
 
     recalculateAll();
     renderAll();
     showContest(id);
-    toast('已保存并重算全部 Rating');
+    toast(nn !== origName ? `已改名为「${nn}」并重算全部 Rating` : '已保存并重算全部 Rating');
   };
 }
 
@@ -3745,13 +4189,687 @@ function openModal(title, html) {
 function closeModal() { $('modal').style.display = 'none'; }
 
 /* ============================================================
+ *  6.5 源码公开：比赛详情里点分数看选手代码
+ *      索引在 codes/index.json，文件是 codes/<日期>/<题目>/<userId>.cpp
+ *      只收「比赛当天 11:55 及之前」保存的文件，其余判为补题不公开
+ * ============================================================ */
+let CODE_INDEX = null;
+let CODE_CURRENT = null;
+
+async function loadCodeIndex() {
+  if (CODE_INDEX) return CODE_INDEX;
+  const idx = { contests: {} };
+
+  // ① 随站点一起部署的静态源码（批量整理的那批）
+  try {
+    const r = await fetch('codes/index.json', { cache: 'no-store' });
+    if (r.ok) {
+      const j = await r.json();
+      for (const [k, v] of Object.entries(j.contests || {})) { v.store = 'static'; idx.contests[k] = v; }
+    }
+  } catch (e) { /* 没有静态源码也不影响 */ }
+
+  // ② 后台「目录导入」传上来的，存在 KV 里，同场次优先
+  try {
+    const r = await fetch('api/codes', { cache: 'no-store' });
+    if (r.ok) {
+      const j = await r.json();
+      for (const [k, v] of Object.entries(j.contests || {})) { v.store = 'kv'; idx.contests[k] = v; }
+    }
+  } catch (e) { /* 后端没有这个接口就跳过 */ }
+
+  CODE_INDEX = idx;
+  return idx;
+}
+
+/* 取本场源码索引；用「比赛名|日期」做键，改了 id 也不会失效。
+ * ★ 改名/改日期后这个键就对不上了，所以改之前会把旧键存进 c.codeKey 钉住，
+ *   源码照旧能点开（详见 renameContest / 勘误保存）。 */
+function codeKeyOf(c) {
+  if (!c) return '';
+  return c.codeKey || (c.name + '|' + c.date);
+}
+function codeIndexFor(c) {
+  if (!CODE_INDEX || !c) return null;
+  return CODE_INDEX.contests[codeKeyOf(c)] || null;
+}
+
+/* 收录依据：按时间收的写"保存于"，按满分收的只写"满分收录"（时间戳可能是拷贝时间，不可信） */
+function codeBasisText(m) {
+  if (!m) return '';
+  const out = [];
+  if (m.basis === 'full') {
+    out.push('满分收录');
+    if (m.mt) out.push(`文件时间 ${m.mt}`);
+    else if (m.t) out.push(`保存于 ${m.t}`);
+  } else if (m.t) {
+    out.push(`保存于 ${m.t}`);
+    if (m.mt && m.mt.slice(11) !== m.t) out.push(`文件时间 ${m.mt}`);
+  } else if (m.mt) {
+    out.push(`文件时间 ${m.mt}`);
+  }
+  return out.join(' · ');
+}
+
+/* 某选手某题的源码元信息
+ * ★ 「满分收录」必须用当前成绩复核：索引是构建时生成的，成绩改了索引就可能是旧的。
+ *   分数已经不是满分了，就不认这条，免得出现「0 分还标着满分收录」。 */
+function codeMeta(c, pIdx, userId) {
+  const cm = codeIndexFor(c);
+  if (!cm) return null;
+  const p = c.problems[pIdx];
+  const m = (cm.codes[p] && cm.codes[p][userId]) || null;
+  if (!m) return null;
+  if (m.basis === 'full') {
+    const row = (c.results || []).find(r => r.userId === userId);
+    const sc = row ? Number((row.scores || [])[pIdx]) : 0;
+    if (!(sc >= 100)) return null;
+  }
+  return m;
+}
+
+const CPP_KW = new Set(('alignas alignof asm auto bool break case catch char class const constexpr '
+  + 'continue decltype default delete do double else enum explicit export extern false float for '
+  + 'friend goto if inline int long mutable namespace new noexcept nullptr operator private protected '
+  + 'public register reinterpret_cast return short signed sizeof static struct switch template this '
+  + 'throw true try typedef typename union unsigned using virtual void volatile while size_t '
+  + 'string vector map set pair queue stack deque priority_queue sort cout cin endl scanf printf '
+  + 'memset memcpy max min swap abs unique_ptr make_pair INT_MAX LLONG_MAX long long unsigned')
+  .split(/\s+/));
+
+const escCode = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+/* 极简 C++ 高亮：够看，不引第三方库 */
+let HL_IN_BLOCK = false;
+function hlLine(line) {
+  let out = '', i = 0;
+  while (i < line.length) {
+    if (HL_IN_BLOCK) {
+      const e = line.indexOf('*/', i);
+      if (e < 0) return out + `<span class="cmt">${escCode(line.slice(i))}</span>`;
+      out += `<span class="cmt">${escCode(line.slice(i, e + 2))}</span>`;
+      i = e + 2; HL_IN_BLOCK = false; continue;
+    }
+    const two = line.slice(i, i + 2);
+    if (two === '//') return out + `<span class="cmt">${escCode(line.slice(i))}</span>`;
+    if (two === '/*') {
+      const e = line.indexOf('*/', i + 2);
+      if (e < 0) { HL_IN_BLOCK = true; return out + `<span class="cmt">${escCode(line.slice(i))}</span>`; }
+      out += `<span class="cmt">${escCode(line.slice(i, e + 2))}</span>`;
+      i = e + 2; continue;
+    }
+    const ch = line[i];
+    if (ch === '"' || ch === "'") {
+      let j = i + 1;
+      while (j < line.length) {
+        if (line[j] === '\\') { j += 2; continue; }
+        if (line[j] === ch) { j++; break; }
+        j++;
+      }
+      out += `<span class="str">${escCode(line.slice(i, j))}</span>`; i = j; continue;
+    }
+    if (ch === '#' && !line.slice(0, i).trim()) return out + `<span class="pre">${escCode(line.slice(i))}</span>`;
+    if (/[A-Za-z_]/.test(ch)) {
+      let j = i;
+      while (j < line.length && /[A-Za-z0-9_]/.test(line[j])) j++;
+      const w = line.slice(i, j);
+      if (CPP_KW.has(w)) out += `<span class="kw">${w}</span>`;
+      else {
+        let k = j;
+        while (k < line.length && line[k] === ' ') k++;
+        out += (line[k] === '(') ? `<span class="fn">${w}</span>` : escCode(w);
+      }
+      i = j; continue;
+    }
+    if (/[0-9]/.test(ch)) {
+      let j = i;
+      while (j < line.length && /[0-9a-fA-FxX.]/.test(line[j])) j++;
+      out += `<span class="num">${line.slice(i, j)}</span>`; i = j; continue;
+    }
+    out += escCode(ch); i++;
+  }
+  return out;
+}
+
+function renderCode(src) {
+  HL_IN_BLOCK = false;
+  const lines = src.replace(/\r\n?/g, '\n').replace(/\t/g, '    ').split('\n');
+  return lines.map((l, i) => `<span class="ln">${i + 1}</span>${hlLine(l)}`).join('\n');
+}
+
+function closeCode() {
+  $('codeModal').style.display = 'none';
+  CODE_CURRENT = null;
+}
+
+async function openCodeView(contestId, pIdx, userId) {
+  const c = state.contests.find(x => x.id === contestId);
+  if (!c) return;
+  const meta = codeMeta(c, pIdx, userId);
+  if (!meta) return;
+
+  const row = (c.results || []).find(r => r.userId === userId);
+  const u = findUser(userId);
+  const pName = c.problems[pIdx];
+  const score = row ? (row.scores || [])[pIdx] : '-';
+  const who = u ? u.name : (row ? row.rawName : '选手');
+
+  $('codeTitle').textContent = `${who} · ${pName}`;
+  $('codeMeta').textContent = `${c.name}（${c.date}）· 本题 ${score} 分 · ${codeBasisText(meta)} · ${meta.lines} 行 · ${(meta.bytes / 1024).toFixed(1)} KB`;
+  $('codeBody').innerHTML = '<div class="empty" style="color:#94a3b8">加载中…</div>';
+  $('codeFoot').textContent = '收录范围：比赛当天 11:55 及之前保存的源码，或本题拿到满分的源码；补题代码不公开。「文件时间」是该源码文件的最后修改时间。';
+  $('codeModal').style.display = 'flex';
+
+  try {
+    let src;
+    const ck = codeKeyOf(c);
+    const cm = codeIndexFor(c);
+    if (cm && cm.store === 'kv') {
+      // 后台导入的，正文在 KV 里
+      const q = `contest=${encodeURIComponent(ck)}&p=${encodeURIComponent(pName)}&u=${userId}`;
+      const r = await fetch('api/codes?' + q, { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      src = await r.text();
+    } else {
+      const r = await fetch('codes/' + meta.file, { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      src = await r.text();
+    }
+    $('codeBody').innerHTML = `<pre class="code-pre">${renderCode(src)}</pre>`;
+    $('codeBody').scrollTop = 0;
+    CODE_CURRENT = { src, filename: `${who}_${pName}_${c.name}.cpp` };
+  } catch (e) {
+    $('codeBody').innerHTML = `<div class="empty" style="color:#f87171">源码加载失败：${esc(e.message)}</div>`;
+    CODE_CURRENT = null;
+  }
+}
+
+
+/* ============================================================
+ *  6.9 反作弊：代码雷同检测
+ *
+ *  思路与 MOSS 一致，但全部在前端跑，不依赖任何外部服务：
+ *    1) 归一化  去注释 / 字符串内容 / 预处理指令；数字 → N；非关键字标识符 → V
+ *               这样改名字、加空格、重排版都逃不掉
+ *    2) 指纹    连续 5 个 token 做滚动哈希，再用 Winnowing（窗口 4 取最小）降采样
+ *    3) 相似度  指纹交集 / 包含度 + Jaccard 加权，只在「同场同题」内两两比
+ *    4) 判定    只给建议，管理员点「判定作弊」才写入 cheatedProblems
+ *
+ *  结果行里保存 dupA / dupB（各自的重合行号集合），对比弹窗据此高亮。
+ * ============================================================ */
+const AC = {
+  k: 5,              // k-gram 大小
+  win: 4,            // winnowing 窗口
+  minTok: 120,       // token 少于这个数不参与（空壳/板子比出来全是噪声）
+  minFp: 40,         // 指纹少于这个数同理
+  cache: new Map(),  // `${场次}|${题目}|${uid}` → { src, tok, fp, sig }
+  running: false,
+  rows: [],
+  scope: 'all',
+  threshold: 55,
+};
+
+/* 逐行剥掉注释 / 字符串内容 / 预处理指令，保留行号 */
+function acStrip(src) {
+  const raw = String(src || '').replace(/\r\n?/g, '\n').split('\n');
+  const out = [];
+  let inBlock = false;
+  for (let ln = 0; ln < raw.length; ln++) {
+    const s = raw[ln];
+    let res = '', i = 0;
+    while (i < s.length) {
+      if (inBlock) {
+        const e = s.indexOf('*/', i);
+        if (e < 0) { i = s.length; break; }
+        i = e + 2; inBlock = false; continue;
+      }
+      const two = s.slice(i, i + 2);
+      if (two === '//') break;
+      if (two === '/*') { inBlock = true; i += 2; continue; }
+      const c = s[i];
+      if (c === '"' || c === "'") {
+        let j = i + 1;
+        while (j < s.length) {
+          if (s[j] === '\\') { j += 2; continue; }
+          if (s[j] === c) { j++; break; }
+          j++;
+        }
+        res += '\u0001';          // 字符串/字符字面量 → 占位符
+        i = j; continue;
+      }
+      res += c; i++;
+    }
+    if (/^\s*#/.test(res)) { out.push({ line: ln + 1, text: '' }); continue; }
+    out.push({ line: ln + 1, text: res });
+  }
+  return out;
+}
+
+/* 归一化成 token 流（带行号） */
+function acTokens(lines) {
+  const toks = [];
+  const re = /[A-Za-z_][A-Za-z0-9_]*|\d[\w.]*|\u0001|[^\s]/g;
+  for (const { line, text } of lines) {
+    re.lastIndex = 0;
+    let m;
+    while ((m = re.exec(text))) {
+      const w = m[0];
+      let v;
+      if (w === '\u0001') v = 'S';
+      else if (/^[A-Za-z_]/.test(w)) v = CPP_KW.has(w) ? w : 'V';
+      else if (/^\d/.test(w)) v = 'N';
+      else v = w;
+      toks.push({ v, line });
+    }
+  }
+  return toks;
+}
+
+function acHashStr(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+
+/* 指纹集合：Map<hash, 该片段首次出现的行号> */
+function acFingerprint(toks) {
+  const { k, win } = AC;
+  const fp = new Map();
+  if (toks.length < k) return { fp, tok: toks.length };
+
+  const hs = [];
+  for (let i = 0; i + k <= toks.length; i++) {
+    let s = '';
+    for (let j = 0; j < k; j++) s += toks[i + j].v + '|';
+    hs.push({ h: acHashStr(s), line: toks[i].line });
+  }
+  if (hs.length <= win) {
+    for (const x of hs) if (!fp.has(x.h)) fp.set(x.h, x.line);
+    return { fp, tok: toks.length };
+  }
+  let last = -1;
+  for (let i = 0; i + win <= hs.length; i++) {
+    let best = i;
+    for (let j = i + 1; j < i + win; j++) if (hs[j].h < hs[best].h) best = j;
+    if (best !== last) {
+      const x = hs[best];
+      if (!fp.has(x.h)) fp.set(x.h, x.line);
+      last = best;
+    }
+  }
+  return { fp, tok: toks.length };
+}
+
+/* 两份代码的相似度；返回各自的重合行号集合，供对比弹窗高亮 */
+function acCompare(A, B) {
+  const swap = A.fp.size > B.fp.size;
+  const small = swap ? B : A, big = swap ? A : B;
+  let inter = 0;
+  const dupSmall = new Set(), dupBig = new Set();
+  for (const [h, line] of small.fp) {
+    const l2 = big.fp.get(h);
+    if (l2 !== undefined) { inter++; dupSmall.add(line); dupBig.add(l2); }
+  }
+  const union = small.fp.size + big.fp.size - inter;
+  const contain = small.fp.size ? inter / small.fp.size : 0;   // 短的那份被覆盖了多少
+  const jac = union ? inter / union : 0;
+  // 长度悬殊要打折：一段 50 token 的板子被 800 token 的完整代码「完全包含」，
+  // 包含度会是 100%，但那不是抄袭，只是它太短。ratio 越小惩罚越重。
+  const ratio = Math.min(A.tok, B.tok) / Math.max(A.tok, B.tok);
+  const lenFactor = ratio >= 0.5 ? 1 : 0.35 + ratio * 1.3;
+  const score = Math.round((contain * 0.7 + jac * 0.3) * 100 * lenFactor);
+  return {
+    score, contain, jac, inter, ratio,
+    dupA: swap ? dupBig : dupSmall,
+    dupB: swap ? dupSmall : dupBig,
+    sizes: [A.fp.size, B.fp.size],
+  };
+}
+
+/* 并发池 */
+async function acPool(items, limit, fn) {
+  let i = 0;
+  const n = Math.min(limit, items.length) || 1;
+  await Promise.all(Array.from({ length: n }, async () => {
+    while (i < items.length) { const it = items[i++]; await fn(it); }
+  }));
+}
+const acYield = () => new Promise(r => setTimeout(r, 0));
+
+/* 取一份源码并算出指纹（带内存缓存，同一会话内重复跑很快） */
+async function acLoadUnit(c, cm, p, uid) {
+  const ck = codeKeyOf(c);
+  const key = `${ck}|${p}|${uid}`;
+  if (AC.cache.has(key)) return AC.cache.get(key);
+
+  let src;
+  if (cm.store === 'kv') {
+    const q = `contest=${encodeURIComponent(ck)}&p=${encodeURIComponent(p)}&u=${uid}`;
+    const r = await fetch('api/codes?' + q, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    src = await r.text();
+  } else {
+    const meta = cm.codes[p] && cm.codes[p][uid];
+    if (!meta || !meta.file) throw new Error('索引里没有这份文件');
+    const r = await fetch('codes/' + meta.file, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    src = await r.text();
+  }
+  const toks = acTokens(acStrip(src));
+  const { fp } = acFingerprint(toks);
+  const rec = { src, tok: toks.length, fp, sig: acHashStr(toks.map(t => t.v).join('')) };
+  AC.cache.set(key, rec);
+  return rec;
+}
+
+function acUserName(g, uid) {
+  const u = findUser(Number(uid));
+  if (u) return u.name;
+  const r = (g.c.results || []).find(x => x.userId === Number(uid));
+  return r ? (r.rawName || ('#' + uid)) : ('#' + uid);
+}
+function acRowOf(g, uid) {
+  return (g.c.results || []).find(x => x.userId === Number(uid)) || null;
+}
+const acIsMarked = (g, uid) => { const r = acRowOf(g, uid); return r ? isProblemCheated(r, g.pIdx) : false; };
+
+/* 填充范围下拉框 */
+async function acInit() {
+  if (!canEdit()) return;
+  try { await loadCodeIndex(); } catch (e) {}
+  const sel = $('acScope');
+  if (!sel) return;
+  const cur = AC.scope;
+  const opts = ['<option value="all">全部有源码的场次</option>'];
+  const list = state.contests
+    .filter(c => codeIndexFor(c))
+    .sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id);
+  for (const c of list) {
+    const cm = codeIndexFor(c);
+    const n = Object.values(cm.codes || {}).reduce((s, m) => s + Object.keys(m).length, 0);
+    opts.push(`<option value="${c.id}">${esc(c.name)}（${esc(c.date)}）· ${n} 份</option>`);
+  }
+  sel.innerHTML = opts.join('');
+  if (cur !== 'all' && list.some(c => String(c.id) === cur)) sel.value = cur;
+  else { sel.value = 'all'; AC.scope = 'all'; }
+}
+
+/* 主流程 */
+async function acRun() {
+  if (!canEdit()) { toast('需要管理员登录后才能跑检测'); return; }
+  if (AC.running) { toast('正在检测中，请稍候'); return; }
+
+  AC.running = true;
+  const btn = $('btnAcRun');
+  if (btn) btn.disabled = true;
+  AC.rows = [];
+  $('acResults').innerHTML = '';
+  $('acSummary').innerHTML = '';
+  $('acProgressWrap').style.display = 'block';
+  const setProg = (pct, txt) => {
+    $('acProgBar').style.width = Math.max(0, Math.min(100, pct)) + '%';
+    $('acProgTxt').textContent = txt;
+  };
+  setProg(2, '正在读取源码索引…');
+
+  try {
+    await loadCodeIndex();
+
+    // ① 目标场次
+    const targets = [];
+    for (const c of state.contests) {
+      const cm = codeIndexFor(c);
+      if (!cm || !cm.codes) continue;
+      if (AC.scope !== 'all' && String(c.id) !== AC.scope) continue;
+      targets.push({ c, cm });
+    }
+    if (!targets.length) { setProg(0, '所选范围还没有源码存档。'); return; }
+
+    // ② 按「场次 + 题目」分组，组内至少 2 人才有意义
+    const groups = [];
+    for (const { c, cm } of targets) {
+      for (const p of Object.keys(cm.codes)) {
+        const pIdx = (c.problems || []).findIndex(x => String(x).toLowerCase() === String(p).toLowerCase());
+        if (pIdx < 0) continue;
+        const uids = Object.keys(cm.codes[p] || {});
+        if (uids.length < 2) continue;
+        groups.push({ c, cm, p, pIdx, uids, cache: {} });
+      }
+    }
+    const totalFiles = groups.reduce((s, g) => s + g.uids.length, 0);
+    if (!totalFiles) { setProg(0, '没有可比对的源码（每组至少要有 2 份）。'); return; }
+
+    // ③ 拉源码 + 指纹
+    let done = 0, failed = 0;
+    const queue = [];
+    for (const g of groups) for (const uid of g.uids) queue.push({ g, uid });
+    setProg(3, `读取源码 0/${totalFiles}`);
+    await acPool(queue, 6, async ({ g, uid }) => {
+      try { g.cache[uid] = await acLoadUnit(g.c, g.cm, g.p, uid); }
+      catch (e) { failed++; g.cache[uid] = null; }
+      done++;
+      if (done % 4 === 0 || done === totalFiles) {
+        setProg(3 + done / totalFiles * 67,
+          `读取源码 ${done}/${totalFiles}${failed ? `（失败 ${failed}）` : ''}`);
+      }
+    });
+
+    // ④ 组内两两比对
+    const pairs = [];
+    for (const g of groups) {
+      const uids = g.uids.filter(u => g.cache[u]);
+      for (let i = 0; i < uids.length; i++)
+        for (let j = i + 1; j < uids.length; j++)
+          pairs.push({ g, a: uids[i], b: uids[j] });
+    }
+    if (!pairs.length) { setProg(100, '没有可比的源码对。'); return; }
+
+    const rows = [];
+    let skipped = 0;
+    for (let i = 0; i < pairs.length; i++) {
+      const { g, a, b } = pairs[i];
+      const A = g.cache[a], B = g.cache[b];
+      if (A.tok < AC.minTok || B.tok < AC.minTok || A.fp.size < AC.minFp || B.fp.size < AC.minFp) {
+        skipped++;
+      } else {
+        const r = acCompare(A, B);
+        if (r.score >= AC.threshold) rows.push({ ...r, g, a, b });
+      }
+      if (i % 200 === 0) {
+        setProg(70 + i / pairs.length * 30, `比对 ${i}/${pairs.length}（命中 ${rows.length}）`);
+        await acYield();
+      }
+    }
+
+    rows.sort((x, y) => y.score - x.score || y.inter - x.inter);
+    AC.rows = rows;
+    setProg(100, `完成：比对 ${pairs.length} 对，命中 ${rows.length} 对（阈值 ${AC.threshold}%）`
+      + (skipped ? `，跳过 ${skipped} 对（代码太短）` : '') + (failed ? `，${failed} 份读取失败` : ''));
+    renderAcResults();
+  } catch (e) {
+    setProg(100, '检测出错：' + e.message);
+  } finally {
+    AC.running = false;
+    if (btn) btn.disabled = false;
+  }
+}
+
+function renderAcResults() {
+  const box = $('acResults');
+  if (!box) return;
+  if (!AC.rows.length) {
+    $('acSummary').innerHTML = '';
+    box.innerHTML = '<div class="ac-empty">没有超过阈值的配对。把阈值调低一点再试，或者这批代码确实干净。</div>';
+    return;
+  }
+  const hi = AC.rows.filter(r => r.score >= 85).length;
+  const mid = AC.rows.filter(r => r.score >= 65 && r.score < 85).length;
+  $('acSummary').innerHTML = `<p class="muted" style="margin:0 0 10px">
+    共 <b>${AC.rows.length}</b> 对可疑：
+    <span class="ac-pill hi">≥85% ${hi} 对</span>
+    <span class="ac-pill mid">65–84% ${mid} 对</span>
+    <span class="ac-pill lo">&lt;65% ${AC.rows.length - hi - mid} 对</span>
+    　点「对比」看并排代码，红色行是重合片段。</p>`;
+
+  const rowsHtml = AC.rows.map((r, i) => {
+    const na = acUserName(r.g, r.a), nb = acUserName(r.g, r.b);
+    const markA = acIsMarked(r.g, r.a), markB = acIsMarked(r.g, r.b);
+    const done = markA || markB;
+    const cls = r.score >= 85 ? 'hi' : r.score >= 65 ? 'mid' : 'lo';
+    const tag = done
+      ? `<span class="ac-done">已判定${markA && markB ? '（双方）' : markA ? `（${esc(na)}）` : `（${esc(nb)}）`}</span>`
+      : `<button class="btn small danger" data-ac-mark="${i}">判定作弊</button>`;
+    return `<tr>
+      <td class="num"><span class="ac-pill ${cls}">${r.score}%</span></td>
+      <td>${esc(r.g.c.name)}</td>
+      <td>${esc(r.g.p)}</td>
+      <td>${esc(na)}</td>
+      <td>${esc(nb)}</td>
+      <td class="num" title="重合指纹 ${r.inter} 个 / 两份分别 ${r.sizes[0]}、${r.sizes[1]} 个">${r.inter}</td>
+      <td style="white-space:nowrap">
+        <button class="btn small" data-ac-diff="${i}">对比</button>
+        ${tag}
+      </td>
+    </tr>`;
+  }).join('');
+
+  box.innerHTML = `<div class="table-wrap" style="max-height:60vh">
+    <table class="tbl">
+      <thead><tr>
+        <th>相似度</th><th>比赛</th><th>题目</th><th>选手 A</th><th>选手 B</th>
+        <th>重合</th><th>操作</th>
+      </tr></thead>
+      <tbody>${rowsHtml}</tbody>
+    </table></div>`;
+}
+
+/* 并排对比：红色高亮重合片段 */
+function acRenderPane(src, dupLines) {
+  HL_IN_BLOCK = false;
+  const lines = String(src || '').replace(/\r\n?/g, '\n').replace(/\t/g, '    ').split('\n');
+  return lines.map((l, i) => {
+    const dup = dupLines && dupLines.has(i + 1);
+    return `<div class="ac-line${dup ? ' dup' : ''}"><span class="ln">${i + 1}</span>`
+         + `<span class="tx">${hlLine(l) || '&nbsp;'}</span></div>`;
+  }).join('');
+}
+
+function acOpenDiff(idx) {
+  const r = AC.rows[idx];
+  if (!r) return;
+  const A = r.g.cache[r.a], B = r.g.cache[r.b];
+  if (!A || !B) { toast('源码已失效，请重新检测'); return; }
+  const na = acUserName(r.g, r.a), nb = acUserName(r.g, r.b);
+  const d = document.createElement('div');
+  d.className = 'code-modal';
+  d.id = 'acDiffModal';
+  d.innerHTML = `
+    <div class="ac-diff-box">
+      <div class="modal-head">
+        <span>${esc(r.g.c.name)} · ${esc(r.g.p)} · 相似度 ${r.score}%
+          <span class="muted" style="font-weight:400;font-size:12px">
+            （包含度 ${(r.contain * 100).toFixed(0)}% · Jaccard ${(r.jac * 100).toFixed(0)}%）
+          </span>
+        </span>
+        <button class="close" id="acDiffClose">×</button>
+      </div>
+      <div class="ac-diff-grid">
+        <div class="ac-pane">
+          <div class="ac-pane-head"><b>${esc(na)}</b>
+            <span class="muted">${A.tok} token · ${A.fp.size} 指纹 · 重合行 ${r.dupA.size}</span></div>
+          <div class="ac-code">${acRenderPane(A.src, r.dupA)}</div>
+        </div>
+        <div class="ac-pane">
+          <div class="ac-pane-head"><b>${esc(nb)}</b>
+            <span class="muted">${B.tok} token · ${B.fp.size} 指纹 · 重合行 ${r.dupB.size}</span></div>
+          <div class="ac-code">${acRenderPane(B.src, r.dupB)}</div>
+        </div>
+      </div>
+      <div class="code-foot">
+        红色行 = 参与重合的片段。若高亮只落在 <code>#include</code> / 快读 / 对拍模板上，多半是撞板子；
+        散落在主体逻辑、且两侧结构一致，才值得怀疑。
+        <button class="btn small danger" id="acDiffMark" style="margin-left:auto">判定作弊</button>
+      </div>
+    </div>`;
+  document.body.appendChild(d);
+  const close = () => d.remove();
+  d.querySelector('#acDiffClose').onclick = close;
+  d.addEventListener('click', e => { if (e.target === d) close(); });
+  d.querySelector('#acDiffMark').onclick = () => { close(); acOpenMark(idx); };
+  const onKey = e => { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', onKey); } };
+  document.addEventListener('keydown', onKey);
+}
+
+/* 判定弹窗：可选只判一方 */
+function acOpenMark(idx) {
+  const r = AC.rows[idx];
+  if (!r) return;
+  const na = acUserName(r.g, r.a), nb = acUserName(r.g, r.b);
+  const doneA = acIsMarked(r.g, r.a), doneB = acIsMarked(r.g, r.b);
+  const html = `
+    <p class="muted" style="margin-top:0">
+      ${esc(r.g.c.name)}（${esc(r.g.c.date)}）· 题目 <b>${esc(r.g.p)}</b> · 相似度
+      <b style="color:#dc2626">${r.score}%</b> · 重合片段 ${r.inter}
+    </p>
+    <p class="muted">勾选要判定为作弊的选手。判定后：该题分数标红，<b>本场总分钉成 ${CHEAT_SCORE}</b>，
+      并立即重算全场 Rating（会掉分）。随时可以在比赛详情里取消。</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin:14px 0">
+      <label style="display:flex;gap:8px;align-items:center;font-size:14px">
+        <input type="checkbox" id="acMarkA" ${doneA ? 'disabled' : 'checked'}>
+        <span>${esc(na)}</span>${doneA ? '<span class="ac-done">（已判定）</span>' : ''}
+      </label>
+      <label style="display:flex;gap:8px;align-items:center;font-size:14px">
+        <input type="checkbox" id="acMarkB" ${doneB ? 'disabled' : 'checked'}>
+        <span>${esc(nb)}</span>${doneB ? '<span class="ac-done">（已判定）</span>' : ''}
+      </label>
+    </div>
+    <div class="actions">
+      <button class="btn danger" id="acMarkOk">确认判定</button>
+      <button class="btn" id="acMarkCancel">取消</button>
+    </div>`;
+  openModal('判定作弊', html);
+  $('acMarkCancel').onclick = () => closeModal();
+  $('acMarkOk').onclick = () => {
+    const uids = [];
+    if ($('acMarkA').checked && !$('acMarkA').disabled) uids.push(Number(r.a));
+    if ($('acMarkB').checked && !$('acMarkB').disabled) uids.push(Number(r.b));
+    if (!uids.length) { toast('至少选一位选手'); return; }
+    acApplyCheat(r.g.c, r.g.pIdx, uids);
+    closeModal();
+    renderAcResults();
+    toast(`已判定 ${uids.length} 人本题作弊，Rating 已重算`);
+  };
+}
+
+/* 写入作弊标记 + 重算 + 同步云端 */
+function acApplyCheat(c, pIdx, uids) {
+  pushSnapshot();
+  let n = 0;
+  for (const uid of uids) {
+    const row = (c.results || []).find(r => r.userId === Number(uid));
+    if (!row) continue;                     // 榜上没有这位选手 → 忽略
+    const set = cheatProblemSet(row);
+    set.add(Number(pIdx));
+    row.cheatedProblems = [...set].sort((a, b) => a - b);
+    n++;
+  }
+  if (!n) { toast('这些选手不在本场榜单里，已忽略'); return; }
+  recalculateAll();
+  renderAll();
+  saveState();
+  scheduleCloudSave();
+}
+
+
+/* ============================================================
  *  7. Tab 切换
  * ============================================================ */
 function switchTab(name) {
-  if (!isAdmin && name === 'import') name = 'rating';   // 没登录看不到导入页
+  if (!isAdmin && (name === 'import' || name === 'anticheat')) name = 'rating';  // 没登录看不到
   currentTab = name;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+  if (name === 'anticheat') acInit();
   renderAll();
 }
 
@@ -4100,6 +5218,10 @@ function bindEvents() {
     if (e.target.files.length) handleFile(e.target.files[0]);
   });
 
+  $('btnPickDir').addEventListener('click', pickContestDir);
+  $('cDate').addEventListener('input', updateDirHint);
+  $('cDate').addEventListener('change', updateDirHint);
+
   $('btnConfirm').addEventListener('click', confirmImport);
   $('btnCancel').addEventListener('click', () => {
     pending = null; resetImportUI(); toast('已取消');
@@ -4107,7 +5229,34 @@ function bindEvents() {
 
   $('modalClose').addEventListener('click', closeModal);
   $('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // 源码弹窗
+  $('codeClose').addEventListener('click', closeCode);
+  $('codeModal').addEventListener('click', e => { if (e.target.id === 'codeModal') closeCode(); });
+  $('codeCopy').addEventListener('click', async () => {
+    if (!CODE_CURRENT) return;
+    try {
+      await navigator.clipboard.writeText(CODE_CURRENT.src);
+      toast('代码已复制');
+    } catch (e) {
+      toast('复制失败，请手动选中');
+    }
+  });
+  $('codeDownload').addEventListener('click', () => {
+    if (!CODE_CURRENT) return;
+    const blob = new Blob([CODE_CURRENT.src], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = CODE_CURRENT.filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if ($('codeModal').style.display !== 'none') closeCode();
+    else closeModal();
+  });
 
   $('btnRollback').addEventListener('click', () => { if (canEdit()) rollback(); });
 
@@ -4155,6 +5304,37 @@ function bindEvents() {
     renderAll();
     loadSettingsUI();
     toast('已清空');
+  });
+
+  /* ---------- 反作弊 ---------- */
+  const acTh = $('acThreshold');
+  if (acTh) {
+    acTh.addEventListener('input', e => {
+      AC.threshold = Number(e.target.value) || 55;
+      $('acThresholdVal').textContent = AC.threshold + '%';
+    });
+  }
+  const acSc = $('acScope');
+  if (acSc) acSc.addEventListener('change', e => { AC.scope = e.target.value; });
+
+  const acRunBtn = $('btnAcRun');
+  if (acRunBtn) acRunBtn.addEventListener('click', acRun);
+
+  const acClearBtn = $('btnAcClear');
+  if (acClearBtn) acClearBtn.addEventListener('click', () => {
+    AC.rows = [];
+    $('acResults').innerHTML = '';
+    $('acSummary').innerHTML = '';
+    $('acProgressWrap').style.display = 'none';
+    toast('已清空检测结果（不影响已判定的作弊标记）');
+  });
+
+  const acRes = $('acResults');
+  if (acRes) acRes.addEventListener('click', e => {
+    const d = e.target.closest('[data-ac-diff]');
+    if (d) { acOpenDiff(Number(d.dataset.acDiff)); return; }
+    const m = e.target.closest('[data-ac-mark]');
+    if (m) { acOpenMark(Number(m.dataset.acMark)); }
   });
 }
 
