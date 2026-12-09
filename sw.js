@@ -4,7 +4,7 @@
  *   · 其它静态资源：网络优先，失败时用缓存（离线也能打开页面）
  * 改版时把 VERSION 加一，旧缓存会自动清掉。
  */
-const VERSION = 'sxyz-rating-v6';   // 2026-12-08 比赛可改名（源码索引键钉住旧值）
+const VERSION = 'sxyz-rating-v14';  // 2026-12-09 反作弊：可整题关闭（假阳性太多时）
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

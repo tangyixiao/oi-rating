@@ -156,6 +156,7 @@ td:has(.edit-pcheat:checked) input.edit-score{color:#d40000;font-weight:700}
        line-height:1;padding:0 4px}
 .close:hover{color:var(--text)}
 .match-ok{color:var(--green)}
+.match-warn{color:var(--red)}
 /* ---------- 源码查看 ---------- */
 td.score-cell{cursor:pointer;text-decoration:underline dotted;text-decoration-color:#93c5fd;
               text-underline-offset:3px}
@@ -215,6 +216,23 @@ td.sc-green{color:#1ea34a}
 .ac-done b{color:#b45309}
 [data-theme="dark"] .ac-done b{color:#fbbf24}
 .ac-empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
+/* 整题关闭：题目开关 */
+.ac-ig-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ac-ig-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:99px;
+            border:1px solid var(--border);background:var(--card);color:var(--text);
+            font-size:13px;cursor:pointer;transition:.15s;user-select:none;font-family:inherit}
+.ac-ig-chip:hover{border-color:#93c5fd}
+.ac-ig-chip b{font-weight:600}
+.ac-ig-chip .n{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ac-ig-chip .st{display:none;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;
+                background:rgba(239,68,68,.14);color:#b91c1c}
+.ac-ig-chip.off{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+.ac-ig-chip.off .st{display:inline-block}
+[data-theme="dark"] .ac-ig-chip.off{background:#3a1a1a;border-color:#7f1d1d;color:#fca5a5}
+[data-theme="dark"] .ac-ig-chip .st{background:rgba(239,68,68,.2);color:#fca5a5}
+.ac-ig-note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7}
+.ac-ig-note b{color:#b45309}
+[data-theme="dark"] .ac-ig-note b{color:#fbbf24}
 /* 并排对比弹窗 */
 .ac-diff-box{background:var(--card);border-radius:12px;width:100%;max-width:1500px;
              max-height:94vh;display:flex;flex-direction:column;overflow:hidden;
@@ -283,10 +301,32 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
     <h2>0. 从比赛目录导入（成绩 + 源码一起）</h2>
     <p class="muted" style="margin-top:-6px">
       直接选中一场比赛的文件夹（里面有 <code>result.html</code> 和 <code>source/</code>），
-      自动解析成绩和选手源码。源码收录规则：<b>比赛当天 11:55 及之前保存</b>，或<b>本题 100 分</b>。
+      自动解析成绩和选手源码。源码收录规则：<b>比赛当天截止时间前保存</b>（常规 11:55，个别场次不同），或<b>本题 100 分</b>。
+      选好文件夹、填了日期后，可以在下方<b>直接指定本场的截止时间</b>，判定会立刻按新时间重算。
+      若文件时间戳在解压 / 复制时被重置（不在比赛当天），可在下方手动决定是否照样收录。
     </p>
     <button class="btn primary" id="btnPickDir">📁 选择比赛文件夹</button>
     <div id="dirStatus" style="margin-top:12px"></div>
+    <div id="dirDeadlineRow" style="display:none;margin-top:12px">
+      <label style="display:block">源码截止时间（本场）
+        <input type="time" id="dirDeadline" style="margin-left:8px" title="本场实际交卷截止时间，用于判定哪些源码算「当天截止前保存」">
+      </label>
+      <div class="muted" id="dirDeadlineHint" style="margin-top:4px"></div>
+    </div>
+    <div id="dirTimeOverrideRow" style="display:none;margin-top:12px">
+      <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer">
+        <input type="checkbox" id="dirTimeOverride" style="margin-top:4px">
+        <span><b>时间戳异常也照样收录</b>：文件的修改时间不在比赛当天（常见于解压 / 复制导致时间被重置）时，
+        仍然把这些源码收进来，标记为「时间不可考」。<br>
+        <span class="muted">不勾选时，只收「当天截止前保存」和「本题满分」的源码。</span></span>
+      </label>
+    </div>
+    <div id="dirPersonMapRow" style="display:none;margin-top:16px">
+      <div><b>目录名对不上榜单的源码</b>
+        <span class="muted">：下面的对应关系默认「不收录」，确认后才能进来</span></div>
+      <div class="muted" id="dirPersonMapHint" style="margin-top:4px"></div>
+      <div class="table-wrap" id="dirPersonMap" style="margin-top:8px"></div>
+    </div>
   </div>
 
   <div class="card">
@@ -526,6 +566,25 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
     </div>
     <div id="acSummary"></div>
     <div id="acResults"></div>
+  </div>
+
+  <div class="card">
+    <h2>🚫 整题关闭反作弊</h2>
+    <p class="muted" style="margin-top:-6px">
+      有的题全员都用同一份板子（或者题目本身就只有一种写法），检测出来会是一大片假阳性，把真正可疑的对淹没掉。
+      在这里把这道题<b>整题关掉</b>：它不再参与两两比对，也不会出现在检测结果里。<br>
+      <b>只影响「检测」，不影响「判定」</b>——已经确认过的作弊标记原样保留。
+      设置跟着数据一起存到云端，换设备 / 换浏览器都一样。
+    </p>
+    <div class="ac-bar">
+      <label>比赛
+        <select id="acIgContest"><option value="">（还没有源码索引）</option></select>
+      </label>
+      <button class="btn small" id="btnAcIgReset">全部恢复</button>
+      <span class="muted" id="acIgStat"></span>
+    </div>
+    <div class="ac-ig-chips" id="acIgProblems"></div>
+    <div class="ac-ig-note" id="acIgNote"></div>
   </div>
 
   <div class="card">
@@ -860,22 +919,72 @@ function renderCloudStatus() {
 
 /* ============================================================
  *  1.6 管理员登录
- *      口令写死在前端，只用来控制界面（导入/编辑/上传的按钮是否出现）；
- *      真正的写入权限仍由服务端的 ADMIN_TOKEN 校验，两边用的是同一个口令。
+ *      前端只保存口令的 SHA-256 摘要；校验通过后明文只留在内存 / 本机存储，
+ *      上传时作为 X-Admin-Token 发出，真正是否放行仍由服务端 ADMIN_TOKEN 判定。
  * ============================================================ */
-const ADMIN_PASS = 'mmaitcy01';
+const ADMIN_PASS_SHA256 = '74bb27c12309199cacb8dd1cc64614f3c21a433d9b0315168abbdbab1f73f27d';
 const ADMIN_FLAG = 'oi-rating-admin';
+const ADMIN_TOKEN_KEY = 'oi-rating-token';
+
+/* SHA-256（同步实现）—— 前端口令只与摘要比对，源码里不出现明文口令 */
+function sha256hex(input) {
+  const K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  const rotr = (x, n) => ((x >>> n) | (x << (32 - n))) >>> 0;
+  const bytes = new TextEncoder().encode(String(input ?? ''));
+  const l = bytes.length;
+  const blk = new Uint8Array((((l + 8) >> 6) + 1) << 6);
+  blk.set(bytes);
+  blk[l] = 0x80;
+  const dv = new DataView(blk.buffer);
+  const bitLen = l * 8;
+  dv.setUint32(blk.length - 8, Math.floor(bitLen / 4294967296));
+  dv.setUint32(blk.length - 4, bitLen >>> 0);
+  const w = new Uint32Array(64);
+  let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  for (let off = 0; off < blk.length; off += 64) {
+    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4);
+    for (let i = 16; i < 64; i++) {
+      const s0 = (rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3)) >>> 0;
+      const s1 = (rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10)) >>> 0;
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (let i = 0; i < 64; i++) {
+      const S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+      const ch = ((e & f) ^ (~e & g)) >>> 0;
+      const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+      const S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+      const mj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+      const t2 = (S0 + mj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0;
+      d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H = [(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,
+         (H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
+  }
+  return H.map(x => x.toString(16).padStart(8, '0')).join('');
+}
 
 let isAdmin = false;
 let currentTab = 'import';
 
 function adminLogin(pass) {
-  if (String(pass ?? '').trim() !== ADMIN_PASS) return false;
+  const p = String(pass ?? '').trim();
+  if (!p || sha256hex(p) !== ADMIN_PASS_SHA256) return false;
   isAdmin = true;
-  CLOUD.token = ADMIN_PASS;
+  CLOUD.token = p;
   try {
     localStorage.setItem(ADMIN_FLAG, '1');
-    localStorage.setItem('oi-rating-token', ADMIN_PASS);
+    localStorage.setItem(ADMIN_TOKEN_KEY, p);
   } catch (e) {}
   renderAdminUI();
   renderAll();
@@ -888,7 +997,7 @@ function adminLogout() {
   CLOUD.token = '';
   try {
     localStorage.removeItem(ADMIN_FLAG);
-    localStorage.removeItem('oi-rating-token');
+    localStorage.removeItem(ADMIN_TOKEN_KEY);
   } catch (e) {}
   renderAdminUI();
   renderAll();
@@ -896,10 +1005,18 @@ function adminLogout() {
 }
 
 function restoreAdmin() {
+  let saved = '';
   try {
-    isAdmin = localStorage.getItem(ADMIN_FLAG) === '1';
-  } catch (e) { isAdmin = false; }
-  CLOUD.token = isAdmin ? ADMIN_PASS : '';
+    saved = localStorage.getItem(ADMIN_TOKEN_KEY) || '';
+    isAdmin = localStorage.getItem(ADMIN_FLAG) === '1'
+      && saved !== ''
+      && sha256hex(saved) === ADMIN_PASS_SHA256;
+    if (!isAdmin) {
+      localStorage.removeItem(ADMIN_FLAG);
+      localStorage.removeItem(ADMIN_TOKEN_KEY);
+    }
+  } catch (e) { isAdmin = false; saved = ''; }
+  CLOUD.token = isAdmin ? saved : '';
 }
 
 /* 同步所有"只有管理员能用"的界面元素 */
@@ -1292,12 +1409,11 @@ function recalculateAll() {
 
   for (const c of contests) {
     // 已隐藏的选手整场剔除：别人的名次 / Performance / 零和都按去掉他之后重算
-    const results = visibleResults(c);
-    if (!results.length) continue;
-
-    // 作弊者：这一场总分钉成 -1（不管各题分填了什么），照常排队、照常算 Rating
+    // 作弊标记对「榜上所有人」生效，包括被隐藏（unrated）的选手。
+    // 他们的总分同样要钉成 -1：否则详情页显示 -1，但 contestBoard 的排序与名次仍按原分算，
+    // 人会留在原来的位置 —— 看起来就是「给 unrated 选手判定作弊没生效」。
     // ★ 必须先把原始总分存进 cheatRawTotal，否则取消作弊时就还不回去了（数据丢失）
-    for (const r of results) {
+    for (const r of (c.results || [])) {
       if (isCheatRow(r)) {
         if (typeof r.cheatRawTotal !== 'number') r.cheatRawTotal = r.total;
         r.total = CHEAT_SCORE;
@@ -1306,6 +1422,10 @@ function recalculateAll() {
         delete r.cheatRawTotal;
       }
     }
+
+    // 隐藏选手整场剔除：只影响 Rating 结算，不影响上面已经定好的作弊总分
+    const results = visibleResults(c);
+    if (!results.length) continue;
 
     assignRanks(results);
 
@@ -1587,6 +1707,89 @@ function parseCCRCSV(text, fileName) {
  * ============================================================ */
 const CODE_EXTS = /\.(cpp|cc|cxx|c|pas|py)$/i;
 const CODE_DEADLINE = '11:55';
+/* 个别场次的截止时间与常规不同，按比赛日期覆盖 */
+const CODE_DEADLINE_BY_DATE = { '2026-11-14': '12:05' };
+function deadlineOf(date) { return CODE_DEADLINE_BY_DATE[date] || CODE_DEADLINE; }
+
+/* ---------- 目录名 ↔ 榜单姓名 的模糊建议（只给建议，是否采用由管理员确认） ----------
+ * 常见情况：source/ 下的目录名带后缀，如「薛宇翚3」「张三（复件）」「李四 2」。
+ * 归一化后比较；命中只作为下拉框的默认提示，绝不自动生效。
+ */
+function normName(s) {
+  return String(s || '')
+    .normalize('NFKC')
+    .replace(/[（(][^）)]*[）)]/g, '')      // 去掉括号内容：全角/半角、（复件）、(1)
+    .replace(/[\s\u3000]+/g, '')           // 去掉空白
+    .replace(/[-_—－.·]+$/g, '')            // 去掉尾部连接符
+    .replace(/\d+$/g, '')                   // 去掉尾部数字
+    .toLowerCase();
+}
+
+function editDistance(a, b) {
+  const m = a.length, n = b.length;
+  if (!m || !n) return Math.max(m, n);
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++)
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+
+const MAP_KIND_TEXT = {
+  normalized: '去掉尾部数字 / 括号后同名',
+  prefix: '一方是另一方的前缀',
+  typo: '疑似笔误',
+};
+
+/* 返回 { name, score, kind } 或 null；score 越大越可信 */
+function suggestPerson(dirName, names) {
+  const nd = normName(dirName);
+  if (!nd) return null;
+  let best = null;
+  for (const nm of names) {
+    if (nm === dirName) continue;              // 完全同名走精确匹配，不算"对不上"
+    const nn = normName(nm);
+    if (!nn) continue;
+    let score = 0, kind = '';
+    if (nn === nd) { score = 90; kind = 'normalized'; }
+    else if (nn.startsWith(nd) || nd.startsWith(nn)) { score = 70; kind = 'prefix'; }
+    else {
+      const d = editDistance(nn, nd);
+      if (d === 1) { score = 60; kind = 'typo'; }
+      else if (d === 2 && nd.length >= 3) { score = 40; kind = 'typo'; }
+    }
+    if (score && (!best || score > best.score)) best = { name: nm, score, kind };
+  }
+  return best;
+}
+
+/* 一条源码目录属于榜单上的哪一行：精确匹配优先，其次用管理员确认过的对应关系 */
+function rowOfPerson(person, rows, alias) {
+  const byName = new Map(rows.map(r => [r.name, r]));
+  const hit = byName.get(person);
+  if (hit) return hit;
+  const to = alias && alias[person];
+  return to ? (byName.get(to) || null) : null;
+}
+
+/* 扫出所有「对不上榜单」的目录名，供管理员逐个确认 */
+function buildPersonDirs(entries, rows) {
+  const exact = new Set(rows.map(r => r.name));
+  const names = rows.filter(r => r.action !== 'skip').map(r => r.name);
+  const cnt = new Map();
+  for (const e of entries) if (!exact.has(e.person)) cnt.set(e.person, (cnt.get(e.person) || 0) + 1);
+  const dirs = [...cnt].map(([dir, count]) => ({ dir, count }));
+  dirs.sort((a, b) => b.count - a.count || a.dir.localeCompare(b.dir, 'zh'));
+  const suggest = {};
+  for (const d of dirs) {
+    const sug = suggestPerson(d.dir, names);
+    if (sug) suggest[d.dir] = sug;
+  }
+  return { dirs, suggest };
+}
 
 /* 取本地时间戳的日期与时分（用本地时区，跟文件管理器看到的一致） */
 function stampOf(ms) {
@@ -1636,39 +1839,168 @@ async function scanSourceDir(srcDir) {
   return out;
 }
 
-/* 一条源码是否收录：当天 11:55 前，或本题 100 分 */
-function codeAccept(entry, date, score) {
+/* 一条源码是否收录：
+ *   ① 当天截止时间前保存（常规 11:55，个别场次不同）  → basis = time
+ *   ② 本题满分                                     → basis = full（时间不可信也能收）
+ *   ③ 时间戳异常（不在比赛当天），管理员手动勾选「照样收录」→ basis = assume，展示为「时间不可考」
+ * 不勾选时 ③ 一律不收录。
+ * 说明：mtime 是 inode 元数据，解压 / 复制时经常被重置成「现在」，所以不能只信它。
+ */
+function codeAccept(entry, date, score, allowUnknown, deadline) {
   const st = stampOf(entry.lastModified);
-  const inTime = st.date === date && st.time <= CODE_DEADLINE;
-  return { ok: inTime || Number(score) >= 100, time: st.time, inTime, full: Number(score) >= 100 };
+  const lim = deadline || deadlineOf(date);
+  const inTime = st.date === date && st.time <= lim;
+  const full = Number(score) >= 100;
+  let basis = null;
+  if (inTime) basis = 'time';
+  else if (full) basis = 'full';
+  else if (allowUnknown) basis = 'assume';
+  return { ok: !!basis, basis, time: st.time, date: st.date, inTime, full, deadline: lim };
 }
 
-/* 统计当前日期下能收多少份（给界面提示用） */
-function dirCodeStats(date) {
+/* 统计当前日期下能收多少份（给界面提示用）
+ * matched  = 能对上榜单选手且题名匹配的文件数（其余是杂项，永远跳过）
+ * offDate  = 修改时间不在比赛当天的文件数（时间戳被重置的可疑对象）
+ * unknown  = 既不是当天截止前、也不是满分 → 默认不收录，勾选开关后才收（basis=assume）
+ */
+function dirCodeStats(date, allowUnknown, deadline) {
   if (!pending || !pending.codeEntries || !date) return null;
-  const byName = new Map(pending.rows.map(r => [r.name, r]));
-  let ok = 0, total = pending.codeEntries.length;
+  const st = { total: pending.codeEntries.length, matched: 0, inTime: 0, full: 0, unknown: 0, assume: 0, offDate: 0 };
   for (const e of pending.codeEntries) {
-    const row = byName.get(e.person);
+    const row = rowOfPerson(e.person, pending.rows, pending.personAlias);
     if (!row) continue;
     const pIdx = pending.problems.findIndex(p => String(p).toLowerCase() === e.prob.toLowerCase());
     if (pIdx < 0) continue;
-    if (codeAccept(e, date, row.scores[pIdx]).ok) ok++;
+    st.matched++;
+    const acc = codeAccept(e, date, row.scores[pIdx], allowUnknown, deadline);
+    if (acc.date !== date) st.offDate++;
+    if (acc.basis === 'time') st.inTime++;
+    else if (acc.basis === 'full') st.full++;
+    else { st.unknown++; if (allowUnknown) st.assume++; }
   }
-  return { ok, total };
+  st.ok = st.inTime + st.full + st.assume;
+  return st;
 }
 
 function renderDirStatus(msg) {
   $('dirStatus').innerHTML = msg;
 }
 
+/* 目录名对应表：默认「不收录」，管理员选了才生效；建议只作为排序与提示 */
+function renderPersonMap() {
+  const row = $('dirPersonMapRow');
+  const box = $('dirPersonMap');
+  const hint = $('dirPersonMapHint');
+  if (!row || !box) return;
+  if (!pending || !pending.personDirs || !pending.personDirs.length) {
+    row.style.display = 'none'; box.innerHTML = ''; if (hint) hint.textContent = '';
+    return;
+  }
+  row.style.display = '';
+  const names = pending.rows.filter(r => r.action !== 'skip').map(r => r.name);
+  const alias = pending.personAlias || {};
+  const suggest = pending.personSuggest || {};
+  let sugTotal = 0, takenTotal = 0;
+
+  const body = pending.personDirs.map(d => {
+    const sug = suggest[d.dir];
+    if (sug) sugTotal++;
+    const val = alias[d.dir] || '__none__';
+    if (val !== '__none__') takenTotal++;
+    const opts = [`<option value="__none__"${val === '__none__' ? ' selected' : ''}>⛔ 不收录</option>`];
+    const ordered = sug ? [sug.name, ...names.filter(n => n !== sug.name)] : names;
+    for (const n of ordered)
+      opts.push(`<option value="${esc(n)}"${val === n ? ' selected' : ''}>${esc(n)}${sug && sug.name === n ? '（建议）' : ''}</option>`);
+    return `<tr>
+      <td><b>${esc(d.dir)}</b></td>
+      <td class="num">${d.count}</td>
+      <td>${sug ? `${esc(sug.name)} <span class="muted">· ${MAP_KIND_TEXT[sug.kind]}</span>` : '<span class="muted">无相近的名字</span>'}</td>
+      <td><select class="sel-alias" data-dir="${esc(d.dir)}">${opts.join('')}</select></td>
+    </tr>`;
+  }).join('');
+
+  box.innerHTML = `<table class="tbl"><thead><tr>
+      <th>目录名</th><th class="num">文件数</th><th>建议对应</th><th>确认对应到</th>
+    </tr></thead><tbody>${body}</tbody></table>
+    ${sugTotal ? `<div style="margin-top:8px"><button class="btn small" id="btnAliasAll">采用全部建议（${sugTotal}）</button></div>` : ''}`;
+
+  if (hint)
+    hint.textContent = `${pending.personDirs.length} 个目录名对不上榜单`
+      + (sugTotal ? `，其中 ${sugTotal} 个有相近的名字（已列出建议）` : '')
+      + (takenTotal ? `；当前已确认对应 ${takenTotal} 个` : '；未确认的目录里的源码不会收录');
+
+  box.querySelectorAll('select.sel-alias').forEach(sel => {
+    sel.addEventListener('change', e => {
+      const dir = e.target.dataset.dir;
+      pending.personAlias = pending.personAlias || {};
+      if (e.target.value === '__none__') delete pending.personAlias[dir];
+      else pending.personAlias[dir] = e.target.value;
+      renderPersonMap();
+      updateDirHint();
+    });
+  });
+  const all = $('btnAliasAll');
+  if (all) all.addEventListener('click', () => {
+    pending.personAlias = pending.personAlias || {};
+    for (const [dir, sug] of Object.entries(suggest)) pending.personAlias[dir] = sug.name;
+    renderPersonMap();
+    updateDirHint();
+  });
+}
+
+let dirDeadlineTouched = false;   // 用户是否手动改过截止时间（改过就不再跟随日期自动填）
+
+/* 本场导入用的源码截止时间：输入框优先，否则按日期取默认（常规 11:55，个别场次按 CODE_DEADLINE_BY_DATE 覆盖） */
+function dirDeadlineValue(date) {
+  const el = $('dirDeadline');
+  const v = el && el.value ? String(el.value).trim() : '';
+  const m = v.match(/^(\d{1,2}):(\d{2})$/);
+  if (m) return String(m[1]).padStart(2, '0') + ':' + m[2];
+  return deadlineOf(date || '');
+}
+
 function updateDirHint() {
   const el = $('dirCodeHint');
+  const row = $('dirTimeOverrideRow');
+  const box = $('dirTimeOverride');
+  const dlRow = $('dirDeadlineRow');
+  const dlInput = $('dirDeadline');
+  const dlHint = $('dirDeadlineHint');
   if (!el || !pending || !pending.codeEntries) return;
   const date = $('cDate').value;
-  if (!date) { el.textContent = '（填了比赛日期才能算能收多少份源码）'; return; }
-  const st = dirCodeStats(date);
-  el.textContent = st ? `按 ${date} 判定：可收录源码 ${st.ok} 份 / 共 ${st.total} 份文件` : '';
+  const allow = !!(box && box.checked);
+  if (row) row.style.display = 'none';
+
+  // 有源码才需要填截止时间；没手动改过就跟着日期自动填默认值
+  const hasCodes = pending.codeEntries.length > 0;
+  if (dlRow) dlRow.style.display = (hasCodes && date) ? '' : 'none';
+  if (dlInput && !dirDeadlineTouched) dlInput.value = date ? deadlineOf(date) : '';
+
+  if (!date) { el.textContent = '（填了比赛日期才能算能收多少份源码）'; if (dlHint) dlHint.textContent = ''; return; }
+
+  const deadline = dirDeadlineValue(date);
+  const autoDl = deadlineOf(date);
+  if (dlHint) dlHint.innerHTML = deadline === autoDl
+    ? `默认 ${autoDl}，可改成这场实际的交卷截止时间（例如 12:05），下面的统计会立刻按新时间重算`
+    : `<b>已改为 ${deadline}</b>（默认 ${autoDl}），下面的统计按新时间算`;
+
+  const st = dirCodeStats(date, allow, deadline);
+  if (!st) { el.textContent = ''; return; }
+
+  let html = `按 ${date} ${deadline} 判定：可收录源码 <b>${st.ok}</b> 份 / 共 ${st.total} 份文件`
+           + `（当天截止前 ${st.inTime} · 满分 ${st.full}${st.assume ? ` · 时间不可考 ${st.assume}` : ''}）`;
+  if (st.offDate > 0)
+    html += `<br><span class="match-warn">⚠ ${st.offDate} 份文件的修改时间不在 ${date}（可能被解压 / 复制重置）</span>`;
+  if (st.unknown > 0)
+    html += allow
+      ? `<span class="muted">　已按「时间戳异常也照样收录」一并收入 ${st.assume} 份</span>`
+      : `<span class="muted">，其中 ${st.unknown} 份默认不收录；勾选上方的选项可以一并收录</span>`;
+  if (st.total - st.matched > 0)
+    html += `<br><span class="muted">另有 ${st.total - st.matched} 份没能对上榜单上的选手或题名，已跳过</span>`;
+  el.innerHTML = html;
+
+  // 有时间戳异常才把开关露出来，避免平时占地方
+  if (row) row.style.display = (st.unknown > 0 || st.offDate > 0) ? '' : 'none';
 }
 
 async function pickContestDir() {
@@ -1703,8 +2035,17 @@ async function pickContestDir() {
         return { ...r, userId: auto ? auto.id : null, action: auto ? 'link' : 'new' };
       }),
       dir: root,
-      codeEntries: entries
+      codeEntries: entries,
+      personAlias: {},           // 目录名 → 榜单姓名（管理员确认后才写入）
+      personDirs: [],
+      personSuggest: {}
     };
+
+    // 目录名对不上榜单的，列出来让管理员确认（默认不收录）
+    const pm = buildPersonDirs(entries, pending.rows);
+    pending.personDirs = pm.dirs;
+    pending.personSuggest = pm.suggest;
+    renderPersonMap();
 
     const matched = pending.rows.filter(r => r.action === 'link').length;
     renderDirStatus(
@@ -1719,6 +2060,10 @@ async function pickContestDir() {
     $('cName').value = pending.contestName;
     $('cDate').value = '';
     $('cWeight').value = 1;
+    dirDeadlineTouched = false;
+    $('dirDeadline').value = '';
+    $('dirDeadlineRow').style.display = 'none';
+    $('dirDeadlineHint').textContent = '';
     $('cardContest').style.display = 'block';
     $('cardPreview').style.display = 'block';
     renderPreview();
@@ -1732,18 +2077,18 @@ async function pickContestDir() {
 }
 
 /* 按比赛日期 + 分数筛出要收录的源码，一人一题只留一份 */
-async function collectDirCodes(entries, contest) {
-  const byName = new Map(contest.results.map(r => [r.rawName, r]));
+async function collectDirCodes(entries, contest, allowUnknown, deadline, alias) {
+  const rows = contest.results.map(r => ({ ...r, name: r.rawName }));
   const chosen = new Map();       // "pIdx|uid" -> entry
 
   for (const e of entries) {
-    const row = byName.get(e.person);
+    const row = rowOfPerson(e.person, rows, alias);
     if (!row) continue;                                   // 榜上没有这个人，忽略
     const pIdx = contest.problems.findIndex(p => String(p).toLowerCase() === e.prob.toLowerCase());
     if (pIdx < 0) continue;
-    const acc = codeAccept(e, contest.date, row.scores[pIdx]);
+    const acc = codeAccept(e, contest.date, row.scores[pIdx], allowUnknown, deadline);
     if (!acc.ok) continue;
-    e.basis = acc.inTime ? 'time' : 'full';
+    e.basis = acc.basis;
 
     const key = pIdx + '|' + row.userId;
     const prev = chosen.get(key);
@@ -1761,8 +2106,10 @@ async function collectDirCodes(entries, contest) {
     try {
       const f = await e.handle.getFile();
       const src = await f.text();
+      const st = stampOf(e.lastModified);
       (codes[pName] = codes[pName] || {})[uidStr] = {
-        t: e.basis === 'time' ? stampOf(e.lastModified).time : null,
+        t: e.basis === 'time' ? st.time : null,
+        mt: `${st.date} ${st.time}`,
         basis: e.basis,
         bytes: f.size,
         lines: src.split('\n').length,
@@ -1773,13 +2120,13 @@ async function collectDirCodes(entries, contest) {
   return codes;
 }
 
-async function uploadCodes(contestKey, codes, contest) {
+async function uploadCodes(contestKey, codes, contest, deadline) {
   if (!CLOUD.token) return false;
   try {
     const r = await fetch('api/codes?contest=' + encodeURIComponent(contestKey), {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', 'X-Admin-Token': CLOUD.token },
-      body: JSON.stringify({ name: contest.name, date: contest.date, problems: contest.problems, codes }),
+      body: JSON.stringify({ name: contest.name, date: contest.date, problems: contest.problems, codes, deadline: deadline || null }),
     });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json();
@@ -1953,6 +2300,10 @@ async function confirmImport() {
   recalculateAll();
 
   // 目录导入的源码：先存着，state 清空后再收集
+  // 时间戳异常是否照样收录：在 resetImportUI 清掉勾选之前先读出来
+  const allowUnknown = !!($('dirTimeOverride') && $('dirTimeOverride').checked);
+  const codeDeadline = dirDeadlineValue(date);       // 本场截止时间：输入框优先，否则按日期默认
+  const personAlias = { ...(pending.personAlias || {}) };   // 管理员确认过的「目录名 → 选手」
   const dirEntries = (pending.codeEntries && pending.codeEntries.length) ? pending.codeEntries : null;
   const contestKey = name + '|' + date;
 
@@ -1960,13 +2311,18 @@ async function confirmImport() {
   resetImportUI();
   renderAll();
 
-  let codeCount = 0;
+  let codeCount = 0, assumeCount = 0;
   if (dirEntries) {
     toast('正在整理并上传源码…', 4000);
-    const codes = await collectDirCodes(dirEntries, contest);
-    codeCount = Object.keys(codes).reduce((s, p) => s + Object.keys(codes[p]).length, 0);
+    const codes = await collectDirCodes(dirEntries, contest, allowUnknown, codeDeadline, personAlias);
+    for (const p of Object.keys(codes)) {
+      for (const u of Object.keys(codes[p])) {
+        codeCount++;
+        if (codes[p][u].basis === 'assume') assumeCount++;
+      }
+    }
     if (codeCount) {
-      await uploadCodes(contestKey, codes, contest);
+      await uploadCodes(contestKey, codes, contest, codeDeadline);
       CODE_INDEX = null;              // 索引变了，重新拉
       await loadCodeIndex();
     }
@@ -1974,7 +2330,8 @@ async function confirmImport() {
 
   switchTab('contests');
   await showContest(contest.id);
-  toast(`已导入「${name}」，共 ${added} 人${codeCount ? ` · 源码 ${codeCount} 份` : ''}`);
+  toast(`已导入「${name}」，共 ${added} 人${codeCount ? ` · 源码 ${codeCount} 份` : ''}`
+        + `${assumeCount ? `（其中 ${assumeCount} 份时间不可考）` : ''}`);
 }
 
 function resetImportUI() {
@@ -1984,6 +2341,15 @@ function resetImportUI() {
   $('fileInput').value = '';
   $('previewTable').innerHTML = '';
   $('dirStatus').innerHTML = '';
+  $('dirTimeOverride').checked = false;
+  $('dirTimeOverrideRow').style.display = 'none';
+  $('dirDeadline').value = '';
+  $('dirDeadlineRow').style.display = 'none';
+  $('dirDeadlineHint').textContent = '';
+  dirDeadlineTouched = false;
+  $('dirPersonMapRow').style.display = 'none';
+  $('dirPersonMap').innerHTML = '';
+  $('dirPersonMapHint').textContent = '';
 }
 
 /* ============================================================
@@ -2977,14 +3343,18 @@ async function showContest(id) {
             // 每题满分 100，按分数段上色（0-29 红 / 30-49 橙 / 50-79 黄 / 80-100 绿）
             // 单题作弊的格子标红加粗，但分数保持原值
             const scoreCells = (r.scores || []).map((s, j) => {
-              if (isProblemCheated(r, j))
-                return `<td class="num"><b class="cheat-problem" title="本题作弊：分数保留，本场总分 -1">${s}</b></td>`;
               const sc = scoreClass(s);
               const m = codeMeta(c, j, r.userId);
+              // 单题作弊：分数保留原值、标红加粗；但有存档仍然可点开看源码（否则没法核对作弊）
+              const pc = isProblemCheated(r, j);
+              const val = pc
+                ? `<b class="cheat-problem" title="本题作弊：分数保留，本场总分 ${CHEAT_SCORE}">${s}</b>`
+                : String(s);
               if (m)
-                return `<td class="num score-cell ${sc}"
+                return `<td class="num score-cell${pc ? '' : ' ' + sc}"
                           data-code-uid="${r.userId}" data-code-p="${j}"
-                          title="点击查看源码 · ${codeBasisText(m)} · ${m.lines} 行">${s}</td>`;
+                          title="点击查看源码 · ${codeBasisText(m)} · ${m.lines} 行${pc ? ' · 本题判定作弊' : ''}">${val}</td>`;
+              if (pc) return `<td class="num">${val}</td>`;
               if (!cm) return `<td class="num ${sc}">${s}</td>`;   // 本场压根没存档，不做灰化
               // 只有「本该有代码却没留存」才标 Data lost：满分却没代码。0 分本来就不该有代码
               if (!(Number(s) >= 100)) return `<td class="num ${sc}">${s}</td>`;
@@ -3000,7 +3370,7 @@ async function showContest(id) {
               ? `<td class="num"><b class="cheat-score" title="作弊：本场总分 -1">${CHEAT_SCORE}</b></td>`
               : `<td class="num"><b>${r.total}</b></td>`;
             if (unrated) {
-              return `<tr>
+              return `<tr${cheated ? ' class="cheat-row"' : ''}>
                 ${rankCell}
                 ${nameCell}
                 ${totalCell}
@@ -4191,7 +4561,7 @@ function closeModal() { $('modal').style.display = 'none'; }
 /* ============================================================
  *  6.5 源码公开：比赛详情里点分数看选手代码
  *      索引在 codes/index.json，文件是 codes/<日期>/<题目>/<userId>.cpp
- *      只收「比赛当天 11:55 及之前」保存的文件，其余判为补题不公开
+ *      只收「比赛当天截止时间前」保存的文件，其余判为补题不公开
  * ============================================================ */
 let CODE_INDEX = null;
 let CODE_CURRENT = null;
@@ -4238,7 +4608,10 @@ function codeIndexFor(c) {
 function codeBasisText(m) {
   if (!m) return '';
   const out = [];
-  if (m.basis === 'full') {
+  if (m.basis === 'assume') {
+    out.push('时间不可考（管理员确认收录）');
+    if (m.mt) out.push(`文件时间 ${m.mt}`);
+  } else if (m.basis === 'full') {
     out.push('满分收录');
     if (m.mt) out.push(`文件时间 ${m.mt}`);
     else if (m.t) out.push(`保存于 ${m.t}`);
@@ -4357,7 +4730,7 @@ async function openCodeView(contestId, pIdx, userId) {
   $('codeTitle').textContent = `${who} · ${pName}`;
   $('codeMeta').textContent = `${c.name}（${c.date}）· 本题 ${score} 分 · ${codeBasisText(meta)} · ${meta.lines} 行 · ${(meta.bytes / 1024).toFixed(1)} KB`;
   $('codeBody').innerHTML = '<div class="empty" style="color:#94a3b8">加载中…</div>';
-  $('codeFoot').textContent = '收录范围：比赛当天 11:55 及之前保存的源码，或本题拿到满分的源码；补题代码不公开。「文件时间」是该源码文件的最后修改时间。';
+  $('codeFoot').textContent = '收录范围：比赛当天截止时间前保存的源码（常规 11:55，个别场次以导入时指定的截止时间为准），或本题拿到满分的源码；补题代码不公开。「文件时间」是该源码文件的最后修改时间。个别历史场次的文件时间在解压 / 复制时丢失，标「时间不可考」的是管理员确认后收录的。';
   $('codeModal').style.display = 'flex';
 
   try {
@@ -4406,6 +4779,8 @@ const AC = {
   running: false,
   rows: [],
   scope: 'all',
+  igContest: '',     // 「整题关闭」卡片里选中的场次 id
+  igSkipped: 0,      // 本次检测里被整题关闭的题目数（仅用于结果页提示）
   threshold: 55,
 };
 
@@ -4573,6 +4948,112 @@ function acRowOf(g, uid) {
 }
 const acIsMarked = (g, uid) => { const r = acRowOf(g, uid); return r ? isProblemCheated(r, g.pIdx) : false; };
 
+/* ============================================================
+ *  整题关闭反作弊（2026-12-09）
+ *    · 存在比赛对象上：c.acIgnore = ['number', …]，按题目名匹配（不区分大小写）
+ *    · 只把这道题从「检测」范围里剔除，不动已判定的 cheatedProblems
+ *    · 跟着 state 一起 saveState / 云同步，换设备也生效
+ * ============================================================ */
+function acIgnoredNames(c) {
+  if (!c || !Array.isArray(c.acIgnore)) return [];
+  return c.acIgnore.map(x => String(x));
+}
+function acIsIgnored(c, p) {
+  const k = String(p).toLowerCase();
+  return acIgnoredNames(c).some(x => x.toLowerCase() === k);
+}
+function acSetIgnored(c, p, on) {
+  if (!c) return;
+  const k = String(p).toLowerCase();
+  const list = acIgnoredNames(c).filter(x => x.toLowerCase() !== k);
+  if (on) list.push(String(p));
+  if (list.length) c.acIgnore = list;
+  else delete c.acIgnore;                 // 空数组不留垃圾字段
+  saveState();
+  scheduleCloudSave();
+}
+/* 全局已关闭的题目数 */
+function acIgnoredTotal() {
+  let n = 0;
+  for (const c of state.contests) n += acIgnoredNames(c).length;
+  return n;
+}
+
+/* 渲染「整题关闭」卡片：比赛下拉 + 该场题目开关 */
+function renderAcIgnore() {
+  const sel = $('acIgContest');
+  const box = $('acIgProblems');
+  const stat = $('acIgStat');
+  const note = $('acIgNote');
+  if (!sel || !box) return;
+
+  const list = state.contests
+    .filter(c => codeIndexFor(c))
+    .sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id);
+
+  const cur = AC.igContest;
+  sel.innerHTML = list.length
+    ? list.map(c => {
+        const cm = codeIndexFor(c);
+        const n = Object.values(cm.codes || {}).reduce((s, m) => s + Object.keys(m).length, 0);
+        const off = acIgnoredNames(c).length;
+        return `<option value="${c.id}">${esc(c.name)}（${esc(c.date)}）· ${n} 份`
+             + (off ? ` · 已关 ${off} 题` : '') + `</option>`;
+      }).join('')
+    : '<option value="">（还没有源码索引）</option>';
+  if (cur && list.some(c => String(c.id) === cur)) sel.value = cur;
+  else if (list.length) { AC.igContest = String(list[0].id); sel.value = AC.igContest; }
+  else AC.igContest = '';
+
+  const c = state.contests.find(x => String(x.id) === String(AC.igContest));
+  if (!c) {
+    box.innerHTML = '';
+    if (stat) stat.textContent = '';
+    if (note) note.innerHTML = '还没有任何场次收录源码，先导入一场比赛。';
+    return;
+  }
+  const cm = codeIndexFor(c);
+  const codeKeys = Object.keys(cm.codes || {});
+  // 题目名与索引键可能大小写不同，按不区分大小写匹配
+  const probs = (c.problems || [])
+    .map(p => ({ name: p, key: codeKeys.find(k => k.toLowerCase() === String(p).toLowerCase()) }))
+    .filter(x => x.key);
+  box.innerHTML = probs.map(({ name, key }) => {
+    const n = Object.keys(cm.codes[key] || {}).length;
+    const off = acIsIgnored(c, name);
+    return `<button class="ac-ig-chip${off ? ' off' : ''}" data-ig-p="${esc(name)}"
+              title="${off ? '已关闭：这道题不参与雷同检测，点一下恢复' : '检测中：点一下关闭这道题的全部反作弊'}">
+      <b>${esc(name)}</b><span class="n">${n} 份</span><span class="st">已关闭</span></button>`;
+  }).join('') || '<span class="muted" style="font-size:13px">这场没有可检测的题目。</span>';
+
+  const offHere = acIgnoredNames(c).length;
+  if (stat) stat.textContent = `本场已关闭 ${offHere} 题 / 全部已关闭 ${acIgnoredTotal()} 题`;
+  if (note) {
+    note.innerHTML = offHere
+      ? `本场已关闭：<b>${acIgnoredNames(c).map(esc).join('、')}</b>。再跑检测时这些题会被直接跳过。`
+      : '点题目可以整题关闭；关掉之后「开始检测」不会再比对这道题。';
+  }
+}
+
+/* 从检测结果里一键关掉这道题 */
+function acIgnoreFromRow(idx) {
+  const r = AC.rows[idx];
+  if (!r) return;
+  const c = r.g.c, p = r.g.p;
+  const n = AC.rows.filter(x => x.g.c === c && x.g.p === p).length;
+  if (!confirm(`关闭「${c.name}」的「${p}」题的反作弊？\n\n`
+    + `· 这道题将不再参与雷同检测（当前结果里 ${n} 对会被剔除）\n`
+    + `· 已判定的作弊标记不受影响\n`
+    + `· 随时可以在上方「整题关闭反作弊」里恢复`)) return;
+  acSetIgnored(c, p, true);
+  AC.rows = AC.rows.filter(x => !(x.g.c === c && x.g.p === p));
+  AC.igSkipped = (AC.igSkipped || 0) + 1;
+  renderAcResults();
+  renderAcIgnore();
+  toast(`已关闭 ${p} 题的反作弊，剔除了 ${n} 对结果`);
+}
+
+
 /* 填充范围下拉框 */
 async function acInit() {
   if (!canEdit()) return;
@@ -4592,6 +5073,8 @@ async function acInit() {
   sel.innerHTML = opts.join('');
   if (cur !== 'all' && list.some(c => String(c.id) === cur)) sel.value = cur;
   else { sel.value = 'all'; AC.scope = 'all'; }
+
+  renderAcIgnore();      // 「整题关闭」卡片：比赛下拉 + 题目开关
 }
 
 /* 主流程 */
@@ -4625,19 +5108,28 @@ async function acRun() {
     }
     if (!targets.length) { setProg(0, '所选范围还没有源码存档。'); return; }
 
-    // ② 按「场次 + 题目」分组，组内至少 2 人才有意义
+    // ② 按「场次 + 题目」分组，组内至少 2 人才有意义；被整题关闭的直接跳过
     const groups = [];
+    let igGroups = 0, igFiles = 0;
     for (const { c, cm } of targets) {
       for (const p of Object.keys(cm.codes)) {
         const pIdx = (c.problems || []).findIndex(x => String(x).toLowerCase() === String(p).toLowerCase());
         if (pIdx < 0) continue;
         const uids = Object.keys(cm.codes[p] || {});
         if (uids.length < 2) continue;
+        if (acIsIgnored(c, p)) { igGroups++; igFiles += uids.length; continue; }
         groups.push({ c, cm, p, pIdx, uids, cache: {} });
       }
     }
+    AC.igSkipped = igGroups;
+    const igTail = igGroups ? `，已关闭 ${igGroups} 道题（${igFiles} 份源码不参与）` : '';
     const totalFiles = groups.reduce((s, g) => s + g.uids.length, 0);
-    if (!totalFiles) { setProg(0, '没有可比对的源码（每组至少要有 2 份）。'); return; }
+    if (!totalFiles) {
+      setProg(0, igGroups
+        ? `所选范围内的题目全部被关闭了（${igGroups} 道）${igTail}。可以在上方「整题关闭反作弊」里恢复。`
+        : '没有可比对的源码（每组至少要有 2 份）。');
+      return;
+    }
 
     // ③ 拉源码 + 指纹
     let done = 0, failed = 0;
@@ -4684,7 +5176,8 @@ async function acRun() {
     rows.sort((x, y) => y.score - x.score || y.inter - x.inter);
     AC.rows = rows;
     setProg(100, `完成：比对 ${pairs.length} 对，命中 ${rows.length} 对（阈值 ${AC.threshold}%）`
-      + (skipped ? `，跳过 ${skipped} 对（代码太短）` : '') + (failed ? `，${failed} 份读取失败` : ''));
+      + (skipped ? `，跳过 ${skipped} 对（代码太短）` : '') + (failed ? `，${failed} 份读取失败` : '')
+      + igTail);
     renderAcResults();
   } catch (e) {
     setProg(100, '检测出错：' + e.message);
@@ -4709,7 +5202,9 @@ function renderAcResults() {
     <span class="ac-pill hi">≥85% ${hi} 对</span>
     <span class="ac-pill mid">65–84% ${mid} 对</span>
     <span class="ac-pill lo">&lt;65% ${AC.rows.length - hi - mid} 对</span>
-    　点「对比」看并排代码，红色行是重合片段。</p>`;
+    　点「对比」看并排代码，红色行是重合片段。`
+    + (AC.igSkipped ? `<br>另有 <b>${AC.igSkipped}</b> 道题被整题关闭，未参与本次检测。` : '')
+    + `</p>`;
 
   const rowsHtml = AC.rows.map((r, i) => {
     const na = acUserName(r.g, r.a), nb = acUserName(r.g, r.b);
@@ -4729,6 +5224,8 @@ function renderAcResults() {
       <td style="white-space:nowrap">
         <button class="btn small" data-ac-diff="${i}">对比</button>
         ${tag}
+        <button class="btn small" data-ac-ignore="${i}"
+          title="整题关闭：这道题不再参与雷同检测（已判定的不受影响）">关掉此题</button>
       </td>
     </tr>`;
   }).join('');
@@ -4788,7 +5285,9 @@ function acOpenDiff(idx) {
       <div class="code-foot">
         红色行 = 参与重合的片段。若高亮只落在 <code>#include</code> / 快读 / 对拍模板上，多半是撞板子；
         散落在主体逻辑、且两侧结构一致，才值得怀疑。
-        <button class="btn small danger" id="acDiffMark" style="margin-left:auto">判定作弊</button>
+        <button class="btn small" id="acDiffIgnore" style="margin-left:auto"
+          title="这道题假阳性太多时，整题关掉反作弊">关掉此题</button>
+        <button class="btn small danger" id="acDiffMark">判定作弊</button>
       </div>
     </div>`;
   document.body.appendChild(d);
@@ -4796,6 +5295,7 @@ function acOpenDiff(idx) {
   d.querySelector('#acDiffClose').onclick = close;
   d.addEventListener('click', e => { if (e.target === d) close(); });
   d.querySelector('#acDiffMark').onclick = () => { close(); acOpenMark(idx); };
+  d.querySelector('#acDiffIgnore').onclick = () => { close(); acIgnoreFromRow(idx); };
   const onKey = e => { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', onKey); } };
   document.addEventListener('keydown', onKey);
 }
@@ -5185,7 +5685,7 @@ function bindEvents() {
   const btnPush = $('btnCloudPush');
   if (btnPush) btnPush.addEventListener('click', async () => {
     if (!isAdmin) { toast('请先在「设置 → 管理员」登录'); return; }
-    CLOUD.token = ADMIN_PASS;
+    if (!CLOUD.token) { toast('登录状态已失效，请重新登录'); return; }
     await cloudPush(false);
   });
   const btnPull = $('btnCloudPull');
@@ -5221,6 +5721,11 @@ function bindEvents() {
   $('btnPickDir').addEventListener('click', pickContestDir);
   $('cDate').addEventListener('input', updateDirHint);
   $('cDate').addEventListener('change', updateDirHint);
+  ['input', 'change'].forEach(ev => $('dirDeadline').addEventListener(ev, () => {
+    dirDeadlineTouched = true;
+    updateDirHint();
+  }));
+  $('dirTimeOverride').addEventListener('change', updateDirHint);
 
   $('btnConfirm').addEventListener('click', confirmImport);
   $('btnCancel').addEventListener('click', () => {
@@ -5315,7 +5820,11 @@ function bindEvents() {
     });
   }
   const acSc = $('acScope');
-  if (acSc) acSc.addEventListener('change', e => { AC.scope = e.target.value; });
+  if (acSc) acSc.addEventListener('change', e => {
+    AC.scope = e.target.value;
+    // 选了单场 → 「整题关闭」卡片跟着切到这场，省得再选一次
+    if (AC.scope !== 'all') { AC.igContest = AC.scope; renderAcIgnore(); }
+  });
 
   const acRunBtn = $('btnAcRun');
   if (acRunBtn) acRunBtn.addEventListener('click', acRun);
@@ -5323,6 +5832,7 @@ function bindEvents() {
   const acClearBtn = $('btnAcClear');
   if (acClearBtn) acClearBtn.addEventListener('click', () => {
     AC.rows = [];
+    AC.igSkipped = 0;
     $('acResults').innerHTML = '';
     $('acSummary').innerHTML = '';
     $('acProgressWrap').style.display = 'none';
@@ -5333,13 +5843,47 @@ function bindEvents() {
   if (acRes) acRes.addEventListener('click', e => {
     const d = e.target.closest('[data-ac-diff]');
     if (d) { acOpenDiff(Number(d.dataset.acDiff)); return; }
+    const ig = e.target.closest('[data-ac-ignore]');
+    if (ig) { acIgnoreFromRow(Number(ig.dataset.acIgnore)); return; }
     const m = e.target.closest('[data-ac-mark]');
     if (m) { acOpenMark(Number(m.dataset.acMark)); }
+  });
+
+  /* 整题关闭：比赛下拉 + 题目开关 + 全部恢复 */
+  const acIgSel = $('acIgContest');
+  if (acIgSel) acIgSel.addEventListener('change', e => {
+    AC.igContest = e.target.value;
+    renderAcIgnore();
+  });
+
+  const acIgBox = $('acIgProblems');
+  if (acIgBox) acIgBox.addEventListener('click', e => {
+    const chip = e.target.closest('[data-ig-p]');
+    if (!chip) return;
+    const c = state.contests.find(x => String(x.id) === String(AC.igContest));
+    if (!c) return;
+    const p = chip.dataset.igP;
+    const on = !acIsIgnored(c, p);
+    acSetIgnored(c, p, on);
+    renderAcIgnore();
+    toast(on ? `已关闭「${p}」的反作弊` : `已恢复「${p}」的反作弊`);
+  });
+
+  const acIgReset = $('btnAcIgReset');
+  if (acIgReset) acIgReset.addEventListener('click', () => {
+    const total = acIgnoredTotal();
+    if (!total) { toast('当前没有关闭任何题目'); return; }
+    if (!confirm(`恢复全部 ${total} 道被关闭的题目？\n恢复后它们会重新参与雷同检测。`)) return;
+    for (const c of state.contests) if (Array.isArray(c.acIgnore)) delete c.acIgnore;
+    saveState();
+    scheduleCloudSave();
+    renderAcIgnore();
+    toast(`已恢复 ${total} 道题`);
   });
 }
 
 (function init() {
-  restoreAdmin();       // 恢复上次的管理员登录状态（口令写死在 ADMIN_PASS）
+  restoreAdmin();       // 恢复上次的管理员登录状态（只比对口令的 SHA-256 摘要）
   if (localStorage.getItem(STORAGE_KEY + '-dirty') === '1') CLOUD.dirty = true;
   // 主题：优先本机保存，其次跟随系统
   try {
