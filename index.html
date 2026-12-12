@@ -216,23 +216,6 @@ td.sc-green{color:#1ea34a}
 .ac-done b{color:#b45309}
 [data-theme="dark"] .ac-done b{color:#fbbf24}
 .ac-empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
-/* 整题关闭：题目开关 */
-.ac-ig-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.ac-ig-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:99px;
-            border:1px solid var(--border);background:var(--card);color:var(--text);
-            font-size:13px;cursor:pointer;transition:.15s;user-select:none;font-family:inherit}
-.ac-ig-chip:hover{border-color:#93c5fd}
-.ac-ig-chip b{font-weight:600}
-.ac-ig-chip .n{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.ac-ig-chip .st{display:none;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;
-                background:rgba(239,68,68,.14);color:#b91c1c}
-.ac-ig-chip.off{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
-.ac-ig-chip.off .st{display:inline-block}
-[data-theme="dark"] .ac-ig-chip.off{background:#3a1a1a;border-color:#7f1d1d;color:#fca5a5}
-[data-theme="dark"] .ac-ig-chip .st{background:rgba(239,68,68,.2);color:#fca5a5}
-.ac-ig-note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7}
-.ac-ig-note b{color:#b45309}
-[data-theme="dark"] .ac-ig-note b{color:#fbbf24}
 /* 并排对比弹窗 */
 .ac-diff-box{background:var(--card);border-radius:12px;width:100%;max-width:1500px;
              max-height:94vh;display:flex;flex-direction:column;overflow:hidden;
@@ -566,25 +549,6 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
     </div>
     <div id="acSummary"></div>
     <div id="acResults"></div>
-  </div>
-
-  <div class="card">
-    <h2>🚫 整题关闭反作弊</h2>
-    <p class="muted" style="margin-top:-6px">
-      有的题全员都用同一份板子（或者题目本身就只有一种写法），检测出来会是一大片假阳性，把真正可疑的对淹没掉。
-      在这里把这道题<b>整题关掉</b>：它不再参与两两比对，也不会出现在检测结果里。<br>
-      <b>只影响「检测」，不影响「判定」</b>——已经确认过的作弊标记原样保留。
-      设置跟着数据一起存到云端，换设备 / 换浏览器都一样。
-    </p>
-    <div class="ac-bar">
-      <label>比赛
-        <select id="acIgContest"><option value="">（还没有源码索引）</option></select>
-      </label>
-      <button class="btn small" id="btnAcIgReset">全部恢复</button>
-      <span class="muted" id="acIgStat"></span>
-    </div>
-    <div class="ac-ig-chips" id="acIgProblems"></div>
-    <div class="ac-ig-note" id="acIgNote"></div>
   </div>
 
   <div class="card">
@@ -4779,8 +4743,6 @@ const AC = {
   running: false,
   rows: [],
   scope: 'all',
-  igContest: '',     // 「整题关闭」卡片里选中的场次 id
-  igSkipped: 0,      // 本次检测里被整题关闭的题目数（仅用于结果页提示）
   threshold: 55,
 };
 
@@ -4948,112 +4910,6 @@ function acRowOf(g, uid) {
 }
 const acIsMarked = (g, uid) => { const r = acRowOf(g, uid); return r ? isProblemCheated(r, g.pIdx) : false; };
 
-/* ============================================================
- *  整题关闭反作弊（2026-12-09）
- *    · 存在比赛对象上：c.acIgnore = ['number', …]，按题目名匹配（不区分大小写）
- *    · 只把这道题从「检测」范围里剔除，不动已判定的 cheatedProblems
- *    · 跟着 state 一起 saveState / 云同步，换设备也生效
- * ============================================================ */
-function acIgnoredNames(c) {
-  if (!c || !Array.isArray(c.acIgnore)) return [];
-  return c.acIgnore.map(x => String(x));
-}
-function acIsIgnored(c, p) {
-  const k = String(p).toLowerCase();
-  return acIgnoredNames(c).some(x => x.toLowerCase() === k);
-}
-function acSetIgnored(c, p, on) {
-  if (!c) return;
-  const k = String(p).toLowerCase();
-  const list = acIgnoredNames(c).filter(x => x.toLowerCase() !== k);
-  if (on) list.push(String(p));
-  if (list.length) c.acIgnore = list;
-  else delete c.acIgnore;                 // 空数组不留垃圾字段
-  saveState();
-  scheduleCloudSave();
-}
-/* 全局已关闭的题目数 */
-function acIgnoredTotal() {
-  let n = 0;
-  for (const c of state.contests) n += acIgnoredNames(c).length;
-  return n;
-}
-
-/* 渲染「整题关闭」卡片：比赛下拉 + 该场题目开关 */
-function renderAcIgnore() {
-  const sel = $('acIgContest');
-  const box = $('acIgProblems');
-  const stat = $('acIgStat');
-  const note = $('acIgNote');
-  if (!sel || !box) return;
-
-  const list = state.contests
-    .filter(c => codeIndexFor(c))
-    .sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id);
-
-  const cur = AC.igContest;
-  sel.innerHTML = list.length
-    ? list.map(c => {
-        const cm = codeIndexFor(c);
-        const n = Object.values(cm.codes || {}).reduce((s, m) => s + Object.keys(m).length, 0);
-        const off = acIgnoredNames(c).length;
-        return `<option value="${c.id}">${esc(c.name)}（${esc(c.date)}）· ${n} 份`
-             + (off ? ` · 已关 ${off} 题` : '') + `</option>`;
-      }).join('')
-    : '<option value="">（还没有源码索引）</option>';
-  if (cur && list.some(c => String(c.id) === cur)) sel.value = cur;
-  else if (list.length) { AC.igContest = String(list[0].id); sel.value = AC.igContest; }
-  else AC.igContest = '';
-
-  const c = state.contests.find(x => String(x.id) === String(AC.igContest));
-  if (!c) {
-    box.innerHTML = '';
-    if (stat) stat.textContent = '';
-    if (note) note.innerHTML = '还没有任何场次收录源码，先导入一场比赛。';
-    return;
-  }
-  const cm = codeIndexFor(c);
-  const codeKeys = Object.keys(cm.codes || {});
-  // 题目名与索引键可能大小写不同，按不区分大小写匹配
-  const probs = (c.problems || [])
-    .map(p => ({ name: p, key: codeKeys.find(k => k.toLowerCase() === String(p).toLowerCase()) }))
-    .filter(x => x.key);
-  box.innerHTML = probs.map(({ name, key }) => {
-    const n = Object.keys(cm.codes[key] || {}).length;
-    const off = acIsIgnored(c, name);
-    return `<button class="ac-ig-chip${off ? ' off' : ''}" data-ig-p="${esc(name)}"
-              title="${off ? '已关闭：这道题不参与雷同检测，点一下恢复' : '检测中：点一下关闭这道题的全部反作弊'}">
-      <b>${esc(name)}</b><span class="n">${n} 份</span><span class="st">已关闭</span></button>`;
-  }).join('') || '<span class="muted" style="font-size:13px">这场没有可检测的题目。</span>';
-
-  const offHere = acIgnoredNames(c).length;
-  if (stat) stat.textContent = `本场已关闭 ${offHere} 题 / 全部已关闭 ${acIgnoredTotal()} 题`;
-  if (note) {
-    note.innerHTML = offHere
-      ? `本场已关闭：<b>${acIgnoredNames(c).map(esc).join('、')}</b>。再跑检测时这些题会被直接跳过。`
-      : '点题目可以整题关闭；关掉之后「开始检测」不会再比对这道题。';
-  }
-}
-
-/* 从检测结果里一键关掉这道题 */
-function acIgnoreFromRow(idx) {
-  const r = AC.rows[idx];
-  if (!r) return;
-  const c = r.g.c, p = r.g.p;
-  const n = AC.rows.filter(x => x.g.c === c && x.g.p === p).length;
-  if (!confirm(`关闭「${c.name}」的「${p}」题的反作弊？\n\n`
-    + `· 这道题将不再参与雷同检测（当前结果里 ${n} 对会被剔除）\n`
-    + `· 已判定的作弊标记不受影响\n`
-    + `· 随时可以在上方「整题关闭反作弊」里恢复`)) return;
-  acSetIgnored(c, p, true);
-  AC.rows = AC.rows.filter(x => !(x.g.c === c && x.g.p === p));
-  AC.igSkipped = (AC.igSkipped || 0) + 1;
-  renderAcResults();
-  renderAcIgnore();
-  toast(`已关闭 ${p} 题的反作弊，剔除了 ${n} 对结果`);
-}
-
-
 /* 填充范围下拉框 */
 async function acInit() {
   if (!canEdit()) return;
@@ -5073,8 +4929,6 @@ async function acInit() {
   sel.innerHTML = opts.join('');
   if (cur !== 'all' && list.some(c => String(c.id) === cur)) sel.value = cur;
   else { sel.value = 'all'; AC.scope = 'all'; }
-
-  renderAcIgnore();      // 「整题关闭」卡片：比赛下拉 + 题目开关
 }
 
 /* 主流程 */
@@ -5108,28 +4962,19 @@ async function acRun() {
     }
     if (!targets.length) { setProg(0, '所选范围还没有源码存档。'); return; }
 
-    // ② 按「场次 + 题目」分组，组内至少 2 人才有意义；被整题关闭的直接跳过
+    // ② 按「场次 + 题目」分组，组内至少 2 人才有意义
     const groups = [];
-    let igGroups = 0, igFiles = 0;
     for (const { c, cm } of targets) {
       for (const p of Object.keys(cm.codes)) {
         const pIdx = (c.problems || []).findIndex(x => String(x).toLowerCase() === String(p).toLowerCase());
         if (pIdx < 0) continue;
         const uids = Object.keys(cm.codes[p] || {});
         if (uids.length < 2) continue;
-        if (acIsIgnored(c, p)) { igGroups++; igFiles += uids.length; continue; }
         groups.push({ c, cm, p, pIdx, uids, cache: {} });
       }
     }
-    AC.igSkipped = igGroups;
-    const igTail = igGroups ? `，已关闭 ${igGroups} 道题（${igFiles} 份源码不参与）` : '';
     const totalFiles = groups.reduce((s, g) => s + g.uids.length, 0);
-    if (!totalFiles) {
-      setProg(0, igGroups
-        ? `所选范围内的题目全部被关闭了（${igGroups} 道）${igTail}。可以在上方「整题关闭反作弊」里恢复。`
-        : '没有可比对的源码（每组至少要有 2 份）。');
-      return;
-    }
+    if (!totalFiles) { setProg(0, '没有可比对的源码（每组至少要有 2 份）。'); return; }
 
     // ③ 拉源码 + 指纹
     let done = 0, failed = 0;
@@ -5176,8 +5021,7 @@ async function acRun() {
     rows.sort((x, y) => y.score - x.score || y.inter - x.inter);
     AC.rows = rows;
     setProg(100, `完成：比对 ${pairs.length} 对，命中 ${rows.length} 对（阈值 ${AC.threshold}%）`
-      + (skipped ? `，跳过 ${skipped} 对（代码太短）` : '') + (failed ? `，${failed} 份读取失败` : '')
-      + igTail);
+      + (skipped ? `，跳过 ${skipped} 对（代码太短）` : '') + (failed ? `，${failed} 份读取失败` : ''));
     renderAcResults();
   } catch (e) {
     setProg(100, '检测出错：' + e.message);
@@ -5202,9 +5046,7 @@ function renderAcResults() {
     <span class="ac-pill hi">≥85% ${hi} 对</span>
     <span class="ac-pill mid">65–84% ${mid} 对</span>
     <span class="ac-pill lo">&lt;65% ${AC.rows.length - hi - mid} 对</span>
-    　点「对比」看并排代码，红色行是重合片段。`
-    + (AC.igSkipped ? `<br>另有 <b>${AC.igSkipped}</b> 道题被整题关闭，未参与本次检测。` : '')
-    + `</p>`;
+    　点「对比」看并排代码，红色行是重合片段。</p>`;
 
   const rowsHtml = AC.rows.map((r, i) => {
     const na = acUserName(r.g, r.a), nb = acUserName(r.g, r.b);
@@ -5224,8 +5066,6 @@ function renderAcResults() {
       <td style="white-space:nowrap">
         <button class="btn small" data-ac-diff="${i}">对比</button>
         ${tag}
-        <button class="btn small" data-ac-ignore="${i}"
-          title="整题关闭：这道题不再参与雷同检测（已判定的不受影响）">关掉此题</button>
       </td>
     </tr>`;
   }).join('');
@@ -5285,9 +5125,7 @@ function acOpenDiff(idx) {
       <div class="code-foot">
         红色行 = 参与重合的片段。若高亮只落在 <code>#include</code> / 快读 / 对拍模板上，多半是撞板子；
         散落在主体逻辑、且两侧结构一致，才值得怀疑。
-        <button class="btn small" id="acDiffIgnore" style="margin-left:auto"
-          title="这道题假阳性太多时，整题关掉反作弊">关掉此题</button>
-        <button class="btn small danger" id="acDiffMark">判定作弊</button>
+        <button class="btn small danger" id="acDiffMark" style="margin-left:auto">判定作弊</button>
       </div>
     </div>`;
   document.body.appendChild(d);
@@ -5295,7 +5133,6 @@ function acOpenDiff(idx) {
   d.querySelector('#acDiffClose').onclick = close;
   d.addEventListener('click', e => { if (e.target === d) close(); });
   d.querySelector('#acDiffMark').onclick = () => { close(); acOpenMark(idx); };
-  d.querySelector('#acDiffIgnore').onclick = () => { close(); acIgnoreFromRow(idx); };
   const onKey = e => { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', onKey); } };
   document.addEventListener('keydown', onKey);
 }
@@ -5820,11 +5657,7 @@ function bindEvents() {
     });
   }
   const acSc = $('acScope');
-  if (acSc) acSc.addEventListener('change', e => {
-    AC.scope = e.target.value;
-    // 选了单场 → 「整题关闭」卡片跟着切到这场，省得再选一次
-    if (AC.scope !== 'all') { AC.igContest = AC.scope; renderAcIgnore(); }
-  });
+  if (acSc) acSc.addEventListener('change', e => { AC.scope = e.target.value; });
 
   const acRunBtn = $('btnAcRun');
   if (acRunBtn) acRunBtn.addEventListener('click', acRun);
@@ -5832,7 +5665,6 @@ function bindEvents() {
   const acClearBtn = $('btnAcClear');
   if (acClearBtn) acClearBtn.addEventListener('click', () => {
     AC.rows = [];
-    AC.igSkipped = 0;
     $('acResults').innerHTML = '';
     $('acSummary').innerHTML = '';
     $('acProgressWrap').style.display = 'none';
@@ -5843,42 +5675,8 @@ function bindEvents() {
   if (acRes) acRes.addEventListener('click', e => {
     const d = e.target.closest('[data-ac-diff]');
     if (d) { acOpenDiff(Number(d.dataset.acDiff)); return; }
-    const ig = e.target.closest('[data-ac-ignore]');
-    if (ig) { acIgnoreFromRow(Number(ig.dataset.acIgnore)); return; }
     const m = e.target.closest('[data-ac-mark]');
     if (m) { acOpenMark(Number(m.dataset.acMark)); }
-  });
-
-  /* 整题关闭：比赛下拉 + 题目开关 + 全部恢复 */
-  const acIgSel = $('acIgContest');
-  if (acIgSel) acIgSel.addEventListener('change', e => {
-    AC.igContest = e.target.value;
-    renderAcIgnore();
-  });
-
-  const acIgBox = $('acIgProblems');
-  if (acIgBox) acIgBox.addEventListener('click', e => {
-    const chip = e.target.closest('[data-ig-p]');
-    if (!chip) return;
-    const c = state.contests.find(x => String(x.id) === String(AC.igContest));
-    if (!c) return;
-    const p = chip.dataset.igP;
-    const on = !acIsIgnored(c, p);
-    acSetIgnored(c, p, on);
-    renderAcIgnore();
-    toast(on ? `已关闭「${p}」的反作弊` : `已恢复「${p}」的反作弊`);
-  });
-
-  const acIgReset = $('btnAcIgReset');
-  if (acIgReset) acIgReset.addEventListener('click', () => {
-    const total = acIgnoredTotal();
-    if (!total) { toast('当前没有关闭任何题目'); return; }
-    if (!confirm(`恢复全部 ${total} 道被关闭的题目？\n恢复后它们会重新参与雷同检测。`)) return;
-    for (const c of state.contests) if (Array.isArray(c.acIgnore)) delete c.acIgnore;
-    saveState();
-    scheduleCloudSave();
-    renderAcIgnore();
-    toast(`已恢复 ${total} 道题`);
   });
 }
 
