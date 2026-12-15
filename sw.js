@@ -4,7 +4,7 @@
  *   · 其它静态资源：网络优先，失败时用缓存（离线也能打开页面）
  * 改版时把 VERSION 加一，旧缓存会自动清掉。
  */
-const VERSION = 'sxyz-rating-v13';  // 2026-12-09 导入 1-6 月模拟赛源码（19 场 479 份）
+const VERSION = 'sxyz-rating-v18';  // 2026-12-15 改名/删除移入设置页，总榜不再显示别名
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
