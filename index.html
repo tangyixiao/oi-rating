@@ -255,6 +255,31 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
 .legend-name .l2{color:#e11}
 /* 深色模式下"黑"看不见，改成浅色 */
 [data-theme="dark"] .legend-name .l1{color:#fff}
+/* ---------- 题目标签 / 搜索命中 / 源码入口 / 选手源码列表 ---------- */
+.prob-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.prob-chip{font-size:11px;padding:1px 7px;border-radius:999px;background:#f1f5f9;
+           border:1px solid var(--border);color:#475569;white-space:nowrap}
+[data-theme="dark"] .prob-chip{background:#243044;color:#cbd5e1}
+.prob-chip.hit{background:#fef3c7;border-color:#fcd34d;color:#92400e;font-weight:700}
+[data-theme="dark"] .prob-chip.hit{background:#3b2f0b;color:#fcd34d;border-color:#78350f}
+.code-link{color:var(--primary);font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer}
+.code-link:hover{text-decoration:underline}
+.code-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;
+           font-size:12px;text-decoration:none;background:#eff6ff;color:#1d4ed8;
+           border:1px solid #bfdbfe;cursor:pointer;white-space:nowrap}
+.code-chip:hover{background:#dbeafe}
+[data-theme="dark"] .code-chip{background:#1e3a8a;color:#bfdbfe;border-color:#1d4ed8}
+[data-theme="dark"] .code-chip:hover{background:#1e40af}
+.code-chip.none{background:transparent;color:var(--muted);border-color:var(--border);
+                cursor:default;opacity:.75}
+[data-theme="dark"] .code-chip.none:hover{background:transparent}
+/* ---------- 分析页：选手源码下划浏览 ---------- */
+.src-item{border:1px solid var(--border);border-radius:10px;margin-bottom:14px;overflow:hidden;background:var(--bg-card,#fff)}
+.src-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 12px;
+          background:#f8fafc;border-bottom:1px solid var(--border);font-size:13px}
+[data-theme="dark"] .src-head{background:#1e293b}
+.src-item .code-pre{background:#0f172a;max-height:none;overflow-x:auto}
+.src-empty{padding:10px 0}
 </style>
 </head>
 <body>
@@ -265,7 +290,6 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
     <button class="tab active" data-tab="import">导入成绩</button>
     <button class="tab" data-tab="contests">比赛</button>
     <button class="tab" data-tab="rating">总榜</button>
-    <button class="tab" data-tab="players">选手</button>
     <button class="tab" data-tab="analysis">分析</button>
     <button class="tab" data-tab="anticheat">反作弊</button>
     <button class="tab" data-tab="settings">设置</button>
@@ -358,24 +382,13 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
   <div class="card">
     <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
       <h2 style="margin:0">排行榜</h2>
-      <div style="margin-left:auto;display:flex;gap:4px">
+      <div style="margin-left:auto;display:flex;gap:4px;align-items:center">
+        <button class="btn small primary" id="btnMergeUsers" style="display:none">🔗 合并两位选手</button>
         <button class="btn small" data-rating-mode="cur">当前 Rating</button>
         <button class="btn small" data-rating-mode="max">最高 Rating</button>
       </div>
     </div>
     <div class="table-wrap" id="ratingTable"></div>
-  </div>
-</section>
-
-<section class="panel" id="panel-players">
-  <div class="card">
-    <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
-      <h2 style="margin:0">选手管理</h2>
-      <div style="margin-left:auto;display:flex;gap:6px">
-        <button class="btn small primary" id="btnMergeUsers">🔗 合并两位选手</button>
-      </div>
-    </div>
-    <div class="table-wrap" id="playerTable"></div>
   </div>
 </section>
 
@@ -419,6 +432,23 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
       </div>
       <p class="muted" style="margin-top:-6px">选一场比赛 → 生成一段可以直接粘贴到群里的文字。默认最新一场。</p>
       <div class="report-box" id="reportBox"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
+        <h2 style="margin:0">🔍 按题目名找场次</h2>
+        <div style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <input type="text" id="probSearch" placeholder="输入题目名，如 split / 张图图…"
+                 style="width:240px" autocomplete="off">
+          <button class="btn small" id="probSearchClear" style="display:none">清空</button>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:-6px">
+        按<b>题目名</b>反查出现过这道题的场次：大小写不敏感，空格分词需同时命中。
+        命中的题会高亮，点比赛名可看该场完整榜单。
+      </p>
+      <div class="muted" id="probSearchHint" style="font-size:12px;margin-bottom:8px"></div>
+      <div id="probSearchBox"></div>
     </div>
 
     <div class="card">
@@ -500,6 +530,21 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
         </div>
       </div>
       <div id="analysisProfile"></div>
+    </div>
+
+    <div class="card" id="srcCard">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
+        <h2 style="margin:0">📄 选手源码（下划浏览）</h2>
+        <div style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <input type="text" id="srcFilter" placeholder="筛选比赛 / 题目…" style="width:150px" autocomplete="off">
+          <select id="srcPlayer" style="width:auto;min-width:200px"></select>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:-6px">
+        选中选手后，按日期倒序把 TA 的全部源码一份接一份铺开，直接往下滚即可，不用逐题点开。
+      </p>
+      <div class="muted" id="srcHint" style="font-size:12px;margin-bottom:8px"></div>
+      <div id="srcBox"></div>
     </div>
 
   </div>
@@ -607,14 +652,15 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
 
   <div class="card">
     <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
-      <h2 style="margin:0">🙈 隐藏选手（暂时不参与计算）</h2>
+      <h2 style="margin:0">👥 选手管理（隐藏 / 改名 / 删除）</h2>
       <div style="margin-left:auto"><span class="muted" id="hiddenCount"></span></div>
     </div>
     <p class="muted" style="margin-top:-6px">
       被隐藏的选手会从<b>总榜 / 分析页</b>消失，成绩也<b>不进入任何一场结算</b>——
       别人那几场的名次、Performance、零和分摊都按"去掉他"重算；他本人也<b>不再保留任何等级分</b>（名字灰、Rating 显示 —）。<br>
       「暂时」＝随时可以一键恢复，恢复后从头重算。隐藏名单会随数据一起同步到云端，所有访问者看到同一份。
-      切换需要管理员登录。
+      切换需要管理员登录。<br>
+      管理员也可以在这里直接<b>改名</b>（旧名保留为内部别名，不影响成绩）或<b>删除</b>选手（其所有场次成绩一并删除并重算 Rating）。
     </p>
     <div class="table-wrap" id="hiddenBox" style="max-height:40vh"></div>
   </div>
@@ -988,6 +1034,8 @@ function renderAdminUI() {
   const row = $('adminLoginRow'), out = $('adminLogoutRow');
   if (row) row.style.display = isAdmin ? 'none' : 'flex';
   if (out) out.style.display = isAdmin ? 'flex' : 'none';
+  const mergeBtn = $('btnMergeUsers');
+  if (mergeBtn) mergeBtn.style.display = isAdmin ? '' : 'none';
   const st = $('adminStatus');
   if (st) st.textContent = isAdmin
     ? '当前：已登录管理员（可以导入成绩、勘误、上传云端）'
@@ -1077,6 +1125,7 @@ function cloudBoot() {
       loadSettingsUI();
       renderCloudStatus();
       localStorage.removeItem(STORAGE_KEY + '-dirty');
+      applyHashCodes();
       return;
     }
 
@@ -1088,6 +1137,7 @@ function cloudBoot() {
       renderAll();
       loadSettingsUI();
       renderCloudStatus();
+      applyHashCodes();
       toast('已从云端载入最新数据', 2600);
     }
     if (localDirty) cloudPush(true);
@@ -2057,10 +2107,13 @@ async function collectDirCodes(entries, contest, allowUnknown, deadline, alias) 
     const key = pIdx + '|' + row.userId;
     const prev = chosen.get(key);
     if (!prev) { chosen.set(key, e); continue; }
-    // 优先正名文件（题目名.cpp），其次取更大的那份
-    const exact = n => String(n).toLowerCase() === String(contest.problems[pIdx]).toLowerCase() + '.cpp';
-    if (exact(e.fileName) && !exact(prev.fileName)) chosen.set(key, e);
-    else if (exact(e.fileName) === exact(prev.fileName) && e.size > prev.size) chosen.set(key, e);
+    // 优先正名文件（题目名.cpp），其次排除对拍器/检查器/调试垃圾文件，最后取更大的那份
+    const pname = String(contest.problems[pIdx]).toLowerCase();
+    const junk = n => /^(tempcoderunnerfile|checker|check|diff|test|data|gen|make|rand|brute|baoli|spj|std|std2|duipai|dppt|对拍)/i.test(String(n));
+    const rank = x => String(x.fileName).toLowerCase() === pname + '.cpp' ? 0
+                     : junk(x.fileName) ? 2 : 1;
+    const re = rank(e), rp = rank(prev);
+    if (re < rp || (re === rp && e.size > prev.size)) chosen.set(key, e);
   }
 
   const codes = {};
@@ -2672,6 +2725,11 @@ function cleanPhantomProblems() {
 let anSortKey = 'rating';
 let anRoster  = 'active';
 let anSearch  = '';
+let probSearch = '';
+let srcUid    = null;
+let srcFilter = '';
+let srcRenderKey = '';
+let srcToken  = 0;
 let anUid     = null;
 let anTab     = 'player';     // 分析页子块：achieve 成就 / contest 比赛 / player 人物分析
 
@@ -2686,7 +2744,7 @@ function setAnalysisTab(name) {
   if (hint) {
     hint.textContent = ({
       achieve: '纪录墙 · 成就徽章',
-      contest: '赛后战报 · 题目难度表 · 数据体检',
+      contest: '赛后战报 · 按题目名找场次 · 题目难度表',
       player:  '选手数据总表 · 选手画像',
       compare: '任意两人：指标 · 交手 · Rating 曲线'
     })[anTab] || '';
@@ -2813,11 +2871,13 @@ function renderAnalysis() {
   `;
 
   renderProfile();
+  renderSourceStream();
   renderHealth();
   renderReport();
   renderRecords();
   renderBadges();
   renderProblems();
+  renderProbSearch();
   renderCompare();
   renderGlobalCurve();
   setAnalysisTab(anTab);          // 同步四个子块的按钮状态
@@ -3137,6 +3197,60 @@ function renderProblems() {
     <p class="muted" style="margin:8px 0 0">共 <b>${total}</b> 条「某场某题」记录，显示前 ${show.length} 条。点比赛名可跳到那场的完整榜单。</p>`
     : '<div class="empty">还没有带题目成绩的比赛</div>';
 }
+/* 按题目名反查场次（分析 → 比赛） */
+function renderProbSearch() {
+  const box = $('probSearchBox');
+  if (!box) return;
+  const input = $('probSearch');
+  const clearBtn = $('probSearchClear');
+  const hint = $('probSearchHint');
+  if (input && input.value !== probSearch) input.value = probSearch;
+  if (clearBtn) clearBtn.style.display = probSearch.trim() ? '' : 'none';
+
+  const tokens = probSearch.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!tokens.length) {
+    if (hint) hint.textContent = `输入题目名开始搜索 · 共 ${state.contests.length} 场可查`;
+    box.innerHTML = '';
+    return;
+  }
+  const list = [...state.contests]
+    .sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id)
+    .map(c => {
+      const probs = (c.problems || []).map(String);
+      const low = probs.map(p => p.toLowerCase());
+      if (!tokens.every(t => low.some(p => p.includes(t)))) return null;
+      const hitProbs = probs.filter((p, i) => tokens.some(t => low[i].includes(t)));
+      return { c, probs, hitProbs };
+    })
+    .filter(Boolean);
+
+  const hitCount = list.reduce((n, x) => n + x.hitProbs.length, 0);
+  if (hint) hint.textContent = `匹配 ${list.length} / ${state.contests.length} 场 · 命中 ${hitCount} 个题目`;
+  if (!list.length) {
+    box.innerHTML = `<div class="empty">没有找到题目名包含「${esc(probSearch.trim())}」的场次</div>`;
+    return;
+  }
+  box.innerHTML = `<div class="table-wrap">
+    <table class="tbl">
+      <thead><tr>
+        <th>比赛</th><th>日期</th><th class="num">人数</th><th>题目（命中高亮）</th>
+      </tr></thead>
+      <tbody>${list.map(({ c, probs, hitProbs }) => {
+        const hitSet = new Set(hitProbs.map(p => p.toLowerCase()));
+        const chips = probs.map(p => `<span class="prob-chip${
+          hitSet.has(p.toLowerCase()) ? ' hit' : ''}">${esc(p)}</span>`).join('');
+        return `<tr>
+          <td><b style="cursor:pointer" data-goto-contest="${c.id}"
+                 title="点一下看这场比赛的完整榜单">${esc(c.name)}</b></td>
+          <td class="muted">${esc(c.date)}</td>
+          <td class="num muted">${(c.results || []).length}</td>
+          <td><div class="prob-chips">${chips}</div></td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>
+  </div>`;
+}
+
 /* 交换对比的左右两人 */
 function swapCompare() {
   const a = $('cmpA'), b = $('cmpB');
@@ -3171,7 +3285,6 @@ function renderAll() {
   DIFF_CACHE = {};              // 题位难度缓存失效
   renderContests();
   renderRating();
-  renderPlayers();
   renderStats();
   renderSnapInfo();
   renderHidden();
@@ -4030,7 +4143,6 @@ function renderRating() {
       <th class="num">${subLabel}</th>
       <th class="num">场次</th>
       <th>最近变化</th>
-      <th>别名</th>
     </tr></thead>
     <tbody>
       ${users.map((u, i) => {
@@ -4047,7 +4159,6 @@ function renderRating() {
           <td class="num">${colorBar(sub, sub)}</td>
           <td class="num">${u.matches}</td>
           <td>${dHtml}</td>
-          <td class="muted">${esc((u.aliases || []).join(', ') || '-')}</td>
         </tr>`;
       }).join('')}
     </tbody>
@@ -4186,10 +4297,11 @@ function showUser(uid) {
       <div class="stat"><div class="v">${hidUser ? '—' : u.matches}</div><div class="k">参赛场次</div></div>
       <div class="stat"><div class="v">${u.initialRating}</div><div class="k">初始 Rating</div></div>
     </div>
-    <div class="muted" style="margin-bottom:10px">别名：${esc((u.aliases || []).join(', ') || '无')}</div>
     <div style="margin-bottom:12px">
       <a href="javascript:void(0)" data-goto-player="${uid}"
          style="color:var(--primary);font-weight:600;text-decoration:none">📊 查看完整画像（题位通过率 / 交手战绩 / 成就）→</a>
+      　·　<a href="javascript:void(0)" data-player-codes="${uid}"
+         style="color:var(--primary);font-weight:600;text-decoration:none">📄 去分析页看 TA 的源码 →</a>
     </div>
     ${renderRatingChart(history, u)}
     ${history.length ? `
@@ -4263,10 +4375,11 @@ function analysisProfileHtml(uid) {
     </div>
     <div class="muted" style="margin-bottom:10px">
       参赛区间：${esc(st.first)} ~ ${esc(st.last)}　·　
-      近 5 场名次：${st.fresh.map(x => x.result.rank).join(' → ')}　·　
-      别名：${esc((u.aliases || []).join(', ') || '无')}
+      近 5 场名次：${st.fresh.map(x => x.result.rank).join(' → ')}
       　·　<a href="javascript:void(0)" data-cmp-with="${uid}"
         style="color:var(--primary);font-weight:600;text-decoration:none">⚔️ 把 TA 放进选手对比</a>
+      　·　<a href="javascript:void(0)" data-player-codes="${uid}"
+        style="color:var(--primary);font-weight:600;text-decoration:none">📄 去分析页看 TA 的源码</a>
     </div>
 
     <h2 style="font-size:14px;margin:14px 0 8px">各题位满分率（按当场全场「满分率」排序：P1=最容易，P4=最难）</h2>
@@ -4334,48 +4447,6 @@ function analysisProfileHtml(uid) {
       </table>
     </div>
   `;
-}
-
-function renderPlayers() {
-  const el = $('playerTable');
-  if (!state.users.length) {
-    el.innerHTML = '<div class="empty">暂无选手</div>';
-    return;
-  }
-  const users = [...state.users].sort((a, b) => a.name.localeCompare(b.name, 'zh'));
-
-  el.innerHTML = `<table class="tbl">
-    <thead><tr>
-      <th>ID</th><th>姓名</th><th class="num">Rating</th><th class="num">场次</th><th>状态</th><th>别名</th><th>操作</th>
-    </tr></thead>
-    <tbody>
-      ${users.map(u => {
-        const hid = isHidden(u.id);
-        return `<tr>
-        <td class="muted">${u.id}</td>
-        <td><b style="cursor:pointer" data-goto-player="${u.id}" title="点一下看 TA 的画像">${nameHtml(u.name, hid ? null : u.rating)}</b></td>
-        <td class="num">${hid ? '<span class="muted">—</span>' : colorBar(u.rating, u.rating)}</td>
-        <td class="num">${hid ? '<span class="muted">—</span>' : u.matches}</td>
-        <td>${hid
-          ? '<span class="muted" title="成绩不参与任何结算；去设置页恢复">🙈 已隐藏（不计算）</span>'
-          : '<span class="pos">参与计算</span>'}</td>
-        <td class="muted">${esc((u.aliases || []).join(', ') || '-')}</td>
-        <td>
-          <button class="btn small" data-act="rename" data-id="${u.id}">改名</button>
-          <button class="btn small danger" data-act="del" data-id="${u.id}">删除</button>
-        </td>
-      </tr>`;
-      }).join('')}
-    </tbody>
-  </table>`;
-
-  el.querySelectorAll('button[data-act]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = parseInt(btn.dataset.id, 10);
-      if (btn.dataset.act === 'rename') renameUser(id);
-      else deleteUser(id);
-    });
-  });
 }
 
 function renameUser(id) {
@@ -4515,12 +4586,21 @@ function renderStats() {
 /* ============================================================
  *  6. 弹窗
  * ============================================================ */
+function clearCodesHash() {
+  if (/^#codes\//.test(location.hash)) {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+}
 function openModal(title, html) {
+  clearCodesHash();
   $('modalTitle').textContent = title;
   $('modalBody').innerHTML = html;
   $('modal').style.display = 'flex';
 }
-function closeModal() { $('modal').style.display = 'none'; }
+function closeModal() {
+  $('modal').style.display = 'none';
+  clearCodesHash();
+}
 
 /* ============================================================
  *  6.5 源码公开：比赛详情里点分数看选手代码
@@ -4719,6 +4799,141 @@ async function openCodeView(contestId, pIdx, userId) {
     $('codeBody').innerHTML = `<div class="empty" style="color:#f87171">源码加载失败：${esc(e.message)}</div>`;
     CODE_CURRENT = null;
   }
+}
+
+/* ============================================================
+ *  6.6 选手源码：在分析页里按日期倒序把全部源码一份接一份铺开
+ *      （下划浏览，不用逐题点开）；支持 hash 直链 #codes/<userId>
+ * ============================================================ */
+async function fetchCodeText(c, meta, pName, uid) {
+  const cm = codeIndexFor(c);
+  if (cm && cm.store === 'kv') {
+    const ck = codeKeyOf(c);
+    const q = `contest=${encodeURIComponent(ck)}&p=${encodeURIComponent(pName)}&u=${uid}`;
+    const r = await fetch('api/codes?' + q, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.text();
+  }
+  const r = await fetch('codes/' + meta.file, { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.text();
+}
+
+async function renderSourceStream(force) {
+  const box = $('srcBox');
+  const sel = $('srcPlayer');
+  if (!box || !sel) return;
+  const hint = $('srcHint');
+  const filterEl = $('srcFilter');
+  if (filterEl && filterEl.value !== srcFilter) filterEl.value = srcFilter;
+
+  // 下拉框
+  const users = [...visibleUsers()].sort((a, b) => a.name.localeCompare(b.name, 'zh'));
+  const cur = srcUid != null ? String(srcUid) : '';
+  const opts = '<option value="">— 选择选手 —</option>' +
+    users.map(u => `<option value="${u.id}">${esc(u.name)}（${u.rating} 分）</option>`).join('');
+  if (sel.dataset.opts !== opts) { sel.innerHTML = opts; sel.dataset.opts = opts; }
+  if (cur && [...sel.options].some(o => o.value === cur)) sel.value = cur;
+  else sel.value = '';
+
+  if (srcUid == null || !findUser(srcUid)) {
+    if (hint) hint.textContent = '选择一位选手，下面会按日期倒序铺开 TA 的全部源码';
+    box.innerHTML = '';
+    srcRenderKey = '';
+    return;
+  }
+  const uid = srcUid;
+  const u = findUser(uid);
+  const key = [uid, srcFilter.trim().toLowerCase(), state.updatedAt || 0, state.contests.length,
+               (state.users.find(x => x.id === uid) || {}).matches || 0].join('|');
+  if (!force && key === srcRenderKey && box.dataset.rendered === '1') return;
+  srcRenderKey = key;
+  const token = ++srcToken;
+
+  if (hint) hint.textContent = '加载源码索引…';
+  await loadCodeIndex();
+  if (token !== srcToken) return;
+
+  const contests = state.contests
+    .filter(c => (c.results || []).some(r => r.userId === uid && findUser(r.userId)))
+    .sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id);
+
+  let totalCells = 0;
+  let entries = [];
+  for (const c of contests) {
+    const row = (c.results || []).find(r => r.userId === uid);
+    const probs = c.problems || [];
+    probs.forEach((p, j) => {
+      totalCells++;
+      const meta = codeMeta(c, j, uid);
+      if (meta) entries.push({
+        c, j, p, meta,
+        score: row && Array.isArray(row.scores) ? row.scores[j] : '-'
+      });
+    });
+  }
+  const tokens = srcFilter.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (tokens.length) {
+    entries = entries.filter(e =>
+      tokens.every(t => [e.c.name || '', e.c.date || '', e.p || ''].join(' ').toLowerCase().includes(t)));
+  }
+
+  if (hint) {
+    hint.textContent = `${u.name} · 参加 ${contests.length} 场 · 有源码 ${entries.length} 份 / 共 ${totalCells} 个题目格` +
+      (tokens.length ? `（已筛选：${srcFilter.trim()}）` : '') +
+      (entries.length ? ' · 直接下划浏览' : '');
+  }
+  if (!entries.length) {
+    box.innerHTML = '<div class="empty src-empty">' +
+      (tokens.length ? '没有符合筛选条件的源码' : '该选手暂无源码存档') + '</div>';
+    box.dataset.rendered = '1';
+    return;
+  }
+
+  box.innerHTML = '<div class="empty" style="color:#94a3b8">正在加载 ' + entries.length + ' 份源码…</div>';
+  const bodies = await Promise.all(entries.map(async e => {
+    try {
+      const src = await fetchCodeText(e.c, e.meta, e.p, uid);
+      return `<pre class="code-pre">${renderCode(src)}</pre>`;
+    } catch (err) {
+      return `<div class="empty" style="color:#f87171;padding:12px">源码加载失败：${esc(err.message)}</div>`;
+    }
+  }));
+  if (token !== srcToken) return;
+
+  box.innerHTML = entries.map((e, i) => `<div class="src-item" id="src-item-${i}">
+      <div class="src-head">
+        <b style="cursor:pointer" data-goto-contest="${e.c.id}"
+           title="点一下看这场比赛的完整榜单">${esc(e.c.name)}</b>
+        <span class="muted">${esc(e.c.date)}</span>
+        <span>·</span><b>${esc(e.p)}</b>
+        <span class="${scoreClass(e.score)}">${e.score} 分</span>
+        <span class="muted">${esc(codeBasisText(e.meta))} · ${e.meta.lines} 行 · ${((e.meta.bytes || 0) / 1024).toFixed(1)} KB</span>
+      </div>
+      ${bodies[i]}
+    </div>`).join('');
+  box.dataset.rendered = '1';
+}
+
+function gotoAnalysisSource(uid) {
+  if (!findUser(uid)) { toast('找不到这位选手'); return; }
+  try { closeModal(); } catch (err) {}
+  anUid = uid;
+  srcUid = uid;
+  switchTab('analysis');
+  setAnalysisTab('player');
+  renderAnalysis();
+  const card = $('srcCard');
+  if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function applyHashCodes() {
+  const m = (location.hash || '').match(/^#codes\/(\d+)$/);
+  if (!m) return;
+  const uid = parseInt(m[1], 10);
+  if (!findUser(uid)) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  gotoAnalysisSource(uid);
 }
 
 
@@ -5245,6 +5460,12 @@ function gotoAnalysisTab(name) {
 document.addEventListener('click', e => {
   const t = e.target;
   if (!t || typeof t.closest !== 'function') return;
+  const pc = t.closest('[data-player-codes]');
+  if (pc) {
+    e.preventDefault();
+    gotoAnalysisSource(parseInt(pc.getAttribute('data-player-codes'), 10));
+    return;
+  }
   const p = t.closest('[data-goto-player]');
   if (p) {
     e.preventDefault();
@@ -5385,7 +5606,9 @@ function renderHidden() {
           <td>${isAdmin
             ? `<button class="btn small ${hid ? '' : 'danger'}" data-hide="${u.id}" data-to="${hid ? 0 : 1}">
                  ${hid ? '👁 取消隐藏' : '🙈 隐藏（不计算）'}
-               </button>`
+               </button>
+               <button class="btn small" data-user-act="rename" data-id="${u.id}">改名</button>
+               <button class="btn small danger" data-user-act="del" data-id="${u.id}">删除</button>`
             : '<span class="muted" style="font-size:12px">需要管理员</span>'}</td>
         </tr>`;
       }).join('')}
@@ -5395,6 +5618,13 @@ function renderHidden() {
   box.querySelectorAll('button[data-hide]').forEach(btn => {
     btn.addEventListener('click', () => {
       setUserHidden(parseInt(btn.dataset.hide, 10), btn.dataset.to === '1');
+    });
+  });
+  box.querySelectorAll('button[data-user-act]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = parseInt(btn.dataset.id, 10);
+      if (btn.dataset.userAct === 'rename') renameUser(id);
+      else deleteUser(id);
     });
   });
 }
@@ -5433,7 +5663,23 @@ function bindEvents() {
     });
   });
 
+  window.addEventListener('hashchange', applyHashCodes);
+
   // 分析页控件（独立一页，不影响排名页）
+  const spEl = $('srcPlayer');
+  if (spEl) spEl.addEventListener('change', e => {
+    srcUid = e.target.value ? parseInt(e.target.value, 10) : null;
+    renderSourceStream(true);
+  });
+  const sfEl = $('srcFilter');
+  if (sfEl) sfEl.addEventListener('input', e => { srcFilter = e.target.value; renderSourceStream(true); });
+  const psEl = $('probSearch');
+  if (psEl) psEl.addEventListener('input', e => { probSearch = e.target.value; renderProbSearch(); });
+  const psClear = $('probSearchClear');
+  if (psClear) psClear.addEventListener('click', () => {
+    probSearch = ''; renderProbSearch();
+    if ($('probSearch')) $('probSearch').focus();
+  });
   const anSearchEl = $('anSearch');
   if (anSearchEl) anSearchEl.addEventListener('input', e => { anSearch = e.target.value; renderAnalysis(); });
   const anRosterEl = $('anRoster');
@@ -5695,6 +5941,7 @@ function bindEvents() {
   currentTab = isAdmin ? 'import' : 'rating';
   renderAdminUI();      // 没登录时把「导入成绩」藏起来
   renderAll();
+  applyHashCodes();     // 支持 #codes/<uid> 直接打开某选手的源码列表
   cloudBoot();          // 异步：云端有更新的数据会自动换掉并重渲染
   // PWA：注册 Service Worker（只在 https / localhost 下有效，本地文件打开会跳过）
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
