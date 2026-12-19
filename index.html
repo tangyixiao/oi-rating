@@ -630,6 +630,7 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
       <button class="btn danger" id="btnAdminLogout">退出登录</button>
       <button class="btn primary" id="btnCloudPush">⬆ 立即上传到云端</button>
       <button class="btn" id="btnCloudPull">⬇ 从云端刷新</button>
+      <button class="btn" id="btnCloudBackups">🕘 云端历史版本</button>
     </div>
     <p class="muted" id="adminStatus">当前：未登录（只读）</p>
     <p class="muted" id="cloudStatus">本机模式</p>
@@ -1067,19 +1068,30 @@ async function cloudFetchData() {
   }
 }
 
-async function cloudPush(silent) {
+async function cloudPush(silent, force) {
   if (!CLOUD.token) { if (!silent) toast('未设置云端口令：数据只保存在本机'); return false; }
   try {
-    const r = await fetch(CLOUD.api, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json', 'X-Admin-Token': CLOUD.token },
-      body: JSON.stringify(state)
-    });
+    const headers = {
+      'Content-Type': 'application/json',
+      'X-Admin-Token': CLOUD.token,
+      'X-Base-Updated-At': String(state.updatedAt || 0),   // 本次修改所基于的云端版本
+    };
+    if (force) headers['X-Force'] = '1';
+    const r = await fetch(CLOUD.api, { method: 'PUT', headers, body: JSON.stringify(state) });
     if (r.status === 403) { toast('云端口令不正确，上传被拒绝'); return false; }
+    if (r.status === 428) { toast('页面版本过旧，已拒绝上传。请按 Ctrl+F5 强制刷新后再保存', 6000); return false; }
+    if (r.status === 409) {
+      // 云端在本次修改之后被别的设备更新过：不能盲目覆盖，交给管理员决定
+      await cloudResolveConflict('push');
+      return false;
+    }
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json().catch(() => ({}));
     CLOUD.online = true; CLOUD.dirty = false;
+    clearTimeout(CLOUD.timer);   // 防止 recalculateAll 里排的自动推送再补一刀
     CLOUD.updatedAt = j.updatedAt || Date.now();
+    state.updatedAt = CLOUD.updatedAt;   // ★ 记住已写入的云端版本，下次写入以它为基线
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     localStorage.removeItem(STORAGE_KEY + '-dirty');
     renderCloudStatus();
     if (!silent) toast('已上传到云端');
@@ -1087,6 +1099,202 @@ async function cloudPush(silent) {
   } catch (e) {
     if (!silent) toast('云端上传失败：' + e.message + '（数据仍保存在本机）');
     return false;
+  }
+}
+
+/* ============================================================
+ *  1.6 云同步冲突处理
+ *
+ *  旧逻辑是「谁最后保存谁覆盖云端」：家里一台放着旧数据的浏览器一打开，
+ *  就会把机房刚导入的比赛整份冲掉。现在：
+ *    · 写入必须带 X-Base-Updated-At（基于哪个云端版本），云端发现落后就回 409
+ *    · 启动 / 定时拉取时，如果发现云端反而少了本机独有的场次（说明本机被旧数据覆盖过），
+ *      也不跟着丢，而是弹窗让管理员决定
+ *  弹窗里给三个选择：合并（推荐）/ 用本机覆盖云端 / 载入云端
+ * ============================================================ */
+let CLOUD_CONFLICT_SHOWN = false;
+
+function contestIdsOf(s) { return new Set((s.contests || []).map(c => c.id)); }
+function localOnlyContests(local, remote) {
+  const rids = contestIdsOf(remote);
+  return (local.contests || []).filter(c => !rids.has(c.id));
+}
+function remoteOnlyContests(local, remote) {
+  const lids = contestIdsOf(local);
+  return (remote.contests || []).filter(c => !lids.has(c.id));
+}
+function sameContests(a, b) {
+  if ((a.contests || []).length !== (b.contests || []).length) return false;
+  return JSON.stringify(a.contests || []) === JSON.stringify(b.contests || []);
+}
+
+/* 以云端为底，补上本机独有的选手与场次（双方都是同一份数据的后继，id 不会冲突） */
+function mergeStates(local, remote) {
+  const merged = JSON.parse(JSON.stringify(remote));
+  merged.users = merged.users || [];
+  merged.contests = merged.contests || [];
+  const rUids = new Set(merged.users.map(u => u.id));
+  for (const u of (local.users || [])) if (!rUids.has(u.id)) merged.users.push(u);
+  const rCids = new Set(merged.contests.map(c => c.id));
+  for (const c of (local.contests || [])) if (!rCids.has(c.id)) merged.contests.push(c);
+  const maxU = merged.users.reduce((m, u) => Math.max(m, u.id || 0), 0);
+  const maxC = merged.contests.reduce((m, c) => Math.max(m, c.id || 0), 0);
+  merged.nextUserId = Math.max(local.nextUserId || 1, remote.nextUserId || 1, maxU + 1);
+  merged.nextContestId = Math.max(local.nextContestId || 1, remote.nextContestId || 1, maxC + 1);
+  merged.hiddenUsers = Array.from(new Set([...(remote.hiddenUsers || []), ...(local.hiddenUsers || [])]));
+  merged.updatedAt = remote.updatedAt || 0;
+  return merged;
+}
+
+function adoptRemote(remote) {
+  // 兜底：本机有云端没有的场次时，覆盖前先在本机另存一份，万一被误覆盖还能手动找回
+  try {
+    if (state && state.contests && state.contests.length && localOnlyContests(state, remote).length) {
+      localStorage.setItem(STORAGE_KEY + '-recovery', JSON.stringify(state));
+    }
+  } catch (e) {}
+  adoptState(remote);
+  CLOUD.updatedAt = remote.updatedAt || 0;
+  CLOUD.dirty = false;
+  CLOUD_CONFLICT_SHOWN = false;
+  localStorage.removeItem(STORAGE_KEY + '-dirty');
+  recalculateAll();          // 内部会 saveState()（设 dirty + 调度推送），下面要清掉
+  renderAll();
+  loadSettingsUI();
+  renderCloudStatus();
+  applyHashCodes();
+  clearTimeout(CLOUD.timer);
+  CLOUD.dirty = false;
+  localStorage.removeItem(STORAGE_KEY + '-dirty');
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+async function cloudResolveConflict(reason) {
+  if (CLOUD_CONFLICT_SHOWN) return;
+  const remote = await cloudFetchData();
+  if (!remote) { toast('读取云端失败，稍后再试'); return; }
+  CLOUD_CONFLICT_SHOWN = true;
+
+  const localSnap = JSON.parse(JSON.stringify(state));
+  const lOnly = localOnlyContests(localSnap, remote);
+  const rOnly = remoteOnlyContests(localSnap, remote);
+
+  // 内容其实完全一样，只是版本号不同：直接对齐，不打扰管理员
+  if (!lOnly.length && !rOnly.length && sameContests(localSnap, remote)) {
+    adoptRemote(remote);
+    return;
+  }
+
+  const fmtC = c => `<li><b>${esc(c.name)}</b>（${esc(c.date || '无日期')} · ${(c.results || []).length} 人）</li>`;
+  const listOf = arr => arr.length
+    ? `<ul class="cf-list">${arr.slice(0, 12).map(fmtC).join('')}${arr.length > 12 ? `<li>…还有 ${arr.length - 12} 场</li>` : ''}</ul>`
+    : '<p class="muted" style="margin:4px 0">（无）</p>';
+  const rUids = new Set((remote.users || []).map(u => u.id));
+  const lUids = new Set((localSnap.users || []).map(u => u.id));
+  const lNewUsers = (localSnap.users || []).filter(u => !rUids.has(u.id)).length;
+  const rNewUsers = (remote.users || []).filter(u => !lUids.has(u.id)).length;
+  const fmtT = t => new Date(t || 0).toLocaleString('zh-CN');
+  const why = reason === 'overwrite'
+    ? '云端数据比本机少了下面这些场次，说明云端被其他设备的旧数据覆盖过。'
+    : '云端数据在你上次同步之后被其他设备更新过，两边内容不一致。';
+
+  openModal('⚠️ 云同步冲突', `
+    <p style="margin-top:0">${why}</p>
+    <table class="tbl" style="margin-bottom:12px">
+      <thead><tr><th></th><th>本机</th><th>云端</th></tr></thead>
+      <tbody>
+        <tr><td>最后更新</td><td>${esc(fmtT(localSnap.updatedAt))}</td><td>${esc(fmtT(remote.updatedAt))}</td></tr>
+        <tr><td>场次</td><td>${(localSnap.contests || []).length}</td><td>${(remote.contests || []).length}</td></tr>
+        <tr><td>选手</td><td>${(localSnap.users || []).length}</td><td>${(remote.users || []).length}</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-bottom:8px"><b>本机有、云端没有的场次：</b>${listOf(lOnly)}${lNewUsers ? `<p class="muted" style="margin:4px 0">另有本机独有的新选手 ${lNewUsers} 位</p>` : ''}</div>
+    <div style="margin-bottom:14px"><b>云端有、本机没有的场次：</b>${listOf(rOnly)}${rNewUsers ? `<p class="muted" style="margin:4px 0">另有云端独有的新选手 ${rNewUsers} 位</p>` : ''}</div>
+    <div class="actions" style="flex-wrap:wrap">
+      <button class="btn primary" id="cfMerge">合并双方新增（推荐）</button>
+      <button class="btn danger" id="cfLocal">用本机数据覆盖云端</button>
+      <button class="btn" id="cfRemote">放弃本机改动，载入云端</button>
+    </div>
+    <p class="muted" style="margin-bottom:0">「合并」= 以云端为底，把本机独有的场次和选手补进去；两边已有的同 id 场次以云端为准。</p>
+  `);
+
+  $('cfMerge').onclick = async () => {
+    state = Object.assign(defaultState(), mergeStates(localSnap, remote));
+    state.settings = { ...FIXED_SETTINGS };
+    normalizeHidden();
+    ANALYSIS = null; DIFF_CACHE = {};
+    state.updatedAt = remote.updatedAt || 0;
+    recalculateAll(); renderAll(); loadSettingsUI();
+    const ok = await cloudPush(false);
+    if (ok) { CLOUD_CONFLICT_SHOWN = false; closeModal(); toast('已合并双方数据并上传云端'); }
+  };
+  $('cfLocal').onclick = async () => {
+    if (!confirm('确定用本机数据覆盖云端？\n云端独有的改动会被覆盖（覆盖前云端旧版本会自动备份）。')) return;
+    state.updatedAt = remote.updatedAt || 0;
+    recalculateAll(); renderAll(); loadSettingsUI();
+    const ok = await cloudPush(false, true);
+    if (ok) { CLOUD_CONFLICT_SHOWN = false; closeModal(); toast('已用本机数据覆盖云端'); }
+  };
+  $('cfRemote').onclick = () => {
+    adoptRemote(remote);
+    closeModal();
+    toast('已载入云端数据');
+  };
+}
+
+/* 云端历史版本：每次 PUT 前后端都会把上一版存一份（保留最近 30 份） */
+async function openCloudBackups() {
+  if (!isAdmin || !CLOUD.token) { toast('请先登录管理员'); return; }
+  openModal('🕘 云端历史版本', '<p class="muted" style="margin:0">正在读取…</p>');
+  try {
+    const r = await fetch('api/data?backups=1', { headers: { 'X-Admin-Token': CLOUD.token }, cache: 'no-store' });
+    if (r.status === 403) throw new Error('口令不正确');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    const items = j.backups || [];
+    if (!items.length) {
+      $('modalBody').innerHTML = '<p class="muted" style="margin:0">还没有历史备份。之后每次写入云端前，都会自动把上一版存一份（保留最近 30 份）。</p>';
+      return;
+    }
+    $('modalBody').innerHTML = `
+      <p class="muted" style="margin-top:0">每次写入云端前会自动备份上一版，保留最近 30 份。点「恢复」会把那一版写回云端（当前版本也会先备份，不会丢）。</p>
+      <table class="tbl"><thead><tr><th>时间</th><th>场次</th><th>选手</th><th>大小</th><th></th></tr></thead><tbody>
+      ${items.map(b => `<tr>
+        <td>${esc(new Date(b.updatedAt).toLocaleString('zh-CN'))}</td>
+        <td class="num">${b.contests}</td>
+        <td class="num">${b.users}</td>
+        <td class="num">${(b.bytes / 1024).toFixed(0)} KB</td>
+        <td><button class="btn small" data-bak="${esc(b.key)}">恢复</button></td>
+      </tr>`).join('')}
+      </tbody></table>`;
+    $('modalBody').querySelectorAll('[data-bak]').forEach(btn => {
+      btn.onclick = () => restoreCloudBackup(btn.dataset.bak);
+    });
+  } catch (e) {
+    $('modalBody').innerHTML = `<p style="color:#f87171;margin:0">读取失败：${esc(e.message)}</p>`;
+  }
+}
+
+async function restoreCloudBackup(key) {
+  if (!confirm('确认把这个历史版本恢复为云端当前数据？\n恢复前会先把现在的云端版本备份一份。')) return;
+  try {
+    const r = await fetch('api/data?backup=' + encodeURIComponent(key), {
+      headers: { 'X-Admin-Token': CLOUD.token }, cache: 'no-store',
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const bak = await r.json();
+    const remote = await cloudFetchData();
+    adoptState(bak);
+    state.updatedAt = (remote && remote.updatedAt) || 0;   // 以当前云端版本为基线写入
+    CLOUD.dirty = false;
+    recalculateAll();
+    renderAll();
+    loadSettingsUI();
+    closeModal();
+    const ok = await cloudPush(false);
+    toast(ok ? '已恢复该历史版本并上传云端' : '恢复上传失败，数据仍留在本机');
+  } catch (e) {
+    toast('恢复失败：' + e.message);
   }
 }
 
@@ -1119,28 +1327,32 @@ function cloudBoot() {
     // ① 只读模式（没填口令）：云端永远为准。
     //    否则同学在页面上随手点一下，本机就会留下一份旧数据，之后一直看不到新榜单。
     if (!CLOUD.token) {
-      adoptState(remote);
-      recalculateAll();
-      renderAll();
-      loadSettingsUI();
-      renderCloudStatus();
-      localStorage.removeItem(STORAGE_KEY + '-dirty');
-      applyHashCodes();
+      adoptRemote(remote);
       return;
     }
 
-    // ② 管理员：本机有未上传的改动就保住本机，否则用较新的那份
+    // ② 管理员
     const localHasData = state.users.length > 0 || state.contests.length > 0;
-    if (!localHasData || (!localDirty && CLOUD.updatedAt > (state.updatedAt || 0))) {
-      adoptState(remote);
-      recalculateAll();
-      renderAll();
-      loadSettingsUI();
-      renderCloudStatus();
-      applyHashCodes();
-      toast('已从云端载入最新数据', 2600);
+    if (!localHasData) { adoptRemote(remote); return; }
+
+    const remoteNewer = (remote.updatedAt || 0) > (state.updatedAt || 0);
+
+    if (localDirty) {
+      // 本机有没上传的改动：云端如果也变了，不能硬推，交给管理员决定
+      if (remoteNewer) { cloudResolveConflict('boot'); return; }
+      cloudPush(true);
+      return;
     }
-    if (localDirty) cloudPush(true);
+
+    if (!remoteNewer) return;   // 本机已经是最新
+
+    // 云端更新了、本机没有未上传改动：如果云端反而少了本机独有的场次，
+    // 说明本机这份数据曾被别的设备的旧数据覆盖过 —— 不要跟着丢，让管理员选
+    const lost = localOnlyContests(state, remote);
+    if (lost.length) { cloudResolveConflict('overwrite'); return; }
+
+    adoptRemote(remote);
+    toast('已从云端载入最新数据', 2600);
   });
 
   // ③ 每 90 秒自动拉一次，别人上传的改动不用手动刷新
@@ -1150,12 +1362,11 @@ function cloudBoot() {
     cloudFetchData().then(remote => {
       if (!remote) return;
       if ((remote.updatedAt || 0) > (CLOUD.updatedAt || 0)) {
-        CLOUD.updatedAt = remote.updatedAt;
-        adoptState(remote);
-        recalculateAll();
-        renderAll();
-        loadSettingsUI();
-        renderCloudStatus();
+        if (CLOUD.token) {
+          const lost = localOnlyContests(state, remote);
+          if (lost.length) { CLOUD.updatedAt = remote.updatedAt || 0; cloudResolveConflict('overwrite'); return; }
+        }
+        adoptRemote(remote);
         toast('已同步最新数据', 2000);
       }
     });
@@ -3665,6 +3876,7 @@ tr.cheat-row{background:rgba(139,69,19,.05)}
   .table-wrap{border:none;max-height:none;overflow:visible}
   th{position:static}
 }
+.cf-list{margin:4px 0 0;padding-left:20px;font-size:13px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -4599,6 +4811,7 @@ function openModal(title, html) {
 }
 function closeModal() {
   $('modal').style.display = 'none';
+  CLOUD_CONFLICT_SHOWN = false;
   clearCodesHash();
 }
 
@@ -5776,16 +5989,15 @@ function bindEvents() {
     const remote = await cloudFetchData();
     if (!remote) { toast('读取云端失败（可能还没部署后端）'); renderCloudStatus(); return; }
     if (CLOUD.dirty && !confirm('本机有未上传的改动，从云端刷新会覆盖它。继续？')) return;
-    adoptState(remote);
-    CLOUD.updatedAt = remote.updatedAt || 0;
-    CLOUD.dirty = false;
-    localStorage.removeItem(STORAGE_KEY + '-dirty');
-    recalculateAll();
-    renderAll();
-    loadSettingsUI();
-    renderCloudStatus();
+    const lost = localOnlyContests(state, remote);
+    if (lost.length && !confirm(`云端比本机少了 ${lost.length} 场（${lost.slice(0, 5).map(c => c.name).join('、')}${lost.length > 5 ? ' 等' : ''}）。\n仍要放弃本机的这些场次、以云端为准吗？`)) return;
+    adoptRemote(remote);
     toast('已从云端刷新');
   });
+
+  // 云端历史版本（每次写入前自动备份上一版）
+  const btnBak = $('btnCloudBackups');
+  if (btnBak) btnBak.addEventListener('click', openCloudBackups);
 
   const dz = $('dropzone');
   const fi = $('fileInput');
