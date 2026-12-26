@@ -8,9 +8,9 @@
         "shadowT"
       ],
       "initialRating": 1500,
-      "rating": 2774,
+      "rating": 2749,
       "maxRating": 3016,
-      "matches": 102,
+      "matches": 103,
       "createdAt": 1789615155783
     },
     {
@@ -18,9 +18,9 @@
       "name": "石浩民",
       "aliases": [],
       "initialRating": 1500,
-      "rating": 1830,
+      "rating": 1752,
       "maxRating": 2422,
-      "matches": 43,
+      "matches": 44,
       "createdAt": 1789615155783
     },
     {
@@ -48,9 +48,9 @@
       "name": "曹昱晨",
       "aliases": [],
       "initialRating": 1500,
-      "rating": 2498,
+      "rating": 2370,
       "maxRating": 2593,
-      "matches": 55,
+      "matches": 56,
       "createdAt": 1789615155783
     },
     {
@@ -78,9 +78,9 @@
       "name": "罗宁远",
       "aliases": [],
       "initialRating": 1500,
-      "rating": 1549,
+      "rating": 1578,
       "maxRating": 2028,
-      "matches": 63,
+      "matches": 64,
       "createdAt": 1789615155783
     },
     {
@@ -118,9 +118,9 @@
       "name": "俞景瀚",
       "aliases": [],
       "initialRating": 1500,
-      "rating": 2357,
+      "rating": 2355,
       "maxRating": 2538,
-      "matches": 59,
+      "matches": 60,
       "createdAt": 1789615155783
     },
     {
@@ -331,9 +331,9 @@
         "yqf"
       ],
       "initialRating": 1500,
-      "rating": 2411,
-      "maxRating": 2499,
-      "matches": 86,
+      "rating": 2615,
+      "maxRating": 2615,
+      "matches": 87,
       "createdAt": 1789624220598
     },
     {
@@ -39444,10 +39444,123 @@
         }
       ],
       "createdAt": 1797654153265
+    },
+    {
+      "id": 165,
+      "name": "2026.12.26",
+      "date": "2026-12-26",
+      "weight": 1,
+      "source": "lemon_html",
+      "problems": [
+        "bead",
+        "robot",
+        "tree",
+        "island"
+      ],
+      "results": [
+        {
+          "userId": 67,
+          "rawName": "杨骐滏",
+          "rank": 1,
+          "total": 300,
+          "scores": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "performance": 2907.6496248997346,
+          "ratingBefore": 2411,
+          "ratingAfter": 2615,
+          "delta": 204
+        },
+        {
+          "userId": 1,
+          "rawName": "陶晨煜",
+          "rank": 2,
+          "total": 210,
+          "scores": [
+            100,
+            100,
+            0,
+            10
+          ],
+          "performance": 2682.6954281226126,
+          "ratingBefore": 2774,
+          "ratingAfter": 2749,
+          "delta": -25
+        },
+        {
+          "userId": 12,
+          "rawName": "俞景瀚",
+          "rank": 3,
+          "total": 200,
+          "scores": [
+            100,
+            100,
+            0,
+            0
+          ],
+          "performance": 2426.2856960922454,
+          "ratingBefore": 2357,
+          "ratingAfter": 2355,
+          "delta": -2
+        },
+        {
+          "userId": 5,
+          "rawName": "曹昱晨",
+          "rank": 4,
+          "total": 184,
+          "scores": [
+            100,
+            84,
+            0,
+            0
+          ],
+          "performance": 2151.884666085909,
+          "ratingBefore": 2498,
+          "ratingAfter": 2370,
+          "delta": -128
+        },
+        {
+          "userId": 2,
+          "rawName": "石浩民",
+          "rank": 5,
+          "total": 30,
+          "scores": [
+            30,
+            0,
+            0,
+            0
+          ],
+          "performance": 1744.6343954681429,
+          "ratingBefore": 1830,
+          "ratingAfter": 1752,
+          "delta": -78
+        },
+        {
+          "userId": 8,
+          "rawName": "罗宁远",
+          "rank": 5,
+          "total": 30,
+          "scores": [
+            30,
+            0,
+            0,
+            0
+          ],
+          "performance": 1744.6343954681429,
+          "ratingBefore": 1549,
+          "ratingAfter": 1578,
+          "delta": 29
+        }
+      ],
+      "createdAt": 1798261147627,
+      "codeKey": "1126|2026-12-26"
     }
   ],
   "nextUserId": 126,
-  "nextContestId": 162,
+  "nextContestId": 166,
   "hiddenUsers": [
     110,
     109,
@@ -39484,5 +39597,5 @@
     "kSpread": 1200,
     "kMinRatio": 0.3
   },
-  "updatedAt": 1797810283877
+  "updatedAt": 1798261169233
 }

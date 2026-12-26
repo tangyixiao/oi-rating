@@ -4,7 +4,7 @@
  *   · 其它静态资源：网络优先，失败时用缓存（离线也能打开页面）
  * 改版时把 VERSION 加一，旧缓存会自动清掉。
  */
-const VERSION = 'sxyz-rating-v19';  // 2026-12-19 云同步冲突保护：不再让旧浏览器覆盖云端新数据
+const VERSION = 'sxyz-rating-v21';  // 2026-12-26 清理全站多余说明文字，精简导入页
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

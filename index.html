@@ -99,7 +99,7 @@ main{max-width:1200px;margin:0 auto;padding:20px}
 .link{color:var(--primary);text-decoration:underline}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
 label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#374151}
-input[type=text],input[type=date],input[type=number],select{
+input[type=text],input[type=date],input[type=time],input[type=number],select{
   padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px;
   font-family:inherit;background:#fff;color:var(--text);outline:none;width:100%}
 input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px #dbeafe}
@@ -280,6 +280,90 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
 [data-theme="dark"] .src-head{background:#1e293b}
 .src-item .code-pre{background:#0f172a;max-height:none;overflow-x:auto}
 .src-empty{padding:10px 0}
+
+
+.cf-list{margin:4px 0 0;padding-left:20px;font-size:13px;line-height:1.8}
+/* ---------- 导入成绩页 ---------- */
+.import-hero{background:linear-gradient(135deg,#eff6ff 0%,#eef2ff 55%,#f5f3ff 100%);
+  border:1px solid #dbeafe;border-radius:14px;padding:22px 24px;margin-bottom:16px;
+  display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.import-eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.8px;
+  color:#1d4ed8;background:rgba(255,255,255,.75);border:1px solid #bfdbfe;padding:2px 9px;border-radius:999px}
+.import-hero h1{margin:8px 0 6px;font-size:22px;letter-spacing:-.2px}
+.import-hero p{margin:0;color:#475569;font-size:13.5px;line-height:1.7;max-width:560px}
+.import-hero-rules{display:flex;flex-direction:column;gap:8px;min-width:240px}
+.ih-rule{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.72);
+  border:1px solid rgba(191,219,254,.8);border-radius:10px;padding:8px 12px}
+.ih-rule .ih-ico{font-size:17px;width:24px;text-align:center;flex:none}
+.ih-rule b{display:block;font-size:12.5px;color:var(--text);line-height:1.35}
+.ih-rule span{display:block;font-size:11.5px;color:var(--muted);line-height:1.35}
+.import-source-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;margin-bottom:16px}
+.import-source-card{margin-bottom:0;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:13px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);transition:border-color .15s,box-shadow .15s}
+.import-source-card:hover{border-color:#cbd5e1;box-shadow:0 6px 18px rgba(15,23,42,.06)}
+.is-top{display:flex;gap:12px;align-items:flex-start}
+.is-icon{width:42px;height:42px;border-radius:11px;background:#eff6ff;display:grid;place-items:center;
+  font-size:20px;flex:none;border:1px solid #dbeafe}
+.is-title{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.is-badge{font-size:11px;font-weight:600;color:#166534;background:#dcfce7;border:1px solid #bbf7d0;
+  padding:1px 8px;border-radius:999px}
+.is-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn.btn-lg{padding:10px 18px;font-size:14px;font-weight:600;border-radius:9px}
+.btn.primary.btn-lg{box-shadow:0 4px 12px rgba(37,99,235,.22)}
+.is-status{font-size:13px;line-height:1.7}
+.is-status:not(:empty){padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border)}
+.import-drop{padding:16px 14px;border-radius:11px;border-width:1.5px;background:#fbfdff}
+.import-drop:hover,.import-drop.over{background:#eff6ff}
+.import-drop .dz-icon{font-size:24px;margin-bottom:3px}
+.import-step{border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.step-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.step-num{width:26px;height:26px;border-radius:999px;background:var(--primary);color:#fff;font-weight:700;
+  font-size:13px;display:grid;place-items:center;flex:none;margin-top:1px;box-shadow:0 3px 8px rgba(37,99,235,.25)}
+.step-head h2{margin:0 0 3px;font-size:16px}
+.import-fields label{font-weight:600;color:var(--text);gap:6px}
+.field-label{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;line-height:1.35}
+.import-fields input{padding:10px 12px;border-radius:9px}
+.req{color:var(--red);font-weight:500;font-size:12px}
+.field-tip{font-weight:400;color:var(--muted);font-size:12px}
+.import-code-panel{margin-top:16px;padding:15px 16px;border:1px solid #dbeafe;border-radius:12px;
+  background:linear-gradient(180deg,#f8fbff,#f1f6ff)}
+.icp-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.icp-head b{font-size:14px}
+.icp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.icp-label{flex-direction:row;align-items:baseline;gap:8px;font-weight:600;color:var(--text);cursor:pointer}
+#dirDeadline{width:auto;min-width:132px;font-weight:600;padding:8px 10px}
+.dir-code-hint{margin-top:10px;font-size:13px;line-height:1.7;color:var(--text)}
+.dir-code-hint:empty{display:none}
+.dir-code-hint b{color:var(--primary)}
+.checkline{display:flex;flex-direction:row;align-items:flex-start;gap:8px;font-size:13px;line-height:1.6;
+  color:var(--text);cursor:pointer;font-weight:400}
+.checkline input{margin-top:3px;flex:none;accent-color:var(--primary)}
+.import-actions{margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+[data-theme="dark"] .import-hero{background:linear-gradient(135deg,#172554 0%,#1e1b4b 55%,#2e1065 100%);
+  border-color:#1e3a8a}
+[data-theme="dark"] .import-eyebrow{color:#bfdbfe;background:rgba(15,23,42,.5);border-color:#1e40af}
+[data-theme="dark"] .import-hero p{color:#cbd5e1}
+[data-theme="dark"] .ih-rule{background:rgba(15,23,42,.45);border-color:#1e3a8a}
+[data-theme="dark"] .is-icon{background:#1e3a8a;border-color:#1d4ed8}
+[data-theme="dark"] .is-badge{background:#052e16;color:#86efac;border-color:#166534}
+[data-theme="dark"] .is-status:not(:empty){background:#162033;border-color:var(--border)}
+[data-theme="dark"] .import-drop{background:#172033}
+[data-theme="dark"] .import-drop:hover,[data-theme="dark"] .import-drop.over{background:#1e3a8a}
+[data-theme="dark"] .import-code-panel{background:linear-gradient(180deg,#162033,#172554);
+  border-color:#1e3a8a}
+.is-tree{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding:10px 12px;
+  border:1px dashed var(--border);border-radius:10px;background:rgba(248,250,252,.65)}
+.tree-row{display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:1.5}
+.tree-row .tree-ico{font-size:14px;flex:none}
+[data-theme="dark"] .is-tree{background:rgba(15,23,42,.35)}
+@media (max-width:840px){
+  .import-source-grid{grid-template-columns:1fr}
+  .import-hero{padding:18px}
+  .import-hero-rules{width:100%;min-width:0}
+  .import-hero-rules{flex-direction:row;flex-wrap:wrap}
+  .ih-rule{flex:1 1 180px}
+}
+
 </style>
 </head>
 <body>
@@ -304,75 +388,88 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
 <main>
 
 <section class="panel active" id="panel-import">
-  <div class="card">
-    <h2>0. 从比赛目录导入（成绩 + 源码一起）</h2>
-    <p class="muted" style="margin-top:-6px">
-      直接选中一场比赛的文件夹（里面有 <code>result.html</code> 和 <code>source/</code>），
-      自动解析成绩和选手源码。源码收录规则：<b>比赛当天截止时间前保存</b>（常规 11:55，个别场次不同），或<b>本题 100 分</b>。
-      选好文件夹、填了日期后，可以在下方<b>直接指定本场的截止时间</b>，判定会立刻按新时间重算。
-      若文件时间戳在解压 / 复制时被重置（不在比赛当天），可在下方手动决定是否照样收录。
-    </p>
-    <button class="btn primary" id="btnPickDir">📁 选择比赛文件夹</button>
-    <div id="dirStatus" style="margin-top:12px"></div>
-    <div id="dirDeadlineRow" style="display:none;margin-top:12px">
-      <label style="display:block">源码截止时间（本场）
-        <input type="time" id="dirDeadline" style="margin-left:8px" title="本场实际交卷截止时间，用于判定哪些源码算「当天截止前保存」">
-      </label>
-      <div class="muted" id="dirDeadlineHint" style="margin-top:4px"></div>
+  <div class="import-hero">
+    <h1>导入比赛</h1>
+  </div>
+
+  <div class="import-source-grid">
+    <div class="card import-source-card">
+      <div class="is-top">
+        <div class="is-icon">📁</div>
+        <div>
+          <div class="is-title">整场文件夹导入 <span class="is-badge">含源码</span></div>
+        </div>
+      </div>
+      <div class="is-actions">
+        <button class="btn primary btn-lg" id="btnPickDir">选择比赛文件夹</button>
+      </div>
+      <div id="dirStatus" class="is-status"></div>
     </div>
-    <div id="dirTimeOverrideRow" style="display:none;margin-top:12px">
-      <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer">
-        <input type="checkbox" id="dirTimeOverride" style="margin-top:4px">
-        <span><b>时间戳异常也照样收录</b>：文件的修改时间不在比赛当天（常见于解压 / 复制导致时间被重置）时，
-        仍然把这些源码收进来，标记为「时间不可考」。<br>
-        <span class="muted">不勾选时，只收「当天截止前保存」和「本题满分」的源码。</span></span>
-      </label>
-    </div>
-    <div id="dirPersonMapRow" style="display:none;margin-top:16px">
-      <div><b>目录名对不上榜单的源码</b>
-        <span class="muted">：下面的对应关系默认「不收录」，确认后才能进来</span></div>
-      <div class="muted" id="dirPersonMapHint" style="margin-top:4px"></div>
-      <div class="table-wrap" id="dirPersonMap" style="margin-top:8px"></div>
+
+    <div class="card import-source-card">
+      <div class="is-top">
+        <div class="is-icon">📄</div>
+        <div>
+          <div class="is-title">只导入成绩文件</div>
+        </div>
+      </div>
+      <div class="dropzone import-drop" id="dropzone">
+        <div><b>拖拽成绩文件到这里</b></div>
+        <div class="muted"><span class="link">点击选择文件</span></div>
+        <input type="file" id="fileInput" accept=".html,.htm,.csv,.txt" style="display:none">
+      </div>
+      <div id="parseStatus" class="is-status"></div>
     </div>
   </div>
 
-  <div class="card">
-    <h2>1. 上传成绩文件</h2>
-    <p class="muted" style="margin-top:-6px">支持 Lemon 导出的 result.html 和 CCR 导出的 CSV，自动识别 UTF-8 / GBK 编码。名字以 std 开头的选手会被自动剔除。</p>
-    <div class="dropzone" id="dropzone">
-      <div class="dz-icon">📁</div>
-      <div>拖拽文件到此处，或 <span class="link">点击选择文件</span></div>
-      <input type="file" id="fileInput" accept=".html,.htm,.csv,.txt" style="display:none">
+  <div class="card import-step" id="cardContest" style="display:none">
+    <div class="step-head">
+      <span class="step-num">2</span>
+      <div><h2>填写比赛信息</h2></div>
     </div>
-    <div id="parseStatus" style="margin-top:12px"></div>
+    <div class="grid import-fields">
+      <label><span class="field-label">比赛名称</span><input type="text" id="cName" placeholder="例如 2026.12.26"></label>
+      <label><span class="field-label">比赛日期</span><input type="date" id="cDate"></label>
+      <label><span class="field-label">Rating 权重</span><input type="number" id="cWeight" value="1" step="0.1" min="0.1" max="3"></label>
+    </div>
+
+    <div class="import-code-panel">
+      <div class="icp-head"><b>源码收录设置</b></div>
+      <div id="dirDeadlineRow" class="icp-row" style="display:none">
+        <label class="icp-label" for="dirDeadline">源码截止时间</label>
+        <input type="time" id="dirDeadline" title="本场实际交卷截止时间">
+      </div>
+      <div class="muted" id="dirDeadlineHint"></div>
+      <div class="dir-code-hint" id="dirCodeHint"></div>
+      <div id="dirTimeOverrideRow" style="display:none;margin-top:10px">
+        <label class="checkline">
+          <input type="checkbox" id="dirTimeOverride">
+          <span>时间戳异常也收录</span>
+        </label>
+      </div>
+      <div id="dirPersonMapRow" style="display:none;margin-top:14px">
+        <div><b>目录名对不上榜单的源码</b></div>
+        <div class="muted" id="dirPersonMapHint" style="margin-top:4px"></div>
+        <div class="table-wrap" id="dirPersonMap" style="margin-top:8px"></div>
+      </div>
+    </div>
   </div>
 
-  <div class="card" id="cardContest" style="display:none">
-    <h2>2. 比赛信息</h2>
-    <div class="grid">
-      <label>比赛名称<input type="text" id="cName"></label>
-      <label>比赛日期 <span style="color:var(--red);display:inline">*必填*</span>
-        <input type="date" id="cDate">
-      </label>
-      <label>Rating 权重（练习赛可设 0.5）<input type="number" id="cWeight" value="1" step="0.1" min="0.1" max="3"></label>
+  <div class="card import-step" id="cardPreview" style="display:none">
+    <div class="step-head">
+      <span class="step-num">3</span>
+      <div><h2>预览与选手匹配</h2></div>
     </div>
-    <p class="muted" style="margin-top:8px">⭐ Rating 按照日期先后顺序结算，必须填写正确的比赛日期。</p>
-  </div>
-
-  <div class="card" id="cardPreview" style="display:none">
-    <h2>3. 预览与选手匹配</h2>
-    <p class="muted" style="margin-top:-6px">确认数据无误；未自动匹配的选手请手动选择账号，或新建账号</p>
-    <div class="table-wrap" id="previewTable" style="margin-top:12px"></div>
-    <div class="actions">
-      <button class="btn primary" id="btnConfirm">✅ 确认导入并计算 Rating</button>
+    <div class="table-wrap" id="previewTable"></div>
+    <div class="actions import-actions">
+      <button class="btn primary btn-lg" id="btnConfirm">✅ 确认导入</button>
       <button class="btn" id="btnCancel">取消</button>
     </div>
   </div>
 </section>
-
 <section class="panel" id="panel-contests">
   <div class="card">
-    <h2>比赛列表（按日期倒序）</h2>
+    <h2>比赛列表</h2>
     <div id="contestList"></div>
   </div>
 </section>
@@ -401,7 +498,6 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
       <button class="btn small" data-an="contest">📅 比赛</button>
       <button class="btn small" data-an="player">👤 人物分析</button>
       <button class="btn small" data-an="compare">⚔️ 选手对比</button>
-      <span class="muted" id="anHint" style="margin-left:auto;font-size:12px"></span>
     </div>
   </div>
 
@@ -409,13 +505,11 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
   <div class="an-group" id="anGroup-achieve">
     <div class="card">
       <h2>🏅 纪录墙</h2>
-      <p class="muted" style="margin-top:-6px">各项纪录的历史保持者。</p>
       <div id="recordBox"></div>
     </div>
 
     <div class="card">
       <h2>🎖 成就徽章</h2>
-      <p class="muted" style="margin-top:-6px">按历史表现自动授予，鼠标悬停看条件。</p>
       <div id="badgeBox"></div>
     </div>
   </div>
@@ -430,7 +524,6 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
           <button class="btn small primary" id="btnReportCopy">📋 复制战报</button>
         </div>
       </div>
-      <p class="muted" style="margin-top:-6px">选一场比赛 → 生成一段可以直接粘贴到群里的文字。默认最新一场。</p>
       <div class="report-box" id="reportBox"></div>
     </div>
 
@@ -438,15 +531,11 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
       <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
         <h2 style="margin:0">🔍 按题目名找场次</h2>
         <div style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <input type="text" id="probSearch" placeholder="输入题目名，如 split / 张图图…"
+          <input type="text" id="probSearch" placeholder="题目名"
                  style="width:240px" autocomplete="off">
           <button class="btn small" id="probSearchClear" style="display:none">清空</button>
         </div>
       </div>
-      <p class="muted" style="margin-top:-6px">
-        按<b>题目名</b>反查出现过这道题的场次：大小写不敏感，空格分词需同时命中。
-        命中的题会高亮，点比赛名可看该场完整榜单。
-      </p>
       <div class="muted" id="probSearchHint" style="font-size:12px;margin-bottom:8px"></div>
       <div id="probSearchBox"></div>
     </div>
@@ -462,11 +551,6 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
           </select>
         </div>
       </div>
-      <p class="muted" style="margin-top:-6px">
-        每条记录是「<b>某一场里的某一道题</b>」，<b>不按题名跨场合并</b> ——
-        同名未必同题（tree / number 这类通用名在不同比赛里是完全不同的题），同一题也可能改名；
-        而且难度是当场属性（跟当场参赛者水平有关），跨场平均会把不同水平的池子混在一起。
-      </p>
       <div class="table-wrap" id="probBox"></div>
     </div>
 
@@ -484,10 +568,6 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
           </select>
         </div>
       </div>
-      <p class="muted" style="margin-top:-6px">
-        所有选手的 Rating 曲线叠在一起看整体趋势。细线 = 每个人；
-        只有你在右上角手动选中的那位会加粗成红线。鼠标悬停在任意曲线上能看到名字。
-      </p>
       <div id="curveBox"></div>
     </div>
   </div>
@@ -534,15 +614,12 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
 
     <div class="card" id="srcCard">
       <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
-        <h2 style="margin:0">📄 选手源码（下划浏览）</h2>
+        <h2 style="margin:0">📄 选手源码</h2>
         <div style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <input type="text" id="srcFilter" placeholder="筛选比赛 / 题目…" style="width:150px" autocomplete="off">
+          <input type="text" id="srcFilter" placeholder="筛选比赛 / 题目" style="width:150px" autocomplete="off">
           <select id="srcPlayer" style="width:auto;min-width:200px"></select>
         </div>
       </div>
-      <p class="muted" style="margin-top:-6px">
-        选中选手后，按日期倒序把 TA 的全部源码一份接一份铺开，直接往下滚即可，不用逐题点开。
-      </p>
       <div class="muted" id="srcHint" style="font-size:12px;margin-bottom:8px"></div>
       <div id="srcBox"></div>
     </div>
@@ -558,12 +635,9 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
           <select id="cmpA" style="width:auto;min-width:150px"></select>
           <span class="muted">vs</span>
           <select id="cmpB" style="width:auto;min-width:150px"></select>
-          <button class="btn small" id="btnCmpSwap" title="把左右两人对调">⇄ 交换</button>
+          <button class="btn small" id="btnCmpSwap">⇄ 交换</button>
         </div>
       </div>
-      <p class="muted" style="margin-top:-6px">
-        只看交手胜率：胜 = 两人同场时名次更高，平 = 名次相同，只统计双方都参加的比赛。
-      </p>
       <div id="cmpBox"></div>
     </div>
   </div>
@@ -572,11 +646,6 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
 <section class="panel" id="panel-anticheat">
   <div class="card">
     <h2>🕵️ 代码雷同检测</h2>
-    <p class="muted" style="margin-top:-6px">
-      比对<b>同一场比赛、同一道题</b>内的所有源码。先剥掉注释、字符串和格式差异，再把变量名 / 函数名
-      统一归一化（防止「改个名字就查不出」），最后按 token 片段的重合度打分。<br>
-      <b>检测只提供参考，不会自动定性。</b>判定为作弊必须由你逐条确认；确认后该题标红、本场总分钉成 -1。
-    </p>
     <div class="ac-bar">
       <label>范围
         <select id="acScope"><option value="all">全部有源码的场次</option></select>
@@ -585,8 +654,8 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
         <input type="range" id="acThreshold" min="30" max="95" step="5" value="55">
         <b id="acThresholdVal" style="color:#3b82f6">55%</b>
       </label>
-      <button class="btn primary" id="btnAcRun">开始检测</button>
-      <button class="btn" id="btnAcClear">清空结果</button>
+      <button class="btn primary" id="btnAcRun">检测</button>
+      <button class="btn" id="btnAcClear">清空</button>
     </div>
     <div id="acProgressWrap" style="display:none">
       <div class="ac-prog"><i id="acProgBar"></i></div>
@@ -596,81 +665,48 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
     <div id="acResults"></div>
   </div>
 
-  <div class="card">
-    <h2>算法与判读说明</h2>
-    <p class="muted" style="margin-top:-6px;line-height:1.8">
-      <b>1. 归一化</b>：去掉 <code>//</code> 与 <code>/* */</code> 注释、预处理指令、字符串字面量内容；
-      数字统一成 <code>N</code>；非关键字的标识符统一成 <code>V</code>，但保留 C++ 关键字和标点符号。
-      这样「把 <code>a</code> 改成 <code>sum</code>」「加一堆空格/换行」都无法逃避检测。<br>
-      <b>2. 指纹</b>：把归一化后的 token 流切成连续的 5-token 片段，用滚动哈希算出每段的值，
-      再用 Winnowing（滑动窗口取最小值）降采样成一份「指纹集合」——和 MOSS 的思路一致。<br>
-      <b>3. 相似度</b>：两份代码的指纹重合比例。综合分 = 包含度 × 0.7 + Jaccard × 0.3，
-      取整成百分比。<b>包含度</b>指「短的那份有多少被长的覆盖」，对「抄一段塞进自己代码」更敏感；
-      <b>Jaccard</b> 衡量整体重合，防止短代码虚高。<br>
-      <b>4. 高亮</b>：点「对比」会把两份代码并排显示，<span style="background:rgba(239,68,68,.26);
-      padding:0 4px;border-radius:3px">红色高亮</span>的行就是参与重合的片段，方便你判断是「撞了板子」还是「整份抄」。<br>
-      <b>5. 局限（必须知道）</b>：所有人都会写的模板（<code>#include</code>、<code>ios::sync_with_stdio</code>、
-      快读板子、对拍模板）天然高度相似。这类重合会集中在前几十行、且指纹总数很少——
-      看到相似度高但<b>高亮只落在模板部分</b>，基本可以排除。真正的抄袭高亮会散落在主体逻辑里。
-    </p>
-  </div>
 </section>
 
 <section class="panel" id="panel-settings">
   <div class="card">
     <h2>🔐 管理员</h2>
-    <p class="muted" style="margin-top:-6px">
-      登录后才会出现「导入成绩」入口，以及勘误 / 删除 / 合并 / 上传云端等功能。不登录也能看总榜和分析。
-    </p>
     <div class="actions" id="adminLoginRow">
       <input type="password" id="adminPass" placeholder="管理员口令" style="width:200px" autocomplete="off">
       <button class="btn primary" id="btnAdminLogin">登录</button>
     </div>
     <div class="actions" id="adminLogoutRow" style="display:none">
-      <button class="btn danger" id="btnAdminLogout">退出登录</button>
-      <button class="btn primary" id="btnCloudPush">⬆ 立即上传到云端</button>
-      <button class="btn" id="btnCloudPull">⬇ 从云端刷新</button>
-      <button class="btn" id="btnCloudBackups">🕘 云端历史版本</button>
+      <button class="btn danger" id="btnAdminLogout">退出</button>
+      <button class="btn primary" id="btnCloudPush">⬆ 上传云端</button>
+      <button class="btn" id="btnCloudPull">⬇ 刷新</button>
+      <button class="btn" id="btnCloudBackups">🕘 历史版本</button>
     </div>
-    <p class="muted" id="adminStatus">当前：未登录（只读）</p>
-    <p class="muted" id="cloudStatus">本机模式</p>
+    <p class="muted" id="adminStatus">未登录（只读）</p>
+    <p class="muted" id="cloudStatus">本机</p>
   </div>
 
   <div class="card">
     <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
       <h2 style="margin:0">🩺 数据体检</h2>
       <div style="margin-left:auto;display:flex;gap:6px">
-        <button class="btn small" id="btnCleanPhantom" title="删除那些全 0 的空题目列（P5/P6/P7）">🧹 清理空题目列</button>
+        <button class="btn small" id="btnCleanPhantom" title="删除全 0 的空题目列">🧹 清理空题目列</button>
         <button class="btn small" id="btnHealth2">重新扫描</button>
       </div>
     </div>
-    <p class="muted" style="margin-top:-6px">
-      自动扫描重复导入、同名同日、空题目列、样本过少、长期停赛等问题。
-      <b>只读</b>，不会改动任何 Rating（除了你主动点「清理空题目列」）。
-    </p>
     <div id="healthBox"></div>
   </div>
 
   <div class="card">
     <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
-      <h2 style="margin:0">👥 选手管理（隐藏 / 改名 / 删除）</h2>
+      <h2 style="margin:0">👥 选手管理</h2>
       <div style="margin-left:auto"><span class="muted" id="hiddenCount"></span></div>
     </div>
-    <p class="muted" style="margin-top:-6px">
-      被隐藏的选手会从<b>总榜 / 分析页</b>消失，成绩也<b>不进入任何一场结算</b>——
-      别人那几场的名次、Performance、零和分摊都按"去掉他"重算；他本人也<b>不再保留任何等级分</b>（名字灰、Rating 显示 —）。<br>
-      「暂时」＝随时可以一键恢复，恢复后从头重算。隐藏名单会随数据一起同步到云端，所有访问者看到同一份。
-      切换需要管理员登录。<br>
-      管理员也可以在这里直接<b>改名</b>（旧名保留为内部别名，不影响成绩）或<b>删除</b>选手（其所有场次成绩一并删除并重算 Rating）。
-    </p>
     <div class="table-wrap" id="hiddenBox" style="max-height:40vh"></div>
   </div>
 
   <div class="card">
     <h2>快照与回滚</h2>
-    <p class="muted" style="margin-top:-6px">每次导入、勘误、删除前都会自动存快照（最多 30 步），出问题可以一键回滚。</p>
     <div class="actions">
-      <button class="btn" id="btnRollback">↩️ 回滚上一步修改</button>
+      <button class="btn" id="btnRollback">↩️ 回滚上一步</button>
     </div>
     <p class="muted" id="snapInfo"></p>
   </div>
@@ -678,14 +714,11 @@ select.sel-match{padding:5px 8px;font-size:12px;min-width:180px}
   <div class="card">
     <h2>数据管理</h2>
     <div class="actions">
-      <button class="btn" id="btnExport">导出全部数据（JSON）</button>
-      <button class="btn" id="btnImportJson">导入 JSON 备份</button>
+      <button class="btn" id="btnExport">导出 JSON</button>
+      <button class="btn" id="btnImportJson">导入 JSON</button>
       <input type="file" id="jsonInput" accept=".json" style="display:none">
-      <button class="btn danger" id="btnClear">清空所有数据</button>
+      <button class="btn danger" id="btnClear">清空数据</button>
     </div>
-    <p class="muted" style="margin-top:8px">
-      云端：读取对所有人开放，写入需要管理员登录。数据同时存在本机与 Cloudflare KV。
-    </p>
   </div>
 </section>
 
@@ -900,11 +933,11 @@ const CLOUD = {
 };
 
 function cloudStatusText() {
-  if (CLOUD.online && !CLOUD.token) return '只读模式：能看到大家的榜单，改动只存在本机、不会同步';
-  if (!CLOUD.token && !CLOUD.online) return '本机模式（数据只存在这台设备的浏览器里）';
-  if (CLOUD.dirty) return '有改动待上传…';
-  if (CLOUD.online) return `已连接云端 · 最后同步 ${new Date(CLOUD.updatedAt || Date.now()).toLocaleString()}`;
-  return '未连接云端';
+  if (CLOUD.online && !CLOUD.token) return '只读';
+  if (!CLOUD.token && !CLOUD.online) return '本机';
+  if (CLOUD.dirty) return '待上传…';
+  if (CLOUD.online) return `已同步 ${new Date(CLOUD.updatedAt || Date.now()).toLocaleString()}`;
+  return '未连接';
 }
 function renderCloudStatus() {
   const el = $('cloudStatus');
@@ -1038,9 +1071,7 @@ function renderAdminUI() {
   const mergeBtn = $('btnMergeUsers');
   if (mergeBtn) mergeBtn.style.display = isAdmin ? '' : 'none';
   const st = $('adminStatus');
-  if (st) st.textContent = isAdmin
-    ? '当前：已登录管理员（可以导入成绩、勘误、上传云端）'
-    : '当前：未登录（只读 —— 不会有导入/编辑按钮）';
+  if (st) st.textContent = isAdmin ? '已登录' : '未登录（只读）';
   // 「导入成绩」「反作弊」两个标签页只对管理员显示
   document.querySelectorAll('.tab').forEach(t => {
     if (!t.dataset) return;
@@ -1194,9 +1225,7 @@ async function cloudResolveConflict(reason) {
   const lNewUsers = (localSnap.users || []).filter(u => !rUids.has(u.id)).length;
   const rNewUsers = (remote.users || []).filter(u => !lUids.has(u.id)).length;
   const fmtT = t => new Date(t || 0).toLocaleString('zh-CN');
-  const why = reason === 'overwrite'
-    ? '云端数据比本机少了下面这些场次，说明云端被其他设备的旧数据覆盖过。'
-    : '云端数据在你上次同步之后被其他设备更新过，两边内容不一致。';
+  const why = reason === 'overwrite' ? '云端缺本机场次（曾被旧数据覆盖）。' : '云端已被其他设备更新。';
 
   openModal('⚠️ 云同步冲突', `
     <p style="margin-top:0">${why}</p>
@@ -1211,11 +1240,10 @@ async function cloudResolveConflict(reason) {
     <div style="margin-bottom:8px"><b>本机有、云端没有的场次：</b>${listOf(lOnly)}${lNewUsers ? `<p class="muted" style="margin:4px 0">另有本机独有的新选手 ${lNewUsers} 位</p>` : ''}</div>
     <div style="margin-bottom:14px"><b>云端有、本机没有的场次：</b>${listOf(rOnly)}${rNewUsers ? `<p class="muted" style="margin:4px 0">另有云端独有的新选手 ${rNewUsers} 位</p>` : ''}</div>
     <div class="actions" style="flex-wrap:wrap">
-      <button class="btn primary" id="cfMerge">合并双方新增（推荐）</button>
-      <button class="btn danger" id="cfLocal">用本机数据覆盖云端</button>
-      <button class="btn" id="cfRemote">放弃本机改动，载入云端</button>
+      <button class="btn primary" id="cfMerge">合并（推荐）</button>
+      <button class="btn danger" id="cfLocal">本机覆盖云端</button>
+      <button class="btn" id="cfRemote">载入云端</button>
     </div>
-    <p class="muted" style="margin-bottom:0">「合并」= 以云端为底，把本机独有的场次和选手补进去；两边已有的同 id 场次以云端为准。</p>
   `);
 
   $('cfMerge').onclick = async () => {
@@ -1245,7 +1273,7 @@ async function cloudResolveConflict(reason) {
 /* 云端历史版本：每次 PUT 前后端都会把上一版存一份（保留最近 30 份） */
 async function openCloudBackups() {
   if (!isAdmin || !CLOUD.token) { toast('请先登录管理员'); return; }
-  openModal('🕘 云端历史版本', '<p class="muted" style="margin:0">正在读取…</p>');
+  openModal('🕘 历史版本', '<p class="muted" style="margin:0">读取中…</p>');
   try {
     const r = await fetch('api/data?backups=1', { headers: { 'X-Admin-Token': CLOUD.token }, cache: 'no-store' });
     if (r.status === 403) throw new Error('口令不正确');
@@ -1253,11 +1281,10 @@ async function openCloudBackups() {
     const j = await r.json();
     const items = j.backups || [];
     if (!items.length) {
-      $('modalBody').innerHTML = '<p class="muted" style="margin:0">还没有历史备份。之后每次写入云端前，都会自动把上一版存一份（保留最近 30 份）。</p>';
+      $('modalBody').innerHTML = '<p class="muted" style="margin:0">暂无历史版本</p>';
       return;
     }
     $('modalBody').innerHTML = `
-      <p class="muted" style="margin-top:0">每次写入云端前会自动备份上一版，保留最近 30 份。点「恢复」会把那一版写回云端（当前版本也会先备份，不会丢）。</p>
       <table class="tbl"><thead><tr><th>时间</th><th>场次</th><th>选手</th><th>大小</th><th></th></tr></thead><tbody>
       ${items.map(b => `<tr>
         <td>${esc(new Date(b.updatedAt).toLocaleString('zh-CN'))}</td>
@@ -1276,7 +1303,7 @@ async function openCloudBackups() {
 }
 
 async function restoreCloudBackup(key) {
-  if (!confirm('确认把这个历史版本恢复为云端当前数据？\n恢复前会先把现在的云端版本备份一份。')) return;
+  if (!confirm('把该版本恢复为云端当前数据？当前版本会先备份。')) return;
   try {
     const r = await fetch('api/data?backup=' + encodeURIComponent(key), {
       headers: { 'X-Admin-Token': CLOUD.token }, cache: 'no-store',
@@ -1292,7 +1319,7 @@ async function restoreCloudBackup(key) {
     loadSettingsUI();
     closeModal();
     const ok = await cloudPush(false);
-    toast(ok ? '已恢复该历史版本并上传云端' : '恢复上传失败，数据仍留在本机');
+    toast(ok ? '已恢复该版本' : '恢复失败，数据仍在本机');
   } catch (e) {
     toast('恢复失败：' + e.message);
   }
@@ -1388,7 +1415,7 @@ function pushSnapshot() {
   renderSnapInfo();
 }
 function rollback() {
-  if (!snapStack.length) { toast('没有可回滚的快照'); return; }
+  if (!snapStack.length) { toast('没有快照'); return; }
   const raw = snapStack.pop();
   state = Object.assign(defaultState(), JSON.parse(raw));
   recalculateAll();
@@ -1398,7 +1425,7 @@ function rollback() {
 }
 function renderSnapInfo() {
   const el = $('snapInfo');
-  if (el) el.textContent = `当前快照栈深度：${snapStack.length} / 30`;
+  if (el) el.textContent = `快照 ${snapStack.length} / 30`;
 }
 
 const findUser = id => state.users.find(u => u.id === id) || null;
@@ -2139,20 +2166,20 @@ function renderPersonMap() {
     return `<tr>
       <td><b>${esc(d.dir)}</b></td>
       <td class="num">${d.count}</td>
-      <td>${sug ? `${esc(sug.name)} <span class="muted">· ${MAP_KIND_TEXT[sug.kind]}</span>` : '<span class="muted">无相近的名字</span>'}</td>
+      <td>${sug ? `${esc(sug.name)} <span class="muted">· ${MAP_KIND_TEXT[sug.kind]}</span>` : '<span class="muted">-</span>'}</td>
       <td><select class="sel-alias" data-dir="${esc(d.dir)}">${opts.join('')}</select></td>
     </tr>`;
   }).join('');
 
   box.innerHTML = `<table class="tbl"><thead><tr>
-      <th>目录名</th><th class="num">文件数</th><th>建议对应</th><th>确认对应到</th>
+      <th>目录名</th><th class="num">文件数</th><th>建议</th><th>对应到</th>
     </tr></thead><tbody>${body}</tbody></table>
     ${sugTotal ? `<div style="margin-top:8px"><button class="btn small" id="btnAliasAll">采用全部建议（${sugTotal}）</button></div>` : ''}`;
 
   if (hint)
-    hint.textContent = `${pending.personDirs.length} 个目录名对不上榜单`
-      + (sugTotal ? `，其中 ${sugTotal} 个有相近的名字（已列出建议）` : '')
-      + (takenTotal ? `；当前已确认对应 ${takenTotal} 个` : '；未确认的目录里的源码不会收录');
+    hint.textContent = `${pending.personDirs.length} 个目录未对上`
+      + (sugTotal ? ` · 相近 ${sugTotal}` : '')
+      + (takenTotal ? ` · 已确认 ${takenTotal}` : ' · 未确认的不收录');
 
   box.querySelectorAll('select.sel-alias').forEach(sel => {
     sel.addEventListener('change', e => {
@@ -2191,55 +2218,59 @@ function updateDirHint() {
   const dlRow = $('dirDeadlineRow');
   const dlInput = $('dirDeadline');
   const dlHint = $('dirDeadlineHint');
-  if (!el || !pending || !pending.codeEntries) return;
-  const date = $('cDate').value;
+  if (!el) return;
+  const hasCodes = !!(pending && pending.codeEntries && pending.codeEntries.length);
+  const pmRow = $('dirPersonMapRow');
+  if (!hasCodes) {
+    if (dlRow) dlRow.style.display = 'none';
+    if (row) row.style.display = 'none';
+    if (pmRow) pmRow.style.display = 'none';
+    if (dlHint) dlHint.textContent = '';
+    el.textContent = '';
+    return;
+  }
+  const date = $('cDate') ? $('cDate').value : '';
   const allow = !!(box && box.checked);
   if (row) row.style.display = 'none';
-
-  // 有源码才需要填截止时间；没手动改过就跟着日期自动填默认值
-  const hasCodes = pending.codeEntries.length > 0;
-  if (dlRow) dlRow.style.display = (hasCodes && date) ? '' : 'none';
+  if (dlRow) dlRow.style.display = '';
   if (dlInput && !dirDeadlineTouched) dlInput.value = date ? deadlineOf(date) : '';
-
-  if (!date) { el.textContent = '（填了比赛日期才能算能收多少份源码）'; if (dlHint) dlHint.textContent = ''; return; }
-
+  if (!date) {
+    if (dlHint) dlHint.textContent = '';
+    el.textContent = '';
+    return;
+  }
   const deadline = dirDeadlineValue(date);
   const autoDl = deadlineOf(date);
   if (dlHint) dlHint.innerHTML = deadline === autoDl
-    ? `默认 ${autoDl}，可改成这场实际的交卷截止时间（例如 12:05），下面的统计会立刻按新时间重算`
-    : `<b>已改为 ${deadline}</b>（默认 ${autoDl}），下面的统计按新时间算`;
-
+    ? `默认 ${autoDl}`
+    : `已改 ${deadline}（默认 ${autoDl}）`;
   const st = dirCodeStats(date, allow, deadline);
   if (!st) { el.textContent = ''; return; }
-
-  let html = `按 ${date} ${deadline} 判定：可收录源码 <b>${st.ok}</b> 份 / 共 ${st.total} 份文件`
-           + `（当天截止前 ${st.inTime} · 满分 ${st.full}${st.assume ? ` · 时间不可考 ${st.assume}` : ''}）`;
+  let html = `可收录 <b>${st.ok}</b> / ${st.total} 份（截止前 ${st.inTime} · 满分 ${st.full}${st.assume ? ` · 时间不可考 ${st.assume}` : ''}）`;
   if (st.offDate > 0)
-    html += `<br><span class="match-warn">⚠ ${st.offDate} 份文件的修改时间不在 ${date}（可能被解压 / 复制重置）</span>`;
+    html += `<br><span class="match-warn">⚠ ${st.offDate} 份修改时间不在 ${date}</span>`;
   if (st.unknown > 0)
     html += allow
-      ? `<span class="muted">　已按「时间戳异常也照样收录」一并收入 ${st.assume} 份</span>`
-      : `<span class="muted">，其中 ${st.unknown} 份默认不收录；勾选上方的选项可以一并收录</span>`;
+      ? `<span class="muted">　异常已收 ${st.assume} 份</span>`
+      : `<span class="muted">　${st.unknown} 份异常未收</span>`;
   if (st.total - st.matched > 0)
-    html += `<br><span class="muted">另有 ${st.total - st.matched} 份没能对上榜单上的选手或题名，已跳过</span>`;
+    html += `<br><span class="muted">跳过 ${st.total - st.matched} 份</span>`;
   el.innerHTML = html;
-
-  // 有时间戳异常才把开关露出来，避免平时占地方
   if (row) row.style.display = (st.unknown > 0 || st.offDate > 0) ? '' : 'none';
 }
 
 async function pickContestDir() {
-  if (!canEdit()) { toast('请先登录管理员（设置 → 管理员登录）'); return; }
+  if (!canEdit()) { toast('请先登录管理员'); return; }
   if (!window.showDirectoryPicker) { toast('这个浏览器不支持选文件夹，请用 Chrome / Edge'); return; }
 
   let root;
   try { root = await window.showDirectoryPicker({ mode: 'read' }); }
   catch (e) { return; }               // 用户取消
 
-  renderDirStatus('<span class="muted">正在扫描文件夹…</span>');
+  renderDirStatus('<span class="muted">扫描中…</span>');
   try {
     const htmlHandle = await findResultHtml(root);
-    if (!htmlHandle) throw new Error('没找到 result.html（比赛成绩表）');
+    if (!htmlHandle) throw new Error('没找到 result.html');
     const text = decodeBytes(await (await htmlHandle.getFile()).arrayBuffer());
     const parsed = parseLemonHTML(text, htmlHandle.name);
 
@@ -2274,12 +2305,10 @@ async function pickContestDir() {
 
     const matched = pending.rows.filter(r => r.action === 'link').length;
     renderDirStatus(
-      `<span class="match-ok">✔ 已读取「${esc(root.name)}」</span>　成绩 ${pending.rows.length} 人 · ` +
+      `<span class="match-ok">✔ ${esc(root.name)}</span> · ${pending.rows.length} 人 · ` +
       `${pending.problems.length} 题（${pending.problems.map(esc).join(' / ')}）· ` +
-      `源码文件 ${entries.length} 份${srcDir ? '' : '（没找到 source/ 目录）'}<br>` +
-      `<span class="muted">自动匹配 ${matched} 人，待确认 ${pending.rows.length - matched} 人。` +
-      `填写比赛日期后，这里会实时显示能收多少份源码。</span>` +
-      `<div id="dirCodeHint" class="muted" style="margin-top:6px"></div>`
+      `源码 ${entries.length} 份${srcDir ? '' : '（无 source/）'}<br>` +
+      `<span class="muted">自动匹配 ${matched} · 待确认 ${pending.rows.length - matched}</span>`
     );
 
     $('cName').value = pending.contestName;
@@ -2292,6 +2321,7 @@ async function pickContestDir() {
     $('cardContest').style.display = 'block';
     $('cardPreview').style.display = 'block';
     renderPreview();
+    updateDirHint();
     $('cardContest').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
     console.error(err);
@@ -2372,7 +2402,7 @@ let pending = null;
 
 async function handleFile(file) {
   if (!canEdit()) return;
-  $('parseStatus').innerHTML = '<span class="muted">正在解析…</span>';
+  $('parseStatus').innerHTML = '<span class="muted">解析中…</span>';
   try {
     const buf = await file.arrayBuffer();
     const text = decodeBytes(buf);
@@ -2394,8 +2424,8 @@ async function handleFile(file) {
 
     const matched = pending.rows.filter(r => r.action === 'link').length;
     $('parseStatus').innerHTML =
-      `<span class="match-ok">✔ 解析成功</span>　来源：${parsed.source === 'lemon_html' ? 'Lemon HTML' : 'CCR CSV'}　` +
-      `共 ${pending.rows.length} 条记录（已过滤 std 选手），自动匹配 ${matched} 人，待确认 ${pending.rows.length - matched} 人`;
+      `<span class="match-ok">✔ ${parsed.source === 'lemon_html' ? 'Lemon HTML' : 'CCR CSV'}</span> · ` +
+      `${pending.rows.length} 条 · 自动匹配 ${matched} · 待确认 ${pending.rows.length - matched}`;
 
     $('cName').value   = pending.contestName;
     $('cDate').value   = '';
@@ -2404,6 +2434,7 @@ async function handleFile(file) {
     $('cardContest').style.display = 'block';
     $('cardPreview').style.display = 'block';
     renderPreview();
+    updateDirHint();
     $('cardContest').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (err) {
     console.error(err);
@@ -2574,6 +2605,7 @@ function resetImportUI() {
   $('dirDeadline').value = '';
   $('dirDeadlineRow').style.display = 'none';
   $('dirDeadlineHint').textContent = '';
+  if ($('dirCodeHint')) $('dirCodeHint').textContent = '';
   dirDeadlineTouched = false;
   $('dirPersonMapRow').style.display = 'none';
   $('dirPersonMap').innerHTML = '';
@@ -2951,15 +2983,6 @@ function setAnalysisTab(name) {
     b.classList.toggle('primary', b.dataset.an === anTab));
   document.querySelectorAll('.an-group').forEach(g =>
     g.classList.toggle('active', g.id === 'anGroup-' + anTab));
-  const hint = $('anHint');
-  if (hint) {
-    hint.textContent = ({
-      achieve: '纪录墙 · 成就徽章',
-      contest: '赛后战报 · 按题目名找场次 · 题目难度表',
-      player:  '选手数据总表 · 选手画像',
-      compare: '任意两人：指标 · 交手 · Rating 曲线'
-    })[anTab] || '';
-  }
 }
 
 function renderAnalysis() {
@@ -3042,13 +3065,8 @@ function renderAnalysis() {
 
   const totalVisible = visibleUsers().length;
   const hiddenCount = state.users.length - totalVisible;
-  const scopeText = anRoster === 'active'
-    ? '现役口径：最后一场比赛起 ' + ROSTER_DAYS + ' 天内有参赛；全部 ' + totalVisible + ' 人'
-    : '全部 ' + totalVisible + ' 人';
-  $('analysisNote').innerHTML =
-    '共 ' + users.length + ' 人（' + scopeText + (hiddenCount ? '，另有 ' + hiddenCount + ' 人被隐藏不参与计算' : '') + '）　·　' +
-    '基准日期 ' + esc(idx.end || '-') + '　·　点名字加入下方画像。' +
-    '<br>「胜率」已折算人数：3 人场拿第 2 = 50%，41 人场拿第 2 = 97.5%；「平均 Perf」按当场对手强弱折算，是跨场次最可比的水平指标；「±」按场次粗估，场次越少越不可信。';
+  $('analysisNote').textContent =
+    `共 ${users.length} 人（${totalVisible} 可见` + (hiddenCount ? ` · ${hiddenCount} 隐藏` : '') + `） · 基准 ${idx.end || '-'}`;
 
   el.querySelectorAll('.an-name').forEach(a => {
     a.addEventListener('click', () => {
@@ -3075,10 +3093,10 @@ function renderAnalysis() {
   const rates = rated.map(u => idx.stats[u.id].beatRate).filter(v => v != null);
   const best = rated.slice().sort((a, b) => (idx.stats[b.id].beatRate || 0) - (idx.stats[a.id].beatRate || 0))[0];
   $('analysisStatRow').innerHTML = `
-    <div class="stat"><div class="v">${active.length}</div><div class="k">现役选手（${ROSTER_DAYS} 天内有参赛）</div></div>
+    <div class="stat"><div class="v">${active.length}</div><div class="k">现役选手</div></div>
     <div class="stat"><div class="v">${state.contests.length}</div><div class="k">比赛场次</div></div>
     <div class="stat"><div class="v">${rates.length ? (100 * rates.reduce((a, b) => a + b, 0) / rates.length).toFixed(1) + '%' : '-'}</div><div class="k">现役平均胜率</div></div>
-    <div class="stat"><div class="v" style="color:var(--green)">${best ? esc(best.name) : '-'}</div><div class="k">现役胜率最高${best ? '（' + pct(idx.stats[best.id].beatRate) + '）' : ''}</div></div>
+    <div class="stat"><div class="v" style="color:var(--green)">${best ? esc(best.name) : '-'}</div><div class="k">胜率最高</div></div>
   `;
 
   renderProfile();
@@ -3270,7 +3288,7 @@ function problemInstances() {
    只统计两人都参加的比赛。 */
 function compareHtml(aId, bId) {
   if (!aId || !bId) return '<div class="empty">选两位选手开始对比</div>';
-  if (aId === bId) return '<div class="empty">选了同一个人 🙂</div>';
+  if (aId === bId) return '<div class="empty">选了同一个人</div>';
   const idx = analysisIndex();
   const ua = findUser(aId), ub = findUser(bId);
   if (!ua || !ub) return '<div class="empty">找不到选手</div>';
@@ -3287,16 +3305,10 @@ function compareHtml(aId, bId) {
   const rate = decided ? h.w / decided : null;
 
   if (!total) {
-    return `<div class="empty" style="padding:22px 0">
-      ${esc(ua.name)} 和 ${esc(ub.name)} 还<b>没有同场过</b>，暂时没有交手记录。
-    </div>`;
+    return `<div class="empty" style="padding:22px 0">${esc(ua.name)} 和 ${esc(ub.name)} 没有同场过</div>`;
   }
 
   const pw = 100 * h.w / total, pl = 100 * h.l / total, pt = 100 - pw - pl;
-  const judge = rate == null ? '互有胜负但都是平局'
-    : rate > 0.6 ? `${esc(ua.name)} 明显占优`
-    : rate < 0.4 ? `${esc(ub.name)} 明显占优`
-    : '两人势均力敌';
 
   return `
     <div style="display:flex;align-items:center;justify-content:center;gap:clamp(14px,6vw,56px);
@@ -3328,9 +3340,6 @@ function compareHtml(aId, bId) {
       <span class="badge gold" style="font-size:14px;padding:6px 16px">
         交手胜率 ${rate == null ? '-' : pct(rate)}
       </span>
-      <div class="muted" style="font-size:12px;margin-top:8px">
-        ${judge}　·　胜率 = 领先次数 ÷（领先 + 落后），平局不计入
-      </div>
     </div>
   `;
 }
@@ -3405,7 +3414,7 @@ function renderProblems() {
       <td class="num">${pct(r.pass)}</td>
       <td class="num muted">${r.n}</td>
     </tr>`).join('')}</tbody></table>
-    <p class="muted" style="margin:8px 0 0">共 <b>${total}</b> 条「某场某题」记录，显示前 ${show.length} 条。点比赛名可跳到那场的完整榜单。</p>`
+    <p class="muted" style="margin:8px 0 0">共 <b>${total}</b> 条${total > show.length ? ` · 显示前 ${show.length} 条` : ''}</p>`
     : '<div class="empty">还没有带题目成绩的比赛</div>';
 }
 /* 按题目名反查场次（分析 → 比赛） */
@@ -3420,7 +3429,7 @@ function renderProbSearch() {
 
   const tokens = probSearch.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (!tokens.length) {
-    if (hint) hint.textContent = `输入题目名开始搜索 · 共 ${state.contests.length} 场可查`;
+    if (hint) hint.textContent = `共 ${state.contests.length} 场`;
     box.innerHTML = '';
     return;
   }
@@ -3436,9 +3445,9 @@ function renderProbSearch() {
     .filter(Boolean);
 
   const hitCount = list.reduce((n, x) => n + x.hitProbs.length, 0);
-  if (hint) hint.textContent = `匹配 ${list.length} / ${state.contests.length} 场 · 命中 ${hitCount} 个题目`;
+  if (hint) hint.textContent = `${list.length} / ${state.contests.length} 场 · 命中 ${hitCount} 题`;
   if (!list.length) {
-    box.innerHTML = `<div class="empty">没有找到题目名包含「${esc(probSearch.trim())}」的场次</div>`;
+    box.innerHTML = `<div class="empty">没有匹配「${esc(probSearch.trim())}」的场次</div>`;
     return;
   }
   box.innerHTML = `<div class="table-wrap">
@@ -3877,6 +3886,7 @@ tr.cheat-row{background:rgba(139,69,19,.05)}
   th{position:static}
 }
 .cf-list{margin:4px 0 0;padding-left:20px;font-size:13px;line-height:1.8}
+
 </style>
 </head>
 <body>
@@ -4006,13 +4016,12 @@ function render(){
   }
   document.getElementById('hint').textContent = q ? ('匹配 ' + rows.length + ' 人') : ('共 ' + rows.length + ' 人');
 
-  const note = '题目按试卷列序展示；单元格颜色＝该题得分档位（<30 红 / 30-49 橙 / 50-79 黄 / ≥80 绿）。';
+  const note = '颜色＝得分档位';
   document.getElementById('note').innerHTML = note;
 
   document.getElementById('foot').innerHTML =
-    '数据生成于 ' + esc(c.generatedAt) + '　·　'
-    + '<a href="https://sxyz-elo-rating.pages.dev" target="_blank" rel="noopener">sxyz-elo-rating.pages.dev</a>'
-    + '　·　这份文件是离线快照，不随榜单更新。';
+    esc(c.generatedAt) + '　·　'
+    + '<a href="https://sxyz-elo-rating.pages.dev" target="_blank" rel="noopener">sxyz-elo-rating.pages.dev</a>';
 }
 
 document.getElementById('q').addEventListener('input', render);
@@ -4094,14 +4103,8 @@ function editContest(id) {
   };
 
   const html = `
-    <p class="muted">直接修改${hasDetail ? '各题分数' : '总分'}后点"保存并重算"。勾上「🔨 作弊」则该选手本场总分固定为 -1${
-      hasDetail ? '；题目后面的方框是单题作弊，该题分数保留原值只标红' : ''}。</p>
-    ${hasDetail ? '' : `<p class="muted" style="color:#b45309">
-      ⚠ 这场比赛<b>没有各题分数</b>（导入时只有总分），所以这里只能改<b>总分</b>。
-    </p>`}
-    ${emptyRows ? `<p class="muted" style="color:#b45309">
-      ⚠ 有 ${emptyRows} 位选手在这场比赛里没有题目明细，保存后会按各题分数重新计算总分（可能变成 0）。
-    </p>` : ''}
+    ${hasDetail ? '' : `<p class="muted" style="color:#b45309">⚠ 无各题分数，仅可改总分</p>`}
+    ${emptyRows ? `<p class="muted" style="color:#b45309">⚠ ${emptyRows} 人无题目明细，保存后按各题重算总分</p>` : ''}
     <div class="toolbar">
       <label style="flex-direction:row;align-items:center;gap:6px">
         <span style="font-size:13px">比赛名</span>
@@ -4495,9 +4498,7 @@ function showUser(uid) {
 
   const hiddenNote = isHidden(uid)
     ? `<div class="toast-inline" style="margin-bottom:12px;padding:10px 12px;border:1px solid #fcd34d;
-         background:#fef3c7;color:#92400e;border-radius:8px;font-size:13px">
-         🙈 该选手已被临时隐藏：成绩不参与任何 Rating 结算，下面的记录只是历史存档，变化/赛后 Rating 不再更新。
-       </div>`
+         background:#fef3c7;color:#92400e;border-radius:8px;font-size:13px">🙈 已隐藏，不参与计算</div>`
     : '';
 
   const hidUser = isHidden(uid);
@@ -4511,9 +4512,9 @@ function showUser(uid) {
     </div>
     <div style="margin-bottom:12px">
       <a href="javascript:void(0)" data-goto-player="${uid}"
-         style="color:var(--primary);font-weight:600;text-decoration:none">📊 查看完整画像（题位通过率 / 交手战绩 / 成就）→</a>
+         style="color:var(--primary);font-weight:600;text-decoration:none">📊 画像 →</a>
       　·　<a href="javascript:void(0)" data-player-codes="${uid}"
-         style="color:var(--primary);font-weight:600;text-decoration:none">📄 去分析页看 TA 的源码 →</a>
+         style="color:var(--primary);font-weight:600;text-decoration:none">📄 源码 →</a>
     </div>
     ${renderRatingChart(history, u)}
     ${history.length ? `
@@ -4551,11 +4552,7 @@ function analysisProfileHtml(uid) {
   const u = findUser(uid);
   if (!u) return '<div class="empty">请选择选手</div>';
   if (isHidden(uid)) {
-    return `<div class="empty" style="padding:26px 0;line-height:1.9">
-      🙈 <b>${esc(u.name)}</b> 目前处于「隐藏（不参与计算）」状态。<br>
-      他的成绩不计入任何一场结算，也不保留任何等级分（显示为 —）。<br>
-      需要管理员在「设置 → 🙈 隐藏选手」里取消隐藏后才会重新出现在总榜和分析里。
-    </div>`;
+    return `<div class="empty" style="padding:26px 0">🙈 ${esc(u.name)} 已隐藏，不参与计算</div>`;
   }
   const idx = analysisIndex();
   const history = idx.hist[uid] || [];
@@ -4572,16 +4569,16 @@ function analysisProfileHtml(uid) {
       <div class="stat"><div class="v">${statusOf(u).t}</div><div class="k">状态</div></div>
     </div>
     <div class="stat-row">
-      <div class="stat"><div class="v pos">${pct(st.beatRate)}</div><div class="k">胜率（平均击败对手比例）</div></div>
-      <div class="stat"><div class="v">${st.pairWinRate == null ? '-' : pct(st.pairWinRate)}</div><div class="k">对局胜率（${st.pairsW} 胜 / ${st.pairsL} 负 / ${st.pairsT} 平）</div></div>
-      <div class="stat"><div class="v">${f1(st.avgRank)}</div><div class="k">平均名次（最好 ${st.bestRank} / 最差 ${st.worstRank}）</div></div>
-      <div class="stat"><div class="v">${f0(st.avgPerf)}</div><div class="k">平均 Performance（最高 ${f0(st.bestPerf)}）</div></div>
+      <div class="stat"><div class="v pos">${pct(st.beatRate)}</div><div class="k">胜率</div></div>
+      <div class="stat"><div class="v">${st.pairWinRate == null ? '-' : pct(st.pairWinRate)}</div><div class="k">对局胜率（${st.pairsW}/${st.pairsL}/${st.pairsT}）</div></div>
+      <div class="stat"><div class="v">${f1(st.avgRank)}</div><div class="k">平均名次（${st.bestRank}/${st.worstRank}）</div></div>
+      <div class="stat"><div class="v">${f0(st.avgPerf)}</div><div class="k">平均 Performance（${f0(st.bestPerf)}）</div></div>
     </div>
     <div class="stat-row">
       <div class="stat"><div class="v">${st.wins}</div><div class="k">夺冠次数</div></div>
       <div class="stat"><div class="v">${st.podium}</div><div class="k">进入前三</div></div>
-      <div class="stat"><div class="v">${st.akCount}</div><div class="k">AK 场次（每题 ≥90）</div></div>
-      <div class="stat"><div class="v">${f0(st.avgTotal)}</div><div class="k">场均总分（最高 ${st.bestTotal}）</div></div>
+      <div class="stat"><div class="v">${st.akCount}</div><div class="k">AK 场次</div></div>
+      <div class="stat"><div class="v">${f0(st.avgTotal)}</div><div class="k">场均总分（${st.bestTotal}）</div></div>
       <div class="stat"><div class="v">${f0(st.avgField)}</div><div class="k">平均同场人数</div></div>
       <div class="stat"><div class="v ${st.form5 > 0 ? 'pos' : st.form5 < 0 ? 'neg' : ''}">${st.form5 > 0 ? '+' + st.form5 : st.form5}</div><div class="k">近 5 场 Rating 净变化</div></div>
     </div>
@@ -4589,12 +4586,12 @@ function analysisProfileHtml(uid) {
       参赛区间：${esc(st.first)} ~ ${esc(st.last)}　·　
       近 5 场名次：${st.fresh.map(x => x.result.rank).join(' → ')}
       　·　<a href="javascript:void(0)" data-cmp-with="${uid}"
-        style="color:var(--primary);font-weight:600;text-decoration:none">⚔️ 把 TA 放进选手对比</a>
+        style="color:var(--primary);font-weight:600;text-decoration:none">⚔️ 对比</a>
       　·　<a href="javascript:void(0)" data-player-codes="${uid}"
-        style="color:var(--primary);font-weight:600;text-decoration:none">📄 去分析页看 TA 的源码</a>
+        style="color:var(--primary);font-weight:600;text-decoration:none">📄 源码</a>
     </div>
 
-    <h2 style="font-size:14px;margin:14px 0 8px">各题位满分率（按当场全场「满分率」排序：P1=最容易，P4=最难）</h2>
+    <h2 style="font-size:14px;margin:14px 0 8px">各题位满分率（P1 最易 → P4 最难）</h2>
     <table class="tbl" style="white-space:nowrap">
       <thead><tr>
         <th>题位</th><th class="num">作答场次</th>
@@ -4618,13 +4615,6 @@ function analysisProfileHtml(uid) {
         })() : '').join('')}
       </tbody>
     </table>
-    <p class="muted" style="margin-top:6px">
-      · <b>满分率</b>＝该题得分≥90 的比例（<b>真正做出来了</b>）；<b>有分率</b>＝得分&gt;0 的比例（碰到分了，写个暴力也算）。
-      两者差别很大，别混。<br>
-      · 题目按「当场全场满分率」从高到低排序后再统计，所以 <b>P1 未必是试卷第 1 列</b>
-      （实测只有约 1/3 的比赛列序等于难度序）；满分率相同时用平均得分率兜底。<br>
-      · 「与全场差」用的是各自打过的那些场次，横向可比；正数说明这档题你做出来得比同场人多。
-    </p>
 
     <h2 style="font-size:14px;margin:16px 0 8px">Rating 曲线</h2>
     ${renderRatingChart(history, u)}
@@ -4706,11 +4696,6 @@ function showMergeDialog() {
   ).join('');
 
   const html = `
-    <p class="muted">
-      把「被合并选手」的所有成绩、别名迁移到「保留选手」，然后删除被合并选手。<br>
-      同一场比赛若两者都有成绩，保留「保留选手」的（另一份丢弃）。<br>
-      合并后会自动重算所有 Rating。
-    </p>
     <div class="grid" style="grid-template-columns:1fr 1fr">
       <label>保留选手<select id="mergeKeep">${opts}</select></label>
       <label>被合并选手<select id="mergeDrop">${opts}</select></label>
@@ -4987,7 +4972,7 @@ async function openCodeView(contestId, pIdx, userId) {
   $('codeTitle').textContent = `${who} · ${pName}`;
   $('codeMeta').textContent = `${c.name}（${c.date}）· 本题 ${score} 分 · ${codeBasisText(meta)} · ${meta.lines} 行 · ${(meta.bytes / 1024).toFixed(1)} KB`;
   $('codeBody').innerHTML = '<div class="empty" style="color:#94a3b8">加载中…</div>';
-  $('codeFoot').textContent = '收录范围：比赛当天截止时间前保存的源码（常规 11:55，个别场次以导入时指定的截止时间为准），或本题拿到满分的源码；补题代码不公开。「文件时间」是该源码文件的最后修改时间。个别历史场次的文件时间在解压 / 复制时丢失，标「时间不可考」的是管理员确认后收录的。';
+  $('codeFoot').textContent = '';
   $('codeModal').style.display = 'flex';
 
   try {
@@ -5050,7 +5035,7 @@ async function renderSourceStream(force) {
   else sel.value = '';
 
   if (srcUid == null || !findUser(srcUid)) {
-    if (hint) hint.textContent = '选择一位选手，下面会按日期倒序铺开 TA 的全部源码';
+    if (hint) hint.textContent = '';
     box.innerHTML = '';
     srcRenderKey = '';
     return;
@@ -5063,7 +5048,7 @@ async function renderSourceStream(force) {
   srcRenderKey = key;
   const token = ++srcToken;
 
-  if (hint) hint.textContent = '加载源码索引…';
+  if (hint) hint.textContent = '加载中…';
   await loadCodeIndex();
   if (token !== srcToken) return;
 
@@ -5092,9 +5077,8 @@ async function renderSourceStream(force) {
   }
 
   if (hint) {
-    hint.textContent = `${u.name} · 参加 ${contests.length} 场 · 有源码 ${entries.length} 份 / 共 ${totalCells} 个题目格` +
-      (tokens.length ? `（已筛选：${srcFilter.trim()}）` : '') +
-      (entries.length ? ' · 直接下划浏览' : '');
+    hint.textContent = `${u.name} · ${contests.length} 场 · 源码 ${entries.length}/${totalCells}` +
+      (tokens.length ? ` · 筛选：${srcFilter.trim()}` : '');
   }
   if (!entries.length) {
     box.innerHTML = '<div class="empty src-empty">' +
@@ -5103,7 +5087,7 @@ async function renderSourceStream(force) {
     return;
   }
 
-  box.innerHTML = '<div class="empty" style="color:#94a3b8">正在加载 ' + entries.length + ' 份源码…</div>';
+  box.innerHTML = '<div class="empty" style="color:#94a3b8">加载中…</div>';
   const bodies = await Promise.all(entries.map(async e => {
     try {
       const src = await fetchCodeText(e.c, e.meta, e.p, uid);
@@ -5361,7 +5345,7 @@ async function acInit() {
 
 /* 主流程 */
 async function acRun() {
-  if (!canEdit()) { toast('需要管理员登录后才能跑检测'); return; }
+  if (!canEdit()) { toast('请先登录管理员'); return; }
   if (AC.running) { toast('正在检测中，请稍候'); return; }
 
   AC.running = true;
@@ -5388,7 +5372,7 @@ async function acRun() {
       if (AC.scope !== 'all' && String(c.id) !== AC.scope) continue;
       targets.push({ c, cm });
     }
-    if (!targets.length) { setProg(0, '所选范围还没有源码存档。'); return; }
+    if (!targets.length) { setProg(0, '无源码存档'); return; }
 
     // ② 按「场次 + 题目」分组，组内至少 2 人才有意义
     const groups = [];
@@ -5402,7 +5386,7 @@ async function acRun() {
       }
     }
     const totalFiles = groups.reduce((s, g) => s + g.uids.length, 0);
-    if (!totalFiles) { setProg(0, '没有可比对的源码（每组至少要有 2 份）。'); return; }
+    if (!totalFiles) { setProg(0, '无可用源码'); return; }
 
     // ③ 拉源码 + 指纹
     let done = 0, failed = 0;
@@ -5427,7 +5411,7 @@ async function acRun() {
         for (let j = i + 1; j < uids.length; j++)
           pairs.push({ g, a: uids[i], b: uids[j] });
     }
-    if (!pairs.length) { setProg(100, '没有可比的源码对。'); return; }
+    if (!pairs.length) { setProg(100, '无可用配对'); return; }
 
     const rows = [];
     let skipped = 0;
@@ -5448,8 +5432,7 @@ async function acRun() {
 
     rows.sort((x, y) => y.score - x.score || y.inter - x.inter);
     AC.rows = rows;
-    setProg(100, `完成：比对 ${pairs.length} 对，命中 ${rows.length} 对（阈值 ${AC.threshold}%）`
-      + (skipped ? `，跳过 ${skipped} 对（代码太短）` : '') + (failed ? `，${failed} 份读取失败` : ''));
+    setProg(100, `比对 ${pairs.length} 对 · 命中 ${rows.length}` + (skipped ? ` · 跳过 ${skipped}` : '') + (failed ? ` · 失败 ${failed}` : ''));
     renderAcResults();
   } catch (e) {
     setProg(100, '检测出错：' + e.message);
@@ -5464,17 +5447,16 @@ function renderAcResults() {
   if (!box) return;
   if (!AC.rows.length) {
     $('acSummary').innerHTML = '';
-    box.innerHTML = '<div class="ac-empty">没有超过阈值的配对。把阈值调低一点再试，或者这批代码确实干净。</div>';
+    box.innerHTML = '<div class="ac-empty">没有超过阈值的配对</div>';
     return;
   }
   const hi = AC.rows.filter(r => r.score >= 85).length;
   const mid = AC.rows.filter(r => r.score >= 65 && r.score < 85).length;
   $('acSummary').innerHTML = `<p class="muted" style="margin:0 0 10px">
-    共 <b>${AC.rows.length}</b> 对可疑：
-    <span class="ac-pill hi">≥85% ${hi} 对</span>
-    <span class="ac-pill mid">65–84% ${mid} 对</span>
-    <span class="ac-pill lo">&lt;65% ${AC.rows.length - hi - mid} 对</span>
-    　点「对比」看并排代码，红色行是重合片段。</p>`;
+    ${AC.rows.length} 对：
+    <span class="ac-pill hi">≥85% ${hi}</span>
+    <span class="ac-pill mid">65–84% ${mid}</span>
+    <span class="ac-pill lo">&lt;65% ${AC.rows.length - hi - mid}</span></p>`;
 
   const rowsHtml = AC.rows.map((r, i) => {
     const na = acUserName(r.g, r.a), nb = acUserName(r.g, r.b);
@@ -5551,8 +5533,6 @@ function acOpenDiff(idx) {
         </div>
       </div>
       <div class="code-foot">
-        红色行 = 参与重合的片段。若高亮只落在 <code>#include</code> / 快读 / 对拍模板上，多半是撞板子；
-        散落在主体逻辑、且两侧结构一致，才值得怀疑。
         <button class="btn small danger" id="acDiffMark" style="margin-left:auto">判定作弊</button>
       </div>
     </div>`;
@@ -5573,11 +5553,8 @@ function acOpenMark(idx) {
   const doneA = acIsMarked(r.g, r.a), doneB = acIsMarked(r.g, r.b);
   const html = `
     <p class="muted" style="margin-top:0">
-      ${esc(r.g.c.name)}（${esc(r.g.c.date)}）· 题目 <b>${esc(r.g.p)}</b> · 相似度
-      <b style="color:#dc2626">${r.score}%</b> · 重合片段 ${r.inter}
+      ${esc(r.g.c.name)} · ${esc(r.g.p)} · ${r.score}% · 重合 ${r.inter}
     </p>
-    <p class="muted">勾选要判定为作弊的选手。判定后：该题分数标红，<b>本场总分钉成 ${CHEAT_SCORE}</b>，
-      并立即重算全场 Rating（会掉分）。随时可以在比赛详情里取消。</p>
     <div style="display:flex;flex-direction:column;gap:10px;margin:14px 0">
       <label style="display:flex;gap:8px;align-items:center;font-size:14px">
         <input type="checkbox" id="acMarkA" ${doneA ? 'disabled' : 'checked'}>
@@ -5764,8 +5741,7 @@ function renderGlobalCurve() {
       <text x="${W - PR}" y="${H - 8}" font-size="11" fill="var(--muted)" text-anchor="end">${esc(shown[shown.length - 1].date)}</text>
     </svg>
     <p class="muted" style="margin:8px 0 0">
-      ${shown.length} 场比赛 · ${players.length} 位选手 · 纵轴 ${Math.round(lo)} ~ ${Math.round(hi)}
-      ${hl ? `　·　高亮：<b>${esc(hl.u.name)}</b>` : '　·　在右上角选一位选手即可把他的曲线加粗'}
+      ${shown.length} 场 · ${players.length} 人${hl ? ` · 高亮：<b>${esc(hl.u.name)}</b>` : ''}
     </p>`;
 
   if (sel) {
@@ -5796,7 +5772,7 @@ function renderHidden() {
   const hidden = state.users.filter(u => isHidden(u.id));
   const normal = state.users.filter(u => !isHidden(u.id)).sort((a, b) => b.rating - a.rating);
   const cnt = $('hiddenCount');
-  if (cnt) cnt.textContent = `已隐藏 ${hidden.length} 人 · 参与计算 ${normal.length} 人`;
+  if (cnt) cnt.textContent = `隐藏 ${hidden.length} · 参与 ${normal.length}`;
 
   // 隐藏的排在最前（方便一眼看到、恢复），其余按 Rating 降序
   const rows = [...hidden.sort((a, b) => a.name.localeCompare(b.name, 'zh')), ...normal];
@@ -5814,11 +5790,11 @@ function renderHidden() {
           <td class="num">${hid ? '<span class="muted">—</span>' : colorBar(u.rating, u.rating)}</td>
           <td class="num">${hid ? '<span class="muted">—</span>' : u.matches}</td>
           <td>${hid
-            ? '<span class="muted">🙈 已隐藏，不参与计算</span>'
-            : '<span class="pos">参与计算</span>'}</td>
+            ? '<span class="muted">已隐藏</span>'
+            : '<span class="pos">参与</span>'}</td>
           <td>${isAdmin
             ? `<button class="btn small ${hid ? '' : 'danger'}" data-hide="${u.id}" data-to="${hid ? 0 : 1}">
-                 ${hid ? '👁 取消隐藏' : '🙈 隐藏（不计算）'}
+                 ${hid ? '取消隐藏' : '隐藏'}
                </button>
                <button class="btn small" data-user-act="rename" data-id="${u.id}">改名</button>
                <button class="btn small danger" data-user-act="del" data-id="${u.id}">删除</button>`
@@ -6126,7 +6102,7 @@ function bindEvents() {
     $('acResults').innerHTML = '';
     $('acSummary').innerHTML = '';
     $('acProgressWrap').style.display = 'none';
-    toast('已清空检测结果（不影响已判定的作弊标记）');
+    toast('已清空结果');
   });
 
   const acRes = $('acResults');
