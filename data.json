@@ -260,9 +260,9 @@
       "name": "叶奕阳",
       "aliases": [],
       "initialRating": 1500,
-      "rating": 2839,
-      "maxRating": 2839,
-      "matches": 80,
+      "rating": 2889,
+      "maxRating": 2889,
+      "matches": 81,
       "createdAt": 1789615881855
     },
     {
@@ -315,12 +315,13 @@
       "aliases": [
         "薛宇翚",
         "xyh",
-        "薛宇翬"
+        "薛宇翬",
+        "xueyuhui917"
       ],
       "initialRating": 1500,
-      "rating": 2814,
+      "rating": 2749,
       "maxRating": 2876,
-      "matches": 79,
+      "matches": 80,
       "createdAt": 1789624220598
     },
     {
@@ -331,9 +332,9 @@
         "yqf"
       ],
       "initialRating": 1500,
-      "rating": 2615,
-      "maxRating": 2615,
-      "matches": 87,
+      "rating": 2630,
+      "maxRating": 2630,
+      "matches": 88,
       "createdAt": 1789624220598
     },
     {
@@ -39567,10 +39568,70 @@
       ],
       "createdAt": 1798261147627,
       "codeKey": "1126|2026-12-26"
+    },
+    {
+      "id": 167,
+      "name": "2027.1.1(ex)",
+      "date": "2027-01-01",
+      "weight": 0.5,
+      "source": "lemon_html",
+      "problems": [
+        "区间最值",
+        "相邻交换",
+        "字母排列"
+      ],
+      "results": [
+        {
+          "userId": 50,
+          "rawName": "叶奕阳",
+          "rank": 1,
+          "total": 200,
+          "scores": [
+            100,
+            100,
+            0
+          ],
+          "performance": 3053.8226121287344,
+          "ratingBefore": 2839,
+          "ratingAfter": 2889,
+          "delta": 50
+        },
+        {
+          "userId": 67,
+          "rawName": "yqf",
+          "rank": 2,
+          "total": 100,
+          "scores": [
+            0,
+            100,
+            0
+          ],
+          "performance": 2757.8724189656705,
+          "ratingBefore": 2615,
+          "ratingAfter": 2630,
+          "delta": 15
+        },
+        {
+          "userId": 66,
+          "rawName": "xueyuhui917",
+          "rank": 3,
+          "total": 92,
+          "scores": [
+            10,
+            12,
+            70
+          ],
+          "performance": 2456.7874542665368,
+          "ratingBefore": 2814,
+          "ratingAfter": 2749,
+          "delta": -65
+        }
+      ],
+      "createdAt": 1798785853539
     }
   ],
   "nextUserId": 126,
-  "nextContestId": 166,
+  "nextContestId": 168,
   "hiddenUsers": [
     110,
     109,
@@ -39607,5 +39668,5 @@
     "kSpread": 1200,
     "kMinRatio": 0.3
   },
-  "updatedAt": 1798604787119
+  "updatedAt": 1798786054373
 }
